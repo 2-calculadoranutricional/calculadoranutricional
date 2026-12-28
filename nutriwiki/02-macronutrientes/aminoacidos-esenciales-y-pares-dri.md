@@ -76,3 +76,24 @@ Esta agrupación es exactamente la razón por la que la calculadora unifica ambo
 | **Triptófano** | 5 | Precursor de serotonina, melatonina y **niacina endógena** (`60 mg triptófano ≈ 1 mg NE`) |
 
 Para profundizar en situaciones donde cisteína, tirosina, glutamina o arginina dejan de sintetizarse en cantidad suficiente, revisa [Condicionalmente esenciales](../bioactivos/aminoacidos-y-compuestos-condicionalmente-esenciales.md).
+
+## Propiedades y beneficios respaldados por evidencia
+
+Los aminoácidos esenciales permiten la síntesis continua de músculo esquelético (leucina), colágeno (lisina), hemoglobina (histidina), glutatión antioxidante (metionina + cisteína), hormonas tiroideas y catecolaminas (fenilalanina + tirosina), mucinas protectoras (treonina) y serotonina/melatonina (triptófano).
+
+## Preparación, fuentes y biodisponibilidad
+
+- Los alimentos de origen animal y la soya ofrecen todos los aminoácidos esenciales en proporciones altas y buena digestibilidad ileal.
+- Remojar y cocer completamente las legumbres y combinarlas en el día con cereales o semillas compensa la menor proporción relativa de lisina (en cereales) o metionina + cisteína (en legumbres).
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Sin UL para alimentos habituales:** los riesgos se asocian principalmente a **suplementos aislados en megadosis**, que pueden competir por transportadores intestinales/cerebrales y ocasionar desequilibrios metabólicos o malestar digestivo.
+- **No sustituyen tratamiento médico:** los suplementos de aminoácidos aislados no curan depresión, trastornos del sueño ni patologías tiroideas.
+
+## Interacciones y poblaciones sensibles
+
+- **Fenilcetonuria (PKU):** exige restricción médica estricta de fenilalanina.
+- **Antidepresivos ISRS, IMAO y triptanes:** evitar suplementos concentrados de triptófano o 5-HTP por riesgo de síndrome serotoninérgico.
+- **Prematuros, hepatopatía severa y errores congénitos del metabolismo:** pueden requerir fórmulas especializadas bajo control clínico.
+

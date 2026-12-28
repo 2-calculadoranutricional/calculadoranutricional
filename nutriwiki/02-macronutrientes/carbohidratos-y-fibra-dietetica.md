@@ -63,3 +63,24 @@ La OMS (2023) y NASEM recomiendan obtener los carbohidratos primordialmente de c
 
 - En tablas USDA y en nuestra calculadora, el campo **Carbohidratos** expresa **carbohidrato total por diferencia** (es decir, incluye tanto almidones y azúcares como `Fibra total`).
 - Para cálculo de bolo prandial o manejo glucémico en [Diabetes Tipo 1](../patologias/diabetes-tipo-1.md) y [Diabetes Tipo 2](../patologias/diabetes-tipo-2.md), evalúa conjuntamente `Carbohidratos`, `Fibra total` y `Azúcares añadidos`.
+
+## Propiedades y beneficios respaldados por evidencia
+
+La evidencia de la OMS (2023) y SACN vincula los carbohidratos procedentes de cereales integrales, legumbres, frutas enteras y verduras (junto a `≥ 25 g/día` de fibra) con menor mortalidad cardiovascular, mejor control glucémico, menor colesterol c-LDL, mayor diversidad de microbiota intestinal y menor riesgo de cáncer colorrectal.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Cocer y enfriar alimentos con almidón (arroz, papa, avena, legumbres) aumenta la formación de **almidón resistente**, un tipo de carbohidrato fermentable de menor respuesta glucémica.
+- Preferir la fruta entera frente a jugos preserva la matriz de fibra soluble e insoluble y reduce la velocidad de absorción de azúcares.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Aumentos bruscos de fibra sin agua:** pueden provocar distensión abdominal, gases o estreñimiento; incrementar gradualmente y acompañar con hidratación adecuada.
+- **Dietas pobres en fibra (<15 g/d):** se asocian con peor tránsito intestinal, dislipidemia y mayor riesgo cardiometabólico.
+
+## Interacciones y poblaciones sensibles
+
+- **Diabetes y prediabetes:** priorizar fuentes con fibra y vigilar la carga total por comida junto con la medicación hipoglucemiante.
+- **Trastornos digestivos funcionales o brotes inflamatorios intestinales:** puede requerirse ajustar temporalmente la fracción de fibra insoluble o fermentable.
+- **Suplementos concentrados de fibra y levotiroxina/minerales:** espaciar su toma para evitar reducción en la absorción.
+

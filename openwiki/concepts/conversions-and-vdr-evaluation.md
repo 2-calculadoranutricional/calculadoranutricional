@@ -11,10 +11,10 @@ sources:
     resource: "repo://src/app/utils/nutrition.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-12T16:15:33.526Z"
+  at: "2026-12-28T03:21:01.088Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-12T16:15:33.526Z"
+    at: "2026-12-28T03:21:01.088Z"
 ---
 
 # Conversiones de unidades y evaluación VDR
@@ -45,8 +45,9 @@ Toda la aritmética nutricional reutilizable reside en funciones puras dentro de
 ## Agregación por comida y utilidades de perfil
 
 - **`calcularTotalesComida`:** Suma cada nutriente escalado por `(peso / 100)`, omite redondear ceros exactos y deriva `solidos_totales = Math.max(0, peso - aguaItem)` únicamente cuando `!alimento.esManual && !tieneSolidosExplicito`, permitiendo que entradas manuales o suplementos con `'Sólidos totales'` explícito conserven su valor sin doble conteo.
+- **`calcularCoberturaNutrientes`:** Clasifica cada nutriente de los ítems cargados como `'completo'`, `'parcial'` o `'sin_datos'` separando alimentos pesados (`total`) de entradas manuales (`tieneManual`) y considerando `'Sólidos totales'` siempre cubierto en alimentos pesados, para distinguir `0` comprobado de `Sin dato` (clave omitida en `foods.json`).
 - **`calcularPorcentajesMacrosVDR` y `calcularProporcionesBarraVDR`:** Calculan el `% VDR` alcanzado de `Energía`, `Proteínas`, `Carbohidratos` y `Grasas totales`, y acotan el llenado total de la barra segmentada (`min(100, (kcal / kcalObjetivo) * 100)`, recurriendo a `prot * 4 + carb * 4 + gras * 9` solo si `Energía <= 0`) repartido proporcionalmente entre las cuatro porciones (`blue`, `red`, `yellow`, `green`).
-- **Formato y perfiles:** También exporta `formatMacroValor` (sin ceros sobrantes decimales), `calcularEdadDesdeTexto`, `soloLetras` y `dividirNombrePerfil`.
+- **Formato y perfiles:** También exporta `formatMacroValor`, `calcularEdadDesdeTexto`, `soloLetras` y `dividirNombrePerfil`.
 
 ## Enlaces relacionados
 

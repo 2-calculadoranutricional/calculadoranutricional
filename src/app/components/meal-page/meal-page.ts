@@ -17,10 +17,12 @@ import { normalizarTextoBusqueda } from '../../data/foods.data';
 import {
   CATEGORIAS_ESTRUCTURA,
   DISTRIBUCION_VDR_BASE,
+  NUTRIENTES_POR_NOMBRE,
   VDR_BASE,
 } from '../../data/nutrients.data';
 import { EditableInput } from '../../directives/editable-input';
 import { Alimento, CategoriaGrupo, ComidaItem, ComidaPersonalizada } from '../../models/nutrition.model';
+import { FoodWikiCatalog } from '../../services/food-wiki-catalog';
 import { FoodsCatalog } from '../../services/foods-catalog';
 import { MealsCatalog } from '../../services/meals-catalog';
 import { NutritionStore } from '../../services/nutrition-store';
@@ -28,9 +30,19 @@ import { UiOverlay } from '../../services/ui-overlay';
 import {
   ETIQUETAS_COMIDA_PERSONALIZADA,
   expandirItemsComidaPersonalizada,
+  formatearCantidadDisplay,
   MAX_PESO_ALIMENTO_G,
   resumirComidaPersonalizada,
+  sanitizarDecimalTexto,
 } from '../../utils/custom-meal.utils';
+import {
+  esCategoriaCompatibleConDieta,
+  esComidaCompatibleConDieta,
+  esSubcategoriaCompatibleConDieta,
+  filtrarAlimentosPorDieta,
+} from '../../utils/dietary-preference.utils';
+import { FoodWikiSummary } from '../../utils/foodwiki.utils';
+import { resolverFichaNutriente } from '../../utils/nutriwiki.utils';
 import { DonutChart } from '../donut-chart/donut-chart';
 import { ManualEditor } from '../manual-editor/manual-editor';
 import { NutrientTable } from '../nutrient-table/nutrient-table';
@@ -110,7 +122,7 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
               (change)="onCategoriaChange($event)"
             >
               <option value="">Todas las categorías</option>
-              @if (mealsCatalog.comidas().length > 0 || foodsCatalog.alimentosPersonalizados().length > 0) {
+              @if (comidasCompatibles().length > 0 || alimentosPersonalizadosCompatibles().length > 0) {
                 <option [value]="categoriaAlimentosYComidas">Alimentos y comidas</option>
               }
               @for (c of categorias(); track c) {
@@ -133,7 +145,7 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
                 <option value="">
                   {{
                     categoriaSeleccionada() === categoriaAlimentosYComidas
-                      ? (foodsCatalog.alimentosPersonalizados().length > 0
+                      ? (alimentosPersonalizadosCompatibles().length > 0
                           ? 'Todos los alimentos y comidas'
                           : 'Todos los momentos')
                       : 'Todas las subcategorías'
@@ -216,10 +228,11 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
                 type="text"
                 inputmode="decimal"
                 appEditableInput
-                [soloEnteros]="true"
+                [permitirDecimales]="true"
                 class="input-peso"
                 placeholder="100"
                 autocomplete="off"
+                (input)="onPesoInput($event)"
               />
             </div>
           </div>
@@ -245,8 +258,33 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
                   <tbody>
                     @for (item of itemsDisplay(); track item.ref) {
                       <tr>
-                        <td>{{ item.nombre }}</td>
-                        <td>{{ item.cantidad }}</td>
+                        <td class="celda-nombre-alimento">
+                          <button
+                            type="button"
+                            class="btn-nombre-alimento"
+                            [attr.aria-expanded]="estaInfoExpandida(item.ref)"
+                            [attr.aria-label]="'Ver información de ' + item.nombre"
+                            (click)="toggleInfoItem(item.ref)"
+                          >
+                            <span class="btn-nombre-alimento-texto">{{ item.nombre }}</span>
+                          </button>
+                        </td>
+                        <td class="celda-cantidad-editable">
+                          <input
+                            type="text"
+                            inputmode="decimal"
+                            enterkeyhint="done"
+                            appEditableInput
+                            [permitirDecimales]="true"
+                            class="input-cantidad-item"
+                            [attr.aria-label]="'Cantidad de ' + item.nombre + ' en ' + item.unidad"
+                            [value]="item.cantidad"
+                            (input)="onPesoInput($event)"
+                            (change)="onCantidadItemChange($index, $event)"
+                            (keydown.enter)="onCantidadItemEnter($index, $event)"
+                            (keydown.escape)="onCantidadItemEscape($index, $event)"
+                          />
+                        </td>
                         <td>{{ item.unidad }}</td>
                         <td>
                           <button
@@ -259,6 +297,101 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
                           </button>
                         </td>
                       </tr>
+                      @if (estaInfoExpandida(item.ref)) {
+                        @let resumenAlimento = resumenWikiItem(item.ref);
+                        @let infoManual = infoNutrienteManual(item);
+                        @let fichaNutriente = fichaNutrienteManual(item);
+                        <tr class="descripcion-nutriente descripcion-alimento">
+                          <td colspan="4" class="descripcion-nutriente-cell">
+                            <div class="descripcion-nutriente-wrap descripcion-alimento-wrap">
+                              @if (resumenAlimento) {
+                                <p class="descripcion-nutriente-texto">{{ resumenAlimento.shortSummary }}</p>
+                                @if (resumenAlimento.benefitHighlight) {
+                                  <p class="descripcion-alimento-meta">
+                                    <strong>Beneficio:</strong> {{ resumenAlimento.benefitHighlight }}
+                                  </p>
+                                }
+                                @if (resumenAlimento.cautionHighlight) {
+                                  <p
+                                    class="descripcion-alimento-meta"
+                                    [class.descripcion-alimento-alerta]="resumenAlimento.cautionLevel !== 'info'"
+                                  >
+                                    @if (resumenAlimento.cautionLevel !== 'info') {
+                                      <span class="material-symbols-outlined fw-warn-icon" aria-hidden="true">warning</span>
+                                    }
+                                    <span>
+                                      <strong>Precaución:</strong> {{ resumenAlimento.cautionHighlight }}
+                                    </span>
+                                  </p>
+                                }
+                                @if (resumenAlimento.allergens.length > 0) {
+                                  <p class="descripcion-alimento-meta">
+                                    <strong>Alérgenos:</strong> {{ resumenAlimento.allergens.join(' · ') }}
+                                  </p>
+                                }
+                                <button
+                                  type="button"
+                                  class="btn-abrir-ficha-wiki"
+                                  (click)="abrirFichaAlimento(item.ref.alimento.id)"
+                                >
+                                  <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                                  <span>Abrir ficha en Wiki</span>
+                                </button>
+                              } @else if (item.ref.alimento.esManual) {
+                                <p class="descripcion-nutriente-texto">
+                                  {{ infoManual?.descripcion || 'Aporte manual directo de nutriente agregado a esta comida.' }}
+                                </p>
+                                @if (infoManual?.beneficio) {
+                                  <p class="descripcion-alimento-meta">
+                                    <strong>Beneficio:</strong> {{ infoManual!.beneficio }}
+                                  </p>
+                                }
+                                @if (infoManual?.precaucion) {
+                                  <p
+                                    class="descripcion-alimento-meta"
+                                    [class.descripcion-alimento-alerta]="(infoManual!.nivelPrecaucion ?? 'info') !== 'info'"
+                                  >
+                                    @if ((infoManual!.nivelPrecaucion ?? 'info') !== 'info') {
+                                      <span class="material-symbols-outlined fw-warn-icon" aria-hidden="true">warning</span>
+                                    }
+                                    <span>
+                                      <strong>Precaución:</strong> {{ infoManual!.precaucion }}
+                                    </span>
+                                  </p>
+                                }
+                                @if (fichaNutriente) {
+                                  <button
+                                    type="button"
+                                    class="btn-abrir-ficha-wiki"
+                                    (click)="abrirFichaNutriente(item.nombre)"
+                                  >
+                                    <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                                    <span>Abrir ficha en Wiki</span>
+                                  </button>
+                                }
+                              } @else if (foodWikiCatalog.cargando() && !item.ref.alimento.esPersonalizado) {
+                                <p class="descripcion-alimento-meta">Cargando resumen del alimento…</p>
+                              } @else if (!item.ref.alimento.esPersonalizado && item.ref.alimento.id) {
+                                <p class="descripcion-nutriente-texto">
+                                  Información detallada de origen, beneficios, precauciones y fuentes oficiales disponible en la Wiki de Alimentos.
+                                </p>
+                                <button
+                                  type="button"
+                                  class="btn-abrir-ficha-wiki"
+                                  (click)="abrirFichaAlimento(item.ref.alimento.id)"
+                                >
+                                  <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                                  <span>Abrir ficha en Wiki</span>
+                                </button>
+                              } @else {
+                                <p class="descripcion-nutriente-texto">
+                                  Alimento personalizado. Podés consultar su perfil de nutrientes en las tablas de composición inferiores.
+                                </p>
+                              }
+                            </div>
+                          </td>
+                        </tr>
+                      }
                     }
                   </tbody>
                 </table>
@@ -449,6 +582,7 @@ const MEAL_ACCENT: Record<string, { color: string; icon: string }> = {
                 [vdr]="vdr()"
                 [distribucionVdr]="distribucionVdr()"
                 [comida]="comida()"
+                [items]="items()"
                 [mostrarTodos]="mostrarTodos()"
                 [cdrrSodioMax]="store.cdrrSodioActivo()"
                 [accentClass]="cargaAccentClass()"
@@ -477,6 +611,7 @@ export class MealPage {
   readonly ui = inject(UiOverlay);
   readonly foodsCatalog = inject(FoodsCatalog);
   readonly mealsCatalog = inject(MealsCatalog);
+  readonly foodWikiCatalog = inject(FoodWikiCatalog);
   private readonly platformId = inject(PLATFORM_ID);
 
   readonly categoriaAlimentosYComidas = CATEGORIA_ALIMENTOS_Y_COMIDAS;
@@ -489,12 +624,34 @@ export class MealPage {
   private readonly listaScrollRef = viewChild<ElementRef<HTMLDivElement>>('listaScroll');
   private readonly manualEditorRef = viewChild<ManualEditor>('manualEditor');
 
+  readonly alimentosCompatibles = computed<Alimento[]>(() =>
+    filtrarAlimentosPorDieta(
+      this.foodsCatalog.alimentos(),
+      this.store.preferenciaDieteticaActiva(),
+    ),
+  );
+  readonly alimentosPersonalizadosCompatibles = computed<Alimento[]>(() =>
+    filtrarAlimentosPorDieta(
+      this.foodsCatalog.alimentosPersonalizados(),
+      this.store.preferenciaDieteticaActiva(),
+    ),
+  );
+  readonly comidasCompatibles = computed<ComidaPersonalizada[]>(() => {
+    const pref = this.store.preferenciaDieteticaActiva();
+    return this.mealsCatalog.comidas().filter((m) => esComidaCompatibleConDieta(m.items, pref));
+  });
+
   readonly gruposCategorias = computed<CategoriaGrupo[]>(() => {
+    const pref = this.store.preferenciaDieteticaActiva();
     const mapa = new Map<string, Set<string>>();
     for (const grupo of CATEGORIAS_ESTRUCTURA) {
-      mapa.set(grupo.categoria, new Set(grupo.subcategorias));
+      if (!esCategoriaCompatibleConDieta(grupo.categoria, pref)) continue;
+      const subsCompatibles = grupo.subcategorias.filter((sub) =>
+        esSubcategoriaCompatibleConDieta(grupo.categoria, sub, pref),
+      );
+      mapa.set(grupo.categoria, new Set(subsCompatibles));
     }
-    for (const a of this.foodsCatalog.alimentos()) {
+    for (const a of this.alimentosCompatibles()) {
       if (!a.categoria) continue;
       let subs = mapa.get(a.categoria);
       if (!subs) {
@@ -533,6 +690,7 @@ export class MealPage {
   readonly graficoVisible = signal<boolean>(true);
   readonly tablaVisible = signal<boolean>(true);
   readonly modoManual = signal<boolean>(false);
+  readonly infoExpandidaItems = signal<ReadonlySet<ComidaItem>>(new Set());
 
   readonly cargaAccentClass = computed(() => {
     const meta = MEAL_ACCENT[this.comida()];
@@ -547,12 +705,41 @@ export class MealPage {
     if (isPlatformBrowser(this.platformId) && !this.foodsCatalog.cargado()) {
       void this.foodsCatalog.cargarAlimentos();
     }
+    if (isPlatformBrowser(this.platformId) && !this.foodWikiCatalog.cargado()) {
+      void this.foodWikiCatalog.cargarResumenes();
+    }
 
     effect(() => {
-      const alimentos = this.foodsCatalog.alimentos();
-      if (alimentos.length === 0) return;
+      const alimentos = this.alimentosCompatibles();
+      this.store.preferenciaDieteticaActiva();
+      if (alimentos.length === 0) {
+        untracked(() => {
+          this.poolSugerencias.set([]);
+        });
+        return;
+      }
       untracked(() => {
-        if (this.buscadorActivo() && this.poolSugerencias().length === 0) {
+        const catActual = this.categoriaSeleccionada();
+        if (catActual && catActual !== CATEGORIA_ALIMENTOS_Y_COMIDAS) {
+          const grupo = this.gruposCategorias().find((g) => g.categoria === catActual);
+          if (!grupo) {
+            this.categoriaSeleccionada.set('');
+            this.subcategoriaSeleccionada.set('');
+          } else {
+            const subActual = this.subcategoriaSeleccionada();
+            if (subActual && !grupo.subcategorias.includes(subActual)) {
+              this.subcategoriaSeleccionada.set('');
+            }
+          }
+        } else if (
+          catActual === CATEGORIA_ALIMENTOS_Y_COMIDAS &&
+          this.comidasCompatibles().length === 0 &&
+          this.alimentosPersonalizadosCompatibles().length === 0
+        ) {
+          this.categoriaSeleccionada.set('');
+          this.subcategoriaSeleccionada.set('');
+        }
+        if (this.buscadorActivo()) {
           const buscar = this.buscarRef()?.nativeElement;
           if (buscar && buscar.value.trim() !== '') {
             this.onBuscarInput();
@@ -573,7 +760,8 @@ export class MealPage {
         return;
       }
       const table = container.querySelector('table');
-      const fifthRow = table?.tBodies[0]?.rows[4];
+      const dataRows = table?.querySelectorAll('tbody tr:not(.descripcion-alimento)');
+      const fifthRow = dataRows?.[4];
       if (!table || !fifthRow) return;
       const tableTop = table.getBoundingClientRect().top;
       const fifthBottom = fifthRow.getBoundingClientRect().bottom;
@@ -582,6 +770,44 @@ export class MealPage {
         container.style.maxHeight = `${Math.round(exactHeight)}px`;
       }
     });
+  }
+
+  estaInfoExpandida(item: ComidaItem): boolean {
+    return this.infoExpandidaItems().has(item);
+  }
+
+  toggleInfoItem(item: ComidaItem): void {
+    this.infoExpandidaItems.update((prev) => {
+      const next = new Set(prev);
+      if (next.has(item)) next.delete(item);
+      else next.add(item);
+      return next;
+    });
+  }
+
+  resumenWikiItem(item: ComidaItem): FoodWikiSummary | null {
+    if (item.alimento.esManual || item.alimento.esPersonalizado) return null;
+    return this.foodWikiCatalog.obtenerResumen(item.alimento.id);
+  }
+
+  infoNutrienteManual(item: ItemDisplay) {
+    if (!item.ref.alimento.esManual) return null;
+    const nombre = item.nombre.trim();
+    return Object.hasOwn(NUTRIENTES_POR_NOMBRE, nombre) ? NUTRIENTES_POR_NOMBRE[nombre] : null;
+  }
+
+  fichaNutrienteManual(item: ItemDisplay) {
+    if (!item.ref.alimento.esManual) return null;
+    return resolverFichaNutriente(item.nombre);
+  }
+
+  abrirFichaAlimento(foodId: string | undefined): void {
+    if (!foodId) return;
+    this.ui.openFoodWiki(foodId, true);
+  }
+
+  abrirFichaNutriente(nombre: string): void {
+    this.ui.openNutriWiki(nombre, true);
   }
 
   readonly items = computed(() => {
@@ -601,7 +827,7 @@ export class MealPage {
       return {
         ref: entry,
         nombre: alimento.nombre,
-        cantidad: peso,
+        cantidad: formatearCantidadDisplay(peso),
         unidad: alimento.unidad || 'g',
       };
     });
@@ -634,10 +860,10 @@ export class MealPage {
 
   private obtenerSubcategoriasAlimentosYComidas(): string[] {
     const subs: string[] = [];
-    if (this.foodsCatalog.alimentosPersonalizados().length > 0) {
+    if (this.alimentosPersonalizadosCompatibles().length > 0) {
       subs.push(SUBCATEGORIA_ALIMENTOS_CREADOS);
     }
-    const comidas = this.mealsCatalog.comidas();
+    const comidas = this.comidasCompatibles();
     for (const tag of ETIQUETAS_COMIDA_PERSONALIZADA) {
       if (comidas.some((m) => m.etiqueta === tag)) {
         subs.push(tag);
@@ -710,7 +936,7 @@ export class MealPage {
       (cat === CATEGORIA_ALIMENTOS_Y_COMIDAS && sub !== SUBCATEGORIA_ALIMENTOS_CREADOS);
     if (incluirComidas) {
       const mealIdx = this.mealsCatalog.searchIndex();
-      for (const m of this.mealsCatalog.comidas()) {
+      for (const m of this.comidasCompatibles()) {
         if (cat === CATEGORIA_ALIMENTOS_Y_COMIDAS && sub && m.etiqueta !== sub) continue;
         const meta = mealIdx.get(m);
         const nombreNorm = meta ? meta.norm : normalizarTextoBusqueda(m.nombre);
@@ -751,7 +977,7 @@ export class MealPage {
     const rankMap = new Map<Alimento, number>();
     const coinciden: Alimento[] = [];
 
-    for (const a of this.foodsCatalog.alimentos()) {
+    for (const a of this.alimentosCompatibles()) {
       if (!this.coincideCategoria(a, cat, sub)) continue;
       const meta = idx.get(a);
       const nombreNorm = meta ? meta.norm : normalizarTextoBusqueda(a.nombre);
@@ -844,8 +1070,7 @@ export class MealPage {
       const comidasFiltradas =
         sub === SUBCATEGORIA_ALIMENTOS_CREADOS
           ? []
-          : this.mealsCatalog
-              .comidas()
+          : this.comidasCompatibles()
               .filter((m) => !sub || m.etiqueta === sub)
               .sort((a, b) => {
                 const aMatch = a.etiqueta === this.comida() ? 0 : 1;
@@ -856,7 +1081,7 @@ export class MealPage {
       const alimentosFiltrados =
         sub !== '' && sub !== SUBCATEGORIA_ALIMENTOS_CREADOS
           ? []
-          : [...this.foodsCatalog.alimentosPersonalizados()].sort((a, b) =>
+          : [...this.alimentosPersonalizadosCompatibles()].sort((a, b) =>
               ES_COLLATOR.compare(a.nombre, b.nombre),
             );
       this.poolSugerencias.set([
@@ -869,7 +1094,7 @@ export class MealPage {
       return;
     }
 
-    const base = this.foodsCatalog.alimentos().filter((a) => this.coincideCategoria(a, cat, sub));
+    const base = this.alimentosCompatibles().filter((a) => this.coincideCategoria(a, cat, sub));
     const mezclados = [...base];
     for (let i = mezclados.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -878,8 +1103,7 @@ export class MealPage {
 
     const comidasDestacadas =
       cat === ''
-        ? this.mealsCatalog
-            .comidas()
+        ? this.comidasCompatibles()
             .filter((m) => m.etiqueta === this.comida() || m.etiqueta === 'General')
             .map((m) => this.construirSugerenciaComida(m))
         : [];
@@ -917,12 +1141,27 @@ export class MealPage {
     }
   }
 
+  onPesoInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const original = input.value;
+    const limpio = sanitizarDecimalTexto(original);
+    if (limpio !== original) {
+      const start = input.selectionStart;
+      input.value = limpio;
+      if (isPlatformBrowser(this.platformId) && start !== null) {
+        const diff = original.length - limpio.length;
+        const caret = Math.max(0, Math.min(limpio.length, start - Math.max(0, diff)));
+        input.setSelectionRange(caret, caret);
+      }
+    }
+  }
+
   private seleccionarSugerencia(sugerencia: SugerenciaBuscador): void {
     const buscar = this.buscarRef()?.nativeElement;
     const pesoEl = this.pesoRef()?.nativeElement;
     if (!buscar || !pesoEl) return;
 
-    const pesoTexto = pesoEl.value.trim();
+    const pesoTexto = sanitizarDecimalTexto(pesoEl.value.trim());
 
     if (sugerencia.tipo === 'comida') {
       let pesoObjetivo: number | undefined;
@@ -1022,6 +1261,63 @@ export class MealPage {
 
   eliminarItem(index: number): void {
     this.store.eliminarItem(this.comida(), index);
+  }
+
+  onCantidadItemChange(index: number, event: Event): void {
+    const inputEl = event.target as HTMLInputElement;
+    this.aplicarCantidadItem(index, inputEl);
+  }
+
+  onCantidadItemEnter(index: number, event: Event): void {
+    const kb = event as KeyboardEvent;
+    if (kb.isComposing) return;
+    const inputEl = kb.target as HTMLInputElement;
+    this.aplicarCantidadItem(index, inputEl);
+    inputEl.blur();
+  }
+
+  onCantidadItemEscape(index: number, event: Event): void {
+    const kb = event as KeyboardEvent;
+    if (kb.isComposing) return;
+    kb.preventDefault();
+    kb.stopPropagation();
+    const inputEl = kb.target as HTMLInputElement;
+    const actual = this.itemsDisplay()[index];
+    if (actual) {
+      inputEl.value = String(actual.cantidad);
+    }
+    inputEl.blur();
+  }
+
+  private aplicarCantidadItem(index: number, inputEl: HTMLInputElement): void {
+    const displayActual = this.itemsDisplay()[index];
+    if (!displayActual) return;
+    const textoActual = String(displayActual.cantidad);
+    const raw = sanitizarDecimalTexto(inputEl.value.trim());
+    const num = parseFloat(raw);
+
+    if (!Number.isFinite(num) || num <= 0) {
+      this.ui.mostrarToast('Ingresá una cantidad mayor a 0.', 3200, 'error');
+      inputEl.value = textoActual;
+      return;
+    }
+
+    const numActual = parseFloat(textoActual);
+    if (Number.isFinite(numActual) && Math.abs(num - numActual) < 1e-9) {
+      inputEl.value = textoActual;
+      return;
+    }
+
+    const res = this.store.actualizarCantidadItem(this.comida(), index, num);
+    if (!res.ok) {
+      inputEl.value = textoActual;
+      return;
+    }
+
+    const actualizado = this.itemsDisplay()[index];
+    if (actualizado) {
+      inputEl.value = String(actualizado.cantidad);
+    }
   }
 
   toggleGrafico(): void {

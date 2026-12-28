@@ -27,14 +27,16 @@ sources:
     resource: "repo://src/app/services/voice-firebase.client.ts"
   - id: "openwiki-source-f0422d70b7a6e2e7d24760ec"
     resource: "repo://src/app/utils/custom-meal.utils.ts"
+  - id: "openwiki-source-843e17c3254ee8b022aadb60"
+    resource: "repo://src/app/utils/dietary-preference.utils.ts"
   - id: "openwiki-source-4a16c99de11d0fcecc0ec82a"
     resource: "repo://src/app/utils/vdr-referencias.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-12T16:15:33.526Z"
+  at: "2026-12-28T03:21:01.088Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-12T16:15:33.526Z"
+    at: "2026-12-28T03:21:01.088Z"
 ---
 
 # Seguridad cliente, sanitización DOM y prevención de prototipos

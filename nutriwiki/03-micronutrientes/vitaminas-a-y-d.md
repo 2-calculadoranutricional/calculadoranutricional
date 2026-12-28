@@ -59,3 +59,24 @@ Ambas vitaminas requieren presencia de grasa dietética y sales biliares para su
 - La síntesis cutánea vía radiación UVB (`7-dehidrocolesterol -> vitamina D3`) suele resultar insuficiente en invierno de latitudes altas, piel muy pigmentada, adulto mayor o baja exposición solar.
 - El hígado hidroxila D3 a **25(OH)D** (marcador sérico de estado nutricional) y el riñón la activa mediante $1\alpha$-hidroxilasa (estimulada por PTH) a **1,25(OH)2D (calcitriol)**.
 - Promueve absorción intestinal activa de [Calcio y Fósforo](macrominerales-oseos-ca-p-mg.md) y mineralización ósea; en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) cae la activación renal y aparece hiperparatiroidismo secundario.
+
+## Propiedades y beneficios respaldados por evidencia
+
+La **Vitamina A** protege la visión en baja luz, la diferenciación de piel y mucosas, la respuesta inmunitaria y el crecimiento infantil. La **Vitamina D** es esencial para mineralizar hueso y dientes, prevenir raquitismo y osteomalacia, sostener la fuerza muscular y modular la inmunidad.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Como ambas son **liposolubles**, se absorben mucho mejor cuando se consumen junto a grasas saludables (aceite de oliva, huevo, palta, frutos secos).
+- Una cocción suave de zanahoria, calabaza o espinaca rompe paredes celulares y aumenta la disponibilidad de β-caroteno sin destruir su actividad.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Teratogenicidad y hepatotoxicidad (Vitamina A preformada):** nunca superar el UL de `3 000 µg RAE/día` en adultos con suplementos o consumo excesivo de hígado, especialmente en **embarazo o búsqueda gestacional**.
+- **Hipercalcemia (Vitamina D):** el consumo crónico de megadosis (`>100 µg/d` / `4 000 UI`) sin control analítico provoca hipercalcemia, náuseas, deshidratación, litiasis renal y daño vascular.
+
+## Interacciones y poblaciones sensibles
+
+- **Retinoides farmacológicos (isotretinoína):** prohibido combinar con suplementos de vitamina A preformada.
+- **Embarazo, lactancia, lactantes exclusivos y adultos mayores:** grupos prioritarios de vigilancia; los lactantes amamantados suelen requerir profilaxis pediátrica de Vitamina D.
+- **Orlistat, colestiramina y corticoides:** pueden disminuir la absorción o metabolizar más rápido la Vitamina D y A.
+

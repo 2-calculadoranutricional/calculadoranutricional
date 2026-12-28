@@ -6,11 +6,17 @@ import {
   NOMBRE_SODIO,
 } from '../src/app/data/nutrients.data';
 import {
+  calcularCoberturaNutrientes,
+  calcularDesgloseEpaDha,
   calcularEdadDesdeTexto,
   calcularTotalesComida,
   convertir,
+  desglosesEpaDhaIguales,
   dividirNombrePerfil,
   evaluarMetaOLimite,
+  formatearDesgloseEpaDhaDetalle,
+  formatearDesgloseEpaDhaReporte,
+  formatearDesgloseEpaDhaTabla,
   soloLetras,
 } from '../src/app/utils/nutrition.utils';
 
@@ -143,3 +149,167 @@ test('migrarMapaNutrientesLegacy merges 70-nutrient pairs, drops pruned keys, an
   });
   assert.equal(mixto['Metionina + Cisteína'], 450);
 });
+
+test('calcularCoberturaNutrientes distinguishes verified zero, partial coverage, manual entries, and unmeasured sin_datos', () => {
+  const cobVacia = calcularCoberturaNutrientes([]);
+  assert.equal(cobVacia['Molibdeno (Mo)'].estado, 'sin_datos');
+  assert.equal(cobVacia['Molibdeno (Mo)'].total, 0);
+
+  const cobMixta = calcularCoberturaNutrientes([
+    {
+      peso: 100,
+      alimento: {
+        nombre: 'Arroz blanco cocido',
+        composicion: { Energía: 130, Agua: 68.4, 'Vitamina C': 0, Hierro: 0.2 },
+      },
+    },
+    {
+      peso: 100,
+      alimento: {
+        nombre: 'Avena arrollada',
+        composicion: { Energía: 389, Agua: 8.2, 'Vitamina C': 0, 'Molibdeno (Mo)': 160.4 },
+      },
+    },
+    {
+      peso: 100,
+      alimento: {
+        nombre: 'Vitamina B12 (cobalamina)',
+        unidad: 'µg',
+        esManual: true,
+        composicion: { 'Vitamina B12 (cobalamina)': 2.4 },
+      },
+    },
+  ]);
+
+  assert.equal(cobMixta['Energía'].estado, 'completo');
+  assert.equal(cobMixta['Energía'].medidos, 2);
+  assert.equal(cobMixta['Energía'].total, 2);
+
+  assert.equal(cobMixta['Vitamina C'].estado, 'completo');
+  assert.equal(cobMixta['Vitamina C'].medidos, 2);
+
+  assert.equal(cobMixta['Sólidos totales'].estado, 'completo');
+  assert.equal(cobMixta['Sólidos totales'].medidos, 2);
+
+  assert.equal(cobMixta['Molibdeno (Mo)'].estado, 'parcial');
+  assert.equal(cobMixta['Molibdeno (Mo)'].medidos, 1);
+  assert.equal(cobMixta['Molibdeno (Mo)'].total, 2);
+  assert.equal(cobMixta['Molibdeno (Mo)'].tieneManual, false);
+
+  assert.equal(cobMixta['Vitamina B12 (cobalamina)'].estado, 'parcial');
+  assert.equal(cobMixta['Vitamina B12 (cobalamina)'].medidos, 0);
+  assert.equal(cobMixta['Vitamina B12 (cobalamina)'].tieneManual, true);
+
+  assert.equal(cobMixta['Cloruro (Cl)'].estado, 'sin_datos');
+  assert.equal(cobMixta['Cloruro (Cl)'].medidos, 0);
+  assert.equal(cobMixta['Cloruro (Cl)'].total, 2);
+
+  const soloManual = calcularCoberturaNutrientes([
+    {
+      peso: 100,
+      alimento: {
+        nombre: 'Agua manual',
+        unidad: 'ml',
+        esManual: true,
+        composicion: { Agua: 250 },
+      },
+    },
+  ]);
+  assert.equal(soloManual['Agua'].estado, 'completo');
+  assert.equal(soloManual['Agua'].tieneManual, true);
+  assert.equal(soloManual['Molibdeno (Mo)'].estado, 'sin_datos');
+});
+
+test('desglosesEpaDhaIguales compares optional EPA/DHA subfraction records accurately', () => {
+  assert.equal(desglosesEpaDhaIguales(undefined, undefined), true);
+  assert.equal(desglosesEpaDhaIguales({ epa: 1200, dha: 0 }, undefined), false);
+  assert.equal(desglosesEpaDhaIguales({ epa: 5, dha: 38 }, { epa: 5, dha: 38 }), true);
+  assert.equal(desglosesEpaDhaIguales({ epa: 5, dha: 38 }, { epa: 5, dha: 39 }), false);
+});
+
+test('calcularDesgloseEpaDha and formatters separate EPA, DHA, and unsplit manual/custom totals', () => {
+  // 100% EPA food (e.g. 10 g dried nori -> 120 mg EPA, 0 mg DHA)
+  const noriSolo = calcularDesgloseEpaDha([
+    {
+      peso: 10,
+      alimento: {
+        nombre: 'Alga marina nori deshidratada',
+        composicion: { 'EPA + DHA': 1200 },
+        desgloseEpaDha: { epa: 1200, dha: 0 },
+      },
+    },
+  ]);
+  assert.equal(noriSolo.tieneDesglose, true);
+  assert.equal(noriSolo.total, 120);
+  assert.equal(noriSolo.epa, 120);
+  assert.equal(noriSolo.dha, 0);
+  assert.equal(noriSolo.sinDesglose, 0);
+  assert.equal(formatearDesgloseEpaDhaTabla(noriSolo), 'EPA 120 · DHA 0 mg');
+  assert.equal(formatearDesgloseEpaDhaReporte(noriSolo), 'EPA 120 mg · DHA 0 mg');
+  assert.equal(
+    formatearDesgloseEpaDhaDetalle(noriSolo),
+    'Desglose verificado: EPA 120 mg (100%) · DHA 0 mg (0%).',
+  );
+
+  // Mixed catalog food (200 g boiled egg -> 10 mg EPA + 76 mg DHA) + manual supplement (200 mg unsplit)
+  const mixtoConManual = calcularDesgloseEpaDha([
+    {
+      peso: 200,
+      alimento: {
+        nombre: 'Huevo entero cocido',
+        composicion: { 'EPA + DHA': 43 },
+        desgloseEpaDha: { epa: 5, dha: 38 },
+      },
+    },
+    {
+      peso: 100,
+      alimento: {
+        nombre: 'EPA + DHA',
+        esManual: true,
+        composicion: { 'EPA + DHA': 200 },
+      },
+    },
+  ]);
+  assert.equal(mixtoConManual.tieneDesglose, true);
+  assert.equal(mixtoConManual.total, 286);
+  assert.equal(mixtoConManual.epa, 10);
+  assert.equal(mixtoConManual.dha, 76);
+  assert.equal(mixtoConManual.sinDesglose, 200);
+  assert.equal(
+    formatearDesgloseEpaDhaTabla(mixtoConManual),
+    'EPA 10 · DHA 76 · +200 sin desglose',
+  );
+  assert.equal(
+    formatearDesgloseEpaDhaReporte(mixtoConManual),
+    'EPA 10 mg · DHA 76 mg · +200 mg sin desglose',
+  );
+  assert.equal(
+    formatearDesgloseEpaDhaDetalle(mixtoConManual),
+    'Desglose verificado en alimentos: EPA 10 mg · DHA 76 mg (+200 mg sin desglose de registros manuales o alimentos sin separar).',
+  );
+
+  // Manual-only supplement returns null breakdown (no synthetic split)
+  const soloManual = calcularDesgloseEpaDha([
+    {
+      peso: 100,
+      alimento: {
+        nombre: 'EPA + DHA',
+        esManual: true,
+        composicion: { 'EPA + DHA': 250 },
+      },
+    },
+  ]);
+  assert.equal(soloManual.tieneDesglose, false);
+  assert.equal(soloManual.sinDesglose, 250);
+  assert.equal(formatearDesgloseEpaDhaTabla(soloManual), null);
+  assert.equal(formatearDesgloseEpaDhaReporte(soloManual), null);
+  assert.equal(formatearDesgloseEpaDhaDetalle(soloManual), null);
+
+  // Zero intake returns null breakdown
+  const vacio = calcularDesgloseEpaDha([]);
+  assert.equal(vacio.tieneDesglose, false);
+  assert.equal(vacio.total, 0);
+  assert.equal(formatearDesgloseEpaDhaTabla(vacio), null);
+});
+
+

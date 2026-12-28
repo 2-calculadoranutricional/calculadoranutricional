@@ -59,3 +59,23 @@ El potasio (~98% intracelular) mantiene el potencial de membrana en reposo de mi
 ## Cloruro (Cl) y equilibrio ácido-base
 
 Principal anión extracelular; viaja acoplado al sodio en el cloruro sódico (`sal ≈ 40% Na + 60% Cl`), sostiene la secreción gástrica de $\text{HCl}$ y participa en el intercambio cloruro-bicarbonato renal y eritrocitario (efecto Hamburger). Las pérdidas intensas por vómito prolongado provocan alcalosis metabólica hipoclorémica.
+
+## Propiedades y beneficios respaldados por evidencia
+- **Sodio (Na) y Cloruro (Cl)**: en cantidades fisiológicas moderadas, sostienen el volumen plasmático, la presión arterial, la transmisión nerviosa, la contracción muscular y la producción de ácido clorhídrico gástrico necesario para la digestión.
+- **Potasio (K)**: principal catión intracelular; contrarresta el efecto presor del sodio promoviendo natriuresis renal, reduce la presión arterial en adultos con hipertensión y resulta esencial para la excitabilidad neuromuscular y el ritmo cardíaco (OMS/NASEM).
+
+## Preparación, fuentes y biodisponibilidad
+- **Reducir sodio oculto**: la mayor parte del sodio en la dieta urbana proviene de panadería, fiambres, quesos curados, caldos concentrados, salsas y ultraprocesados más que del salero de mesa; enjuagar legumbres/vegetales enlatados y sazonar con hierbas, ajo, especias y cítricos reduce el sodio sin sacrificar sabor.
+- **Aumentar potasio desde alimentos**: priorizar frutas, verduras, tubérculos, legumbres y frutos secos sin sal; la cocción por hervido abundante lixivia potasio hacia el agua, por lo que cocinar al vapor, hornear o aprovechar el caldo de cocción preserva mejor el mineral.
+- **Relación Na:K**: acercar el sodio al techo saludable (`< 2.000 mg/d` OMS) mientras se cubre el aporte de potasio favorece el equilibrio cardiovascular.
+
+## Advertencias, precauciones y contraindicaciones
+- **Sodio (CDRR: 2.300 mg/d NASEM / meta OMS < 2.000 mg/d)**: el exceso sostenido eleva el riesgo de hipertensión arterial, accidente cerebrovascular, enfermedad cardiovascular y daño renal. En la calculadora, un sodio bajo en alimentos frescos **no** activa alerta roja (banda dual `AI–CDRR`).
+- **Potasio (suplementos)**: no existe un UL para potasio proveniente de alimentos en personas con función renal normal, pero los suplementos concentrados o sustitutos de sal con `KCl` pueden causar irritación gastrointestinal o hiperpotasemia peligrosa si hay disfunción renal.
+- **Cloruro**: asociado mayoritariamente al cloruro sódico; un consumo elevado de sal también eleva la carga osmótica e hipertensiva junto con el sodio.
+
+## Interacciones y poblaciones sensibles
+- **Enfermedad renal crónica e hiperpotasemia**: las personas con tasa de filtrado glomerular reducida deben individualizar tanto sodio como potasio con su nefrólogo/nutricionista; evitar sustitutos de sal a base de cloruro de potasio sin autorización clínica.
+- **Fármacos que alteran electrolitos**: inhibidores de la ECA (`IECA`), `ARA-II`, ahorradores de potasio (espironolactona) y `AINEs` favorecen retención de potasio; en cambio, diuréticos de asa o tiazidas pueden provocar hipopotasemia o hiponatremia.
+- **Sudoración extrema, vómitos o diarrea**: requieren reposición equilibrada de agua y electrolitos; tanto la deshidratación como la sobrehidratación exclusiva con agua sin sodio en esfuerzos muy prolongados pueden desbalancear la natremia.
+

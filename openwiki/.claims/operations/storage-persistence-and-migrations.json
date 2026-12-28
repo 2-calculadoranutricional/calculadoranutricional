@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2d6aad6e9101db06cb32e57efd63522954852b2f81f063fbfcaf1752ebff913e",
+  "pageVersion": "sha256:aaf01417c7941c32b703da4a071b525b37a7d963fcbf735443b78caa99809dfd",
   "claims": [
     {
       "id": "storage-v2-v1-keys",
       "statement": "NutritionStore define STORAGE_KEY='calculadora_nutricional_state_v2', LEGACY_STORAGE_KEY='calculadora_nutricional_state_v1' y GHOST_USER_KEY='Calculadora Nutricional'.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L40-L47",
+          "resource": "repo://src/app/services/nutrition-store.ts#L46-L53",
           "version": "repo-lines-v1:44d052df34d038686c1f2fc4c3e1790ec6f3a99df3d4bca5cf46151b07ae34ac:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY1OGU2YjlmNTRlY2IyY2FkMmM4MjAzZWJlZWRjOTJkNDVkYTZiNmU5ZDY3ZThkZjdiMTI1Y2FhNzc3NjhhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZkMjgzZGYyYjk2ZjgwYzVhZTU1MDgyODI4OGQyZjU3ZDQ3ODA1ODdkMWYzZWQ5ZmQ0NWFjNWVjNTRjMGY4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWViZGJmNjA5ZDRlNzZkYjVjMTczODgwZTIwYWRhZmY5MWM2NjNhNWVlNjFiMmM3ZDA5YThjMDg1NDdiYTk0ZSJ9"
         }
       ]
@@ -42,15 +42,15 @@
     },
     {
       "id": "storage-dated-history-and-rain",
-      "statement": "hidratarMultiPerfil migra claves legadas ${userKey}-${comida} a claves fechadas ${userKey}-${YYYY-MM-DD}-${comida}, descarta usuarios huérfanos, hidrata lluviasIniciadas (tope 2000, clave <= 160) y limpia registros al crear el primer perfil humano o eliminar usuarios.",
+      "statement": "hidratarMultiPerfil migra claves legadas ${userKey}-${comida} a claves fechadas ${userKey}-${YYYY-MM-DD}-${comida}, descarta usuarios huérfanos, hidrata lluviasIniciadas (tope 2000, clave <= 160), persiste preferenciaDietetica opcional ('ninguno' | 'vegetariano' | 'vegano') sin romper perfiles heredados y limpia registros al crear el primer perfil humano o eliminar usuarios.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L528-L641",
+          "resource": "repo://src/app/services/nutrition-store.ts#L543-L656",
           "version": "repo-lines-v1:9178c24418795bdbe04494e201483c032f016dd0069e194fed7dd5fd8ac80559:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmZmJkZDQzYjI0MTljNTc5MjEzM2UyNDU0MWJjMDkwNzY1NTgzMTIyYjI4MDVhODU2MzhiYzRlYjI4NDM1NTYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNjI2ZTk4ZWUzZGVhNDJlZWUyMzU3NzRjOTMwNjhlMjVhNjNiMjg4MDhmYzU4MWRhODZkNTVjOGU3NDU5M2M3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkN2NmODg5NzljYjVkNTEwNGNjNzhkYTU1ZDQ0ZmU0YTQyZTdlNjhkZWNjOWI4ZTMyYjA0ZDgxOGRlYmI3MDgwIn0"
         },
         {
-          "resource": "repo://src/app/services/nutrition-store.ts#L1288-L1458",
-          "version": "repo-lines-v1:359d4f6fd21dd4a2f89293dcfaa8b5ce3c990dda8f9b1cf212b3f50a6535db71:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMmI3NDE5NGNhNjE5Njk1YzlkNzU4ZjJlNDAxNTUzNTFkMTgyM2YwOTdhOTU5ODk0YmY1MDY1MjU1OGI0OTYyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwNjBiNDcxYzk3YTNlNWI0Y2MwMWUyZmE0YjNiZWJkMzE5MDNmZjNjYTUyNmUyOWNkMmI2YTZlYmQyZTU1OTk0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzOGFjNjZjMWU3ZGUyNjY3ZTYyMjUzNTZkNDBhNGE4OTUzOWUyNWVlMGM3ODgxZjM0YjlhZGNlZWU1YWE1ZmRiIn0"
+          "resource": "repo://src/app/services/nutrition-store.ts#L1355-L1540",
+          "version": "repo-lines-v1:2fc9b54d0dff90e0946335a1b972352de8a09ce33b1d1a809e0cbf54a1d773de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYzc5NmQ2MWE1OWJhMDgxMTg0MjZjY2NhZjU4ZmI5ZDk0NjA3ZDg0MTBjYjIwZmZmYjYwNmEzYTZjY2JlYzAzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlYTVkM2QxNmY5NTFlZDVjNTE1Yjg0ZTE5ZWYyMjMyNzVlMGIzNDE5Njg0ZTY3Y2UzOTQ0ZTZjNzhkYjE1MTEwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5YjBlMGM1MGU2NDFjNWE2ZWY0MzU3NDAxYTVmYzIxMjAzMjdlODI2YzUwMmYzOTI0MWU2ZWE3ZjJmNGYyZjcwIn0"
         }
       ]
     },
@@ -71,6 +71,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-12T16:15:33.526Z"
+    "at": "2026-12-28T03:21:01.088Z"
   }
 }

@@ -62,3 +62,24 @@ Integra ATP, fosfocreatina, membranas celulares y ADN. En población sana es rar
 
 Cofactor en más de 300 reacciones enzimáticas (todo uso de ATP requiere el complejo `Mg-ATP`). Sus fuentes principales son semillas, frutos secos, legumbres, cacao y granos integrales.
 - **Nota clave sobre su UL**: el límite superior (`250 mg/d` EFSA, `350 mg/d` NASEM) aplica **exclusivamente a sales farmacológicas/suplementos** (que provocan diarrea osmótica), **no** al magnesio intrínseco de los alimentos.
+
+## Propiedades y beneficios respaldados por evidencia
+- **Calcio (Ca)**: sostiene la mineralización ósea y dental junto con fósforo, además de la contracción muscular, la conducción nerviosa, la secreción hormonal y la coagulación sanguínea (NASEM/EFSA).
+- **Fósforo (P)**: forma cristales de hidroxiapatita en hueso y es componente estructural de ATP, ADN/ARN y fosfolípidos de membrana, indispensable para el metabolismo energético celular.
+- **Magnesio (Mg)**: actúa como cofactor en cientos de reacciones enzimáticas dependientes de ATP, síntesis proteica, transmisión neuromuscular, regulación de la glucemia y estabilidad del ritmo cardíaco.
+
+## Preparación, fuentes y biodisponibilidad
+- **Calcio**: lácteos fermentados, pescados pequeños con espina blanda, tofu coagulado con sales de calcio y bebidas vegetales fortificadas presentan alta biodisponibilidad; remojar y cocinar legumbres o elegir verduras bajas en oxalatos (brócoli, col rizada) mejora su absorción respecto a espinaca o acelga cruda.
+- **Fósforo**: abundante en carnes, pescados, huevos, lácteos, semillas y legumbres; el fósforo de aditivos inorgánicos (sales fosfatadas en ultraprocesados) se absorbe en proporción mucho mayor (`~90–100%`) que el fitato vegetal (`~40–50%`).
+- **Magnesio**: frutos secos, semillas, legumbres, granos integrales, cacao sin azúcar y vegetales de hoja verde; el agua mineral rica en magnesio contribuye al aporte diario sin irritar el tracto digestivo.
+
+## Advertencias, precauciones y contraindicaciones
+- **Calcio (UL: 2.500 mg/d EFSA / 2.000–2.500 mg/d NASEM)**: el exceso prolongado mediante suplementos favorece hipercalciuria, litiasis renal (cálculos), estreñimiento e hipercalcemia; priorizar el aporte desde alimentos reales antes de suplementar.
+- **Fósforo (UL: 3.000–4.000 mg/d NASEM)**: ingestas crónicas muy elevadas —sobre todo por aditivos en bebidas y ultraprocesados— alteran la relación `Ca:P`, estimulan PTH y FGF-23 y se asocian con calcificación vascular en enfermedad renal crónica.
+- **Magnesio (UL suplementos: 250 mg/d EFSA / 350 mg/d NASEM)**: dosis farmacológicas elevadas provocan diarrea osmótica, náuseas y calambres abdominales; la toxicidad sistémica grave ocurre principalmente en insuficiencia renal o abuso de laxantes/antiácidos con magnesio.
+
+## Interacciones y poblaciones sensibles
+- **Interacciones farmacológicas**: el calcio y el magnesio forman complejos insolubles que reducen la absorción de **levotiroxina**, **bifosfonatos**, **tetraciclinas**, **fluoroquinolonas** e inhibidores de la integrasa; separar su toma oral al menos 2–4 horas según indicación médica. El calcio también compite en el intestino con el hierro no hemo.
+- **Insuficiencia renal**: requiere control estricto de fósforo (especialmente aditivos), magnesio y calcio bajo supervisión nefrológica debido a la excreción urinaria reducida.
+- **Embarazo, adolescencia y mayores**: tienen demandas elevadas de calcio y magnesio para masa ósea; evitar megadosis de suplementos y acompañar el calcio con un estado adecuado de vitamina D.
+

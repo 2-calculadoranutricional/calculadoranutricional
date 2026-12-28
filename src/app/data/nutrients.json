@@ -4,13 +4,19 @@
       "id": "agua",
       "nombre": "Agua",
       "unidad": "g",
-      "descripcion": "Componente esencial del organismo en todas las edades; permite el transporte de nutrientes, las reacciones celulares, la digestión y la regulación de la temperatura corporal. No aporta energía (0 kcal/g)."
+      "descripcion": "Componente esencial del organismo en todas las edades; permite el transporte de nutrientes, las reacciones celulares, la digestión y la regulación de la temperatura corporal. No aporta energía (0 kcal/g).",
+      "beneficio": "Mantiene la hidratación celular, la termorregulación, la función renal y el rendimiento físico y cognitivo.",
+      "precaucion": "Adultos mayores, fiebre, diarrea o calor aumentan el riesgo de deshidratación; en insuficiencia renal avanzada o cardíaca puede requerirse restricción hídrica.",
+      "nivelPrecaucion": "precaucion"
     },
     {
       "id": "solidos_totales",
       "nombre": "Sólidos totales",
       "unidad": "g",
-      "descripcion": "Materia seca total del alimento (peso total menos el contenido de agua); agrupa la masa conjunta de proteínas, carbohidratos, grasas, vitaminas y minerales."
+      "descripcion": "Materia seca total del alimento (peso total menos el contenido de agua); agrupa la masa conjunta de proteínas, carbohidratos, grasas, vitaminas y minerales.",
+      "beneficio": "Permite comparar la concentración nutricional seca real entre alimentos frescos, cocidos y deshidratados.",
+      "precaucion": "No es un nutriente con meta diaria (VDR); valores altos suelen reflejar menor humedad y mayor densidad calórica por gramo.",
+      "nivelPrecaucion": "info"
     }
   ],
   "Macronutrientes": {
@@ -19,25 +25,37 @@
         "id": "energia",
         "nombre": "Energía",
         "unidad": "kcal",
-        "descripcion": "Cantidad total de energía que aporta el alimento para sostener las funciones vitales, el crecimiento y la actividad física; proviene principalmente de proteínas (4 kcal/g), carbohidratos disponibles (4 kcal/g), fibra fermentable (2 kcal/g), grasas (9 kcal/g) y alcohol (7 kcal/g)."
+        "descripcion": "Cantidad total de energía que aporta el alimento para sostener las funciones vitales, el crecimiento y la actividad física; proviene principalmente de proteínas (4 kcal/g), carbohidratos disponibles (4 kcal/g), fibra fermentable (2 kcal/g), grasas (9 kcal/g) y alcohol (7 kcal/g).",
+        "beneficio": "Sostiene el metabolismo basal, el crecimiento, la termorregulación y el rendimiento físico y mental diario.",
+        "precaucion": "Un exceso sostenido favorece ganancia de grasa visceral y riesgo cardiometabólico; un déficit prolongado compromete masa muscular y función hormonal.",
+        "nivelPrecaucion": "precaucion"
       },
       {
         "id": "proteinas",
         "nombre": "Proteínas",
         "unidad": "g",
-        "descripcion": "Macronutriente esencial en todas las etapas de la vida; aporta nitrógeno y aminoácidos para formar y reparar tejidos, músculo, enzimas, anticuerpos y hormonas. Aporta 4 kcal por gramo."
+        "descripcion": "Macronutriente esencial en todas las etapas de la vida; aporta nitrógeno y aminoácidos para formar y reparar tejidos, músculo, enzimas, anticuerpos y hormonas. Aporta 4 kcal por gramo.",
+        "beneficio": "Preserva la masa muscular y ósea, apoya la inmunidad, la cicatrización y aumenta la saciedad.",
+        "precaucion": "Ingestas bajas aceleran sarcopenia (especialmente en mayores); en enfermedad renal crónica sin diálisis suele requerirse moderar el aporte (>1.3 g/kg/d).",
+        "nivelPrecaucion": "precaucion"
       },
       {
         "id": "carbohidratos",
         "nombre": "Carbohidratos",
         "unidad": "g",
-        "descripcion": "Macronutriente energético principal (4 kcal/g en azúcares y almidón); abastece de glucosa al cerebro, los glóbulos rojos y el músculo, e incluye también la fibra dietética."
+        "descripcion": "Macronutriente energético principal (4 kcal/g en azúcares y almidón); abastece de glucosa al cerebro, los glóbulos rojos y el músculo, e incluye también la fibra dietética.",
+        "beneficio": "Combustible preferente del sistema nervioso central y el ejercicio intenso; en granos enteros y legumbres aporta además fibra y micronutrientes.",
+        "precaucion": "Prioriza carbohidratos complejos con fibra sobre refinados y controla el total junto a azúcares añadidos en prediabetes o diabetes.",
+        "nivelPrecaucion": "precaucion"
       },
       {
         "id": "grasas_totales",
         "nombre": "Grasas totales",
         "unidad": "g",
-        "descripcion": "Macronutriente lipídico esencial (9 kcal/g); forma membranas celulares, facilita la absorción de vitaminas liposolubles (A, D, E, K) y provee ácidos grasos esenciales."
+        "descripcion": "Macronutriente lipídico esencial (9 kcal/g); forma membranas celulares, facilita la absorción de vitaminas liposolubles (A, D, E, K) y provee ácidos grasos esenciales.",
+        "beneficio": "Permite absorber vitaminas A, D, E y K, sintetizar hormonas esteroideas y aportar ácidos grasos esenciales.",
+        "precaucion": "Alta densidad calórica (9 kcal/g); vigila su calidad limitando grasas saturadas (<10% E) y evitando grasas trans.",
+        "nivelPrecaucion": "precaucion"
       }
     ],
     "Componentes de proteínas": {
@@ -46,55 +64,82 @@
           "id": "histidina",
           "nombre": "Histidina",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial en todas las edades; necesario para el crecimiento, la reparación de tejidos y la síntesis de hemoglobina e histamina."
+          "descripcion": "Aminoácido esencial en todas las edades; necesario para el crecimiento, la reparación de tejidos y la síntesis de hemoglobina e histamina.",
+          "beneficio": "Sostiene la síntesis de hemoglobina, carnosina muscular y el crecimiento tisular.",
+          "precaucion": "Sin límite superior (UL) para fuentes alimentarias; evitar suplementos aislados en megadosis sin control profesional.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "isoleucina",
           "nombre": "Isoleucina",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial de cadena ramificada; participa en la síntesis de proteínas musculares, la regulación glucémica y la producción de energía."
+          "descripcion": "Aminoácido esencial de cadena ramificada; participa en la síntesis de proteínas musculares, la regulación glucémica y la producción de energía.",
+          "beneficio": "Favorece la captación muscular de glucosa, la recuperación física y la síntesis proteica.",
+          "precaucion": "Sin UL dietético; precaución con suplementos concentrados de BCAA si existen trastornos metabólicos de aminoácidos.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "leucina",
           "nombre": "Leucina",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial de cadena ramificada; señal principal para activar la síntesis de proteínas musculares en crecimiento, adultez y envejecimiento."
+          "descripcion": "Aminoácido esencial de cadena ramificada; señal principal para activar la síntesis de proteínas musculares en crecimiento, adultez y envejecimiento.",
+          "beneficio": "Principal activador (vía mTORC1) de la síntesis y preservación muscular en todas las edades.",
+          "precaucion": "Sin UL dietético; dosis aisladas muy altas en suplementos pueden desplazar otros aminoácidos ramificados y generar malestar digestivo.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "lisina",
           "nombre": "Lisina",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial; indispensable para construir proteínas corporales, formar colágeno, absorber calcio y sintetizar carnitina."
+          "descripcion": "Aminoácido esencial; indispensable para construir proteínas corporales, formar colágeno, absorber calcio y sintetizar carnitina.",
+          "beneficio": "Clave para la formación de colágeno, síntesis de carnitina, inmunidad y absorción de calcio.",
+          "precaucion": "Suele ser limitante en dietas basadas casi solo en cereales; conviene complementarla con legumbres en el día.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "metionina_cisteina",
           "nombre": "Metionina + Cisteína",
           "unidad": "mg",
-          "descripcion": "Par oficial de aminoácidos azufrados (SAA) en las tablas DRI/OMS; la metionina es esencial y precursora directa de la cisteína, por lo que ambos se evalúan en conjunto."
+          "descripcion": "Par oficial de aminoácidos azufrados (SAA) en las tablas DRI/OMS; la metionina es esencial y precursora directa de la cisteína, por lo que ambos se evalúan en conjunto.",
+          "beneficio": "Precursores del glutatión antioxidante, la taurina y la metilación celular (SAM).",
+          "precaucion": "Suelen ser limitantes en legumbres; se equilibran fácilmente con cereales, semillas o huevo. La cisteína puede volverse condicionalmente esencial en hepatopatía grave.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "fenilalanina_tirosina",
           "nombre": "Fenilalanina + Tirosina",
           "unidad": "mg",
-          "descripcion": "Par oficial de aminoácidos aromáticos (AAA) en las tablas DRI/OMS; la fenilalanina es esencial y se convierte en tirosina para formar catecolaminas y hormonas tiroideas."
+          "descripcion": "Par oficial de aminoácidos aromáticos (AAA) en las tablas DRI/OMS; la fenilalanina es esencial y se convierte en tirosina para formar catecolaminas y hormonas tiroideas.",
+          "beneficio": "Base para sintetizar hormonas tiroideas (T3/T4), dopamina, noradrenalina y melanina.",
+          "precaucion": "En fenilcetonuria (PKU) la fenilalanina debe restringirse estrictamente bajo seguimiento médico.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "treonina",
           "nombre": "Treonina",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial; necesario para el recambio de proteínas, la formación de la barrera mucosa intestinal y la respuesta inmunitaria."
+          "descripcion": "Aminoácido esencial; necesario para el recambio de proteínas, la formación de la barrera mucosa intestinal y la respuesta inmunitaria.",
+          "beneficio": "Mantiene la integridad de la mucosa intestinal (mucinas) y apoya la producción de anticuerpos.",
+          "precaucion": "Sin UL dietético; se cubre con normalidad en dietas variadas con proteína adecuada.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "triptofano",
           "nombre": "Triptófano",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial; participa en la síntesis proteica y es precursor de serotonina, melatonina y niacina endógena (vitamina B3)."
+          "descripcion": "Aminoácido esencial; participa en la síntesis proteica y es precursor de serotonina, melatonina y niacina endógena (vitamina B3).",
+          "beneficio": "Precursor de serotonina, melatonina (ciclo sueño-vigilia) y vitamina B3 endógena.",
+          "precaucion": "Suplementos aislados de triptófano o 5-HTP pueden interactuar con antidepresivos ISRS y otros fármacos serotoninérgicos.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "valina",
           "nombre": "Valina",
           "unidad": "mg",
-          "descripcion": "Aminoácido esencial de cadena ramificada; contribuye al metabolismo energético, la reparación tisular y el mantenimiento muscular."
+          "descripcion": "Aminoácido esencial de cadena ramificada; contribuye al metabolismo energético, la reparación tisular y el mantenimiento muscular.",
+          "beneficio": "Apoya el metabolismo energético muscular y la reparación de tejidos tras el esfuerzo.",
+          "precaucion": "Sin UL dietético; evitar megadosis aisladas sin supervisión nutricional.",
+          "nivelPrecaucion": "info"
         }
       ]
     },
@@ -104,13 +149,19 @@
           "id": "omega_3_ala",
           "nombre": "Omega 3 (ácido alfa-linolénico)",
           "unidad": "g",
-          "descripcion": "Ácido graso poliinsaturado omega-3 estrictamente esencial en todas las edades; forma parte de las membranas celulares y es precursor limitado de EPA y DHA."
+          "descripcion": "Ácido graso poliinsaturado omega-3 estrictamente esencial en todas las edades; forma parte de las membranas celulares y es precursor limitado de EPA y DHA.",
+          "beneficio": "Esencial para membranas celulares y apoyo cardiovascular; abundante en chía, lino y nueces.",
+          "precaucion": "La conversión humana a EPA y DHA es muy baja (<1–10%), por lo que no siempre reemplaza el aporte directo de EPA + DHA.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "omega_6_la",
           "nombre": "Omega 6 (ácido linoleico)",
           "unidad": "g",
-          "descripcion": "Ácido graso poliinsaturado omega-6 estrictamente esencial en todas las edades; mantiene la barrera cutánea y es precursor del ácido araquidónico."
+          "descripcion": "Ácido graso poliinsaturado omega-6 estrictamente esencial en todas las edades; mantiene la barrera cutánea y es precursor del ácido araquidónico.",
+          "beneficio": "Protege la barrera cutánea, contribuye a reducir el colesterol c-LDL cuando sustituye grasas saturadas y sostiene el crecimiento.",
+          "precaucion": "Conviene equilibrarlo con fuentes de omega-3 (ALA y EPA + DHA) evitando desplazarlos con exceso de aceites refinados.",
+          "nivelPrecaucion": "info"
         }
       ],
       "Ácidos grasos omega-3 de cadena larga": [
@@ -118,7 +169,10 @@
           "id": "epa_dha",
           "nombre": "EPA + DHA",
           "unidad": "mg",
-          "descripcion": "Suma oficial de ácidos grasos poliinsaturados omega-3 de cadena larga (eicosapentaenoico + docosahexaenoico) recomendada por EFSA y FAO/OMS para el desarrollo cerebral, retiniano y la salud cardiovascular."
+          "descripcion": "Suma oficial de ácidos grasos poliinsaturados omega-3 de cadena larga (eicosapentaenoico + docosahexaenoico) recomendada por EFSA y FAO/OMS para el desarrollo cerebral, retiniano y la salud cardiovascular.",
+          "beneficio": "Apoya el desarrollo cerebral y visual, ayuda a reducir triglicéridos y contribuye a la salud cardiovascular.",
+          "precaucion": "Dosis altas en suplementos (>3 000 mg/d) pueden aumentar riesgo de sangrado con anticoagulantes o de fibrilación auricular; consultar al médico.",
+          "nivelPrecaucion": "precaucion"
         }
       ]
     },
@@ -127,7 +181,10 @@
         "id": "fibra_total",
         "nombre": "Fibra total",
         "unidad": "g",
-        "descripcion": "Fracción de carbohidratos vegetales no digeribles en el intestino delgado (soluble e insoluble). Cuenta con ingesta adecuada (DRI) desde el año de vida hasta la tercera edad por su rol en tránsito intestinal, microbiota, glucemia y lípidos."
+        "descripcion": "Fracción de carbohidratos vegetales no digeribles en el intestino delgado (soluble e insoluble). Cuenta con ingesta adecuada (DRI) desde el año de vida hasta la tercera edad por su rol en tránsito intestinal, microbiota, glucemia y lípidos.",
+        "beneficio": "Mejora el tránsito intestinal, alimenta la microbiota, modera picos de glucemia y ayuda a reducir el colesterol c-LDL.",
+        "precaucion": "Aumentos bruscos sin suficiente agua pueden causar hinchazón o estreñimiento; separar de ciertos medicamentos (p. ej. levotiroxina) si se consume en suplementos concentrados.",
+        "nivelPrecaucion": "precaucion"
       }
     ]
   },
@@ -138,25 +195,37 @@
           "id": "vitamina_a",
           "nombre": "Vitamina A",
           "unidad": "µg",
-          "descripcion": "Vitamina liposoluble esencial en todas las edades para la visión, la diferenciación celular, los epitelios, el crecimiento infantil y la inmunidad (expresada en µg de equivalentes de actividad de retinol, RAE)."
+          "descripcion": "Vitamina liposoluble esencial en todas las edades para la visión, la diferenciación celular, los epitelios, el crecimiento infantil y la inmunidad (expresada en µg de equivalentes de actividad de retinol, RAE).",
+          "beneficio": "Indispensable para la visión nocturna, el mantenimiento de piel y mucosas, el crecimiento y la defensa inmune.",
+          "precaucion": "El exceso de retinol preformado (UL 3 000 µg/d adultos) es hepatotóxico y teratogénico en embarazo; los carotenoides vegetales no producen hipervitaminosis A.",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "vitamina_d",
           "nombre": "Vitamina D",
           "unidad": "µg",
-          "descripcion": "Vitamina liposoluble esencial en todo el ciclo vital para absorber calcio y fósforo, mineralizar huesos y dientes y sostener la función muscular e inmune (colecalciferol/ergocalciferol)."
+          "descripcion": "Vitamina liposoluble esencial en todo el ciclo vital para absorber calcio y fósforo, mineralizar huesos y dientes y sostener la función muscular e inmune (colecalciferol/ergocalciferol).",
+          "beneficio": "Favorece la absorción de calcio y fósforo, la mineralización ósea, la fuerza muscular y la inmunidad.",
+          "precaucion": "Megadosis prolongadas (>UL 100 µg/d / 4 000 UI desde ≥9 años) pueden causar hipercalcemia, litiasis renal y daño vascular.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "vitamina_e",
           "nombre": "Vitamina E",
           "unidad": "mg",
-          "descripcion": "Vitamina liposoluble antioxidante esencial en todas las edades; protege los ácidos grasos poliinsaturados de las membranas celulares frente al daño oxidativo (referida a alfa-tocoferol)."
+          "descripcion": "Vitamina liposoluble antioxidante esencial en todas las edades; protege los ácidos grasos poliinsaturados de las membranas celulares frente al daño oxidativo (referida a alfa-tocoferol).",
+          "beneficio": "Protege membranas celulares y lipoproteínas frente a la oxidación lipídica en todo el organismo.",
+          "precaucion": "Suplementos por encima del UL (300 mg/d EFSA conservador) aumentan riesgo de sangrado e interfieren con la vitamina K y anticoagulantes.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "vitamina_k",
           "nombre": "Vitamina K",
           "unidad": "µg",
-          "descripcion": "Vitamina liposoluble esencial desde el nacimiento hasta la vejez; cofactor indispensable para la coagulación sanguínea y el mantenimiento de proteínas óseas."
+          "descripcion": "Vitamina liposoluble esencial desde el nacimiento hasta la vejez; cofactor indispensable para la coagulación sanguínea y el mantenimiento de proteínas óseas.",
+          "beneficio": "Esencial para la coagulación normal y la fijación de calcio en proteínas óseas como la osteocalcina.",
+          "precaucion": "En tratamiento con warfarina o acenocumarol, mantener una ingesta diaria constante (no eliminarla ni hacer cambios bruscos) para no desestabilizar el INR.",
+          "nivelPrecaucion": "precaucion"
         }
       ],
       "Vitaminas hidrosolubles": [
@@ -164,55 +233,82 @@
           "id": "vitamina_c",
           "nombre": "Vitamina C",
           "unidad": "mg",
-          "descripcion": "Vitamina hidrosoluble antioxidante esencial en todas las edades; participa en la síntesis de colágeno, carnitina y neurotransmisores, la inmunidad y la absorción de hierro no hemo."
+          "descripcion": "Vitamina hidrosoluble antioxidante esencial en todas las edades; participa en la síntesis de colágeno, carnitina y neurotransmisores, la inmunidad y la absorción de hierro no hemo.",
+          "beneficio": "Apoya la síntesis de colágeno, la inmunidad y multiplica la absorción intestinal de hierro vegetal.",
+          "precaucion": "Dosis >2 000 mg/d (UL) pueden causar diarrea osmótica y elevar riesgo de cálculos renales de oxalato; fumadores requieren +35 mg/d.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "vitamina_b1",
           "nombre": "Vitamina B1 (tiamina)",
           "unidad": "mg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; coenzima clave en el metabolismo energético de los carbohidratos y la función del sistema nervioso y cardíaco."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; coenzima clave en el metabolismo energético de los carbohidratos y la función del sistema nervioso y cardíaco.",
+          "beneficio": "Permite obtener energía de los carbohidratos y sostiene la conducción nerviosa y la función cardíaca.",
+          "precaucion": "Sin UL conocido; el consumo crónico de alcohol, vómitos prolongados o desnutrición elevan riesgo grave de déficit (beriberi / encefalopatía de Wernicke).",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "vitamina_b2",
           "nombre": "Vitamina B2 (riboflavina)",
           "unidad": "mg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; precursora de FMN y FAD en reacciones celulares de obtención de energía y mantenimiento de mucosas."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; precursora de FMN y FAD en reacciones celulares de obtención de energía y mantenimiento de mucosas.",
+          "beneficio": "Sostiene el metabolismo energético mitocondrial, la salud de mucosas y activa otras vitaminas B (como B6).",
+          "precaucion": "Sin UL establecido; se degrada con la luz intensa (almacenar lácteos y granos protegidos de UV).",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "vitamina_b3",
           "nombre": "Vitamina B3 (niacina)",
           "unidad": "mg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; precursora de NAD y NADP para el metabolismo energético y la reparación celular (expresada en mg de niacina preformada en tablas de alimentos; el triptófano ingerido también aporta endógenamente)."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; precursora de NAD y NADP para el metabolismo energético y la reparación celular (expresada en mg de niacina preformada en tablas de alimentos; el triptófano ingerido también aporta endógenamente).",
+          "beneficio": "Precursora de NAD/NADP para más de 400 reacciones celulares de energía y reparación de ADN.",
+          "precaucion": "Suplementos de ácido nicotínico >35 mg/d (UL suplementario) pueden causar rubor intenso (flush), hipotensión y toxicidad hepática en megadosis.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "vitamina_b5",
           "nombre": "Vitamina B5 (ácido pantoténico)",
           "unidad": "mg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; componente indispensable de la coenzima A para metabolizar carbohidratos, grasas y proteínas."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; componente indispensable de la coenzima A para metabolizar carbohidratos, grasas y proteínas.",
+          "beneficio": "Base de la coenzima A, necesaria para oxidar grasas, carbohidratos y sintetizar acetilcolina y hormonas.",
+          "precaucion": "Sin UL establecido; muy abundante en alimentos, su déficit aislado es poco frecuente.",
+          "nivelPrecaucion": "info"
         },
         {
           "id": "vitamina_b6",
           "nombre": "Vitamina B6 (piridoxina)",
           "unidad": "mg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades (piridoxina, piridoxal y piridoxamina); coenzima central en el metabolismo de aminoácidos, síntesis de neurotransmisores y formación de hemoglobina."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades (piridoxina, piridoxal y piridoxamina); coenzima central en el metabolismo de aminoácidos, síntesis de neurotransmisores y formación de hemoglobina.",
+          "beneficio": "Cofactor esencial en el metabolismo proteico, síntesis de serotonina/GABA y formación de glóbulos rojos.",
+          "precaucion": "Suplementación crónica sobre el UL conservador EFSA 2023 (12 mg/d) puede provocar neuropatía axonal sensitiva y ataxia.",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "vitamina_b7",
           "nombre": "Vitamina B7 (biotina)",
           "unidad": "µg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; cofactor de enzimas que regulan la gluconeogénesis, la síntesis de ácidos grasos y el catabolismo de aminoácidos."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades; cofactor de enzimas que regulan la gluconeogénesis, la síntesis de ácidos grasos y el catabolismo de aminoácidos.",
+          "beneficio": "Sostiene la síntesis de ácidos grasos, la gluconeogénesis y el mantenimiento de piel, cabello y uñas.",
+          "precaucion": "La clara de huevo cruda (avidina) bloquea su absorción; los suplementos altos pueden falsificar análisis tiroideos y de troponina cardíaca.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "vitamina_b9",
           "nombre": "Vitamina B9 (folato)",
           "unidad": "µg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades y crítica en embarazo y crecimiento; necesaria para sintetizar ADN/ARN, dividir células y prevenir anemias (expresada en µg de equivalentes de folato dietético, EFD)."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades y crítica en embarazo y crecimiento; necesaria para sintetizar ADN/ARN, dividir células y prevenir anemias (expresada en µg de equivalentes de folato dietético, EFD).",
+          "beneficio": "Indispensable para sintetizar ADN, prevenir anemia megaloblástica y defectos del tubo neural en embarazo.",
+          "precaucion": "Exceder 1 000 µg/d de ácido fólico sintético (UL; no aplica a folato natural) puede enmascarar anemia y dejar progresar daño neurológico por déficit de B12.",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "vitamina_b12",
           "nombre": "Vitamina B12 (cobalamina)",
           "unidad": "µg",
-          "descripcion": "Vitamina hidrosoluble esencial en todas las edades (con especial vigilancia en adultos mayores y dietas veganas); indispensable para la síntesis de ADN, la mielina nerviosa y los glóbulos rojos."
+          "descripcion": "Vitamina hidrosoluble esencial en todas las edades (con especial vigilancia en adultos mayores y dietas veganas); indispensable para la síntesis de ADN, la mielina nerviosa y los glóbulos rojos.",
+          "beneficio": "Protege la mielina nerviosa, permite formar glóbulos rojos y participa en la metilación celular.",
+          "precaucion": "Riesgo alto de déficit en dietas veganas sin fortificación/suplementación, >50 años, cirugía bariátrica y uso crónico de metformina o antiácidos (IBP).",
+          "nivelPrecaucion": "precaucion"
         }
       ]
     },
@@ -222,37 +318,55 @@
           "id": "calcio",
           "nombre": "Calcio (Ca)",
           "unidad": "mg",
-          "descripcion": "Macromineral esencial en todas las edades (crítico en crecimiento, embarazo, lactancia y adultez mayor); forma huesos y dientes y regula la contracción muscular, la coagulación y la transmisión nerviosa."
+          "descripcion": "Macromineral esencial en todas las edades (crítico en crecimiento, embarazo, lactancia y adultez mayor); forma huesos y dientes y regula la contracción muscular, la coagulación y la transmisión nerviosa.",
+          "beneficio": "Mineraliza huesos y dientes y regula la contracción muscular, el ritmo cardíaco y la coagulación.",
+          "precaucion": "Suplementos >2 000–2 500 mg/d (UL) elevan riesgo de litiasis renal e hipercalcemia; separar de hierro, levotiroxina y ciertos antibióticos.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "fosforo",
           "nombre": "Fósforo (P)",
           "unidad": "mg",
-          "descripcion": "Macromineral esencial en todas las edades; integrante estructural de huesos, dientes, membranas fosfolipídicas, ácidos nucleicos y ATP celular."
+          "descripcion": "Macromineral esencial en todas las edades; integrante estructural de huesos, dientes, membranas fosfolipídicas, ácidos nucleicos y ATP celular.",
+          "beneficio": "Forma parte del ATP energético, los huesos, los dientes, el ADN y las membranas celulares.",
+          "precaucion": "Los aditivos fosfatados inorgánicos en ultraprocesados se absorben ~90–100% y aceleran calcificación vascular en enfermedad renal crónica (UL 3 000–4 000 mg/d).",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "magnesio",
           "nombre": "Magnesio (Mg)",
           "unidad": "mg",
-          "descripcion": "Macromineral esencial en todas las edades; cofactor en más de 300 reacciones enzimáticas vinculadas a energía, síntesis proteica, hueso y función neuromuscular."
+          "descripcion": "Macromineral esencial en todas las edades; cofactor en más de 300 reacciones enzimáticas vinculadas a energía, síntesis proteica, hueso y función neuromuscular.",
+          "beneficio": "Activa el complejo Mg-ATP, apoya la función muscular y nerviosa, el hueso y la regulación de la presión arterial.",
+          "precaucion": "El UL (250 mg/d EFSA / 350 mg/d NASEM) aplica solo a suplementos (diarrea osmótica); en ERC avanzada se acumula y debe vigilarse.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "sodio",
           "nombre": "Sodio (Na)",
           "unidad": "mg",
-          "descripcion": "Electrolito esencial con rango seguro dual: la Ingesta Adecuada (AI, p. ej. 1.500 mg/día en adultos) cubre pérdidas basales, mientras que el límite CDRR (2.300 mg/día) y la OMS (<2.000 mg/día) protegen la presión arterial sin penalizar días bajos en sodio."
+          "descripcion": "Electrolito esencial con rango seguro dual: la Ingesta Adecuada (AI, p. ej. 1.500 mg/día en adultos) cubre pérdidas basales, mientras que el límite CDRR (2.300 mg/día) y la OMS (<2.000 mg/día) protegen la presión arterial sin penalizar días bajos en sodio.",
+          "beneficio": "Sostiene el volumen sanguíneo, la transmisión nerviosa y el equilibrio hidroelectrolítico.",
+          "precaucion": "Superar 2 000–2 300 mg/d (OMS / CDRR) eleva la presión arterial y el riesgo cardiovascular y renal; la mayoría proviene de alimentos procesados.",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "potasio",
           "nombre": "Potasio (K)",
           "unidad": "mg",
-          "descripcion": "Electrolito esencial en todas las edades; principal catión intracelular necesario para el equilibrio hídrico, el ritmo cardíaco, la contracción muscular y la presión arterial."
+          "descripcion": "Electrolito esencial en todas las edades; principal catión intracelular necesario para el equilibrio hídrico, el ritmo cardíaco, la contracción muscular y la presión arterial.",
+          "beneficio": "Favorece la relajación vascular, ayuda a contrarrestar el exceso de sodio y sostiene la contracción muscular.",
+          "precaucion": "En enfermedad renal crónica avanzada o uso de IECA/ARA-II y diuréticos ahorradores de potasio, el exceso puede provocar hiperpotasemia y arritmias.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "cloruro",
           "nombre": "Cloruro (Cl)",
           "unidad": "mg",
-          "descripcion": "Electrolito esencial en todas las edades; principal anión extracelular que sostiene el equilibrio ácido-base, la presión osmótica y la producción de ácido clorhídrico gástrico."
+          "descripcion": "Electrolito esencial en todas las edades; principal anión extracelular que sostiene el equilibrio ácido-base, la presión osmótica y la producción de ácido clorhídrico gástrico.",
+          "beneficio": "Mantiene el equilibrio ácido-base, la presión osmótica y la secreción gástrica de ácido clorhídrico.",
+          "precaucion": "Como acompaña habitualmente al sodio en la sal de mesa (NaCl), su control práctico sigue el límite diario de sodio.",
+          "nivelPrecaucion": "info"
         }
       ],
       "Oligoelementos": [
@@ -260,43 +374,64 @@
           "id": "hierro",
           "nombre": "Hierro (Fe)",
           "unidad": "mg",
-          "descripcion": "Oligoelemento esencial en todas las edades (crítico en lactancia, infancia, menstruación y embarazo); transporta oxígeno en hemoglobina y mioglobina y apoya el neurodesarrollo y la energía celular."
+          "descripcion": "Oligoelemento esencial en todas las edades (crítico en lactancia, infancia, menstruación y embarazo); transporta oxígeno en hemoglobina y mioglobina y apoya el neurodesarrollo y la energía celular.",
+          "beneficio": "Transporta oxígeno en hemoglobina y mioglobina y sostiene el desarrollo cerebral y la energía.",
+          "precaucion": "El exceso en suplementos (UL 45 mg/d) causa toxicidad gastrointestinal y sobrecarga férrica (especialmente en hemocromatosis); nunca suplementar sin analítica.",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "zinc",
           "nombre": "Zinc (Zn)",
           "unidad": "mg",
-          "descripcion": "Oligoelemento esencial en todas las edades; cofactor estructural y catalítico indispensable para el crecimiento, la inmunidad, la cicatrización y la expresión genética."
+          "descripcion": "Oligoelemento esencial en todas las edades; cofactor estructural y catalítico indispensable para el crecimiento, la inmunidad, la cicatrización y la expresión genética.",
+          "beneficio": "Refuerza la respuesta inmunitaria, la cicatrización, el gusto y el crecimiento celular.",
+          "precaucion": "Suplementos >25 mg/d (EFSA) o >40 mg/d (NASEM) sostenidos bloquean la absorción de cobre y pueden causar anemia y alteración neurológica.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "cobre",
           "nombre": "Cobre (Cu)",
           "unidad": "mg",
-          "descripcion": "Oligoelemento esencial en todas las edades; cofactor de enzimas clave en el metabolismo del hierro, la respiración mitocondrial, el tejido conectivo y la defensa antioxidante."
+          "descripcion": "Oligoelemento esencial en todas las edades; cofactor de enzimas clave en el metabolismo del hierro, la respiración mitocondrial, el tejido conectivo y la defensa antioxidante.",
+          "beneficio": "Permite movilizar el hierro (ceruloplasmina), formar colágeno y sostener la defensa antioxidante.",
+          "precaucion": "Exceder el UL (5 mg/d EFSA / 10 mg/d NASEM) puede provocar daño hepático; altas dosis crónicas de zinc inducen deficiencia de cobre.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "manganeso",
           "nombre": "Manganeso (Mn)",
           "unidad": "mg",
-          "descripcion": "Oligoelemento esencial en todas las edades; cofactor de enzimas antioxidantes (superóxido dismutasa mitocondrial), formación ósea y metabolismo energético."
+          "descripcion": "Oligoelemento esencial en todas las edades; cofactor de enzimas antioxidantes (superóxido dismutasa mitocondrial), formación ósea y metabolismo energético.",
+          "beneficio": "Integra la enzima antioxidante mitocondrial MnSOD y apoya la formación de hueso y cartílago.",
+          "precaucion": "Dosis crónicas >11 mg/d (UL) o acumulación en hepatopatía severa pueden producir neurotoxicidad.",
+          "nivelPrecaucion": "precaucion"
         },
         {
           "id": "selenio",
           "nombre": "Selenio (Se)",
           "unidad": "µg",
-          "descripcion": "Oligoelemento esencial en todas las edades; forma parte de selenoproteínas antioxidantes (glutatión peroxidasas) y activa las hormonas tiroideas."
+          "descripcion": "Oligoelemento esencial en todas las edades; forma parte de selenoproteínas antioxidantes (glutatión peroxidasas) y activa las hormonas tiroideas.",
+          "beneficio": "Protege la tiroides del estrés oxidativo y activa la conversión de hormona tiroidea T4 en T3.",
+          "precaucion": "Ventana estrecha de seguridad: superar el UL EFSA 2023 (255 µg/d) provoca selenosis (caída capilar, uñas frágiles y toxicidad metabólica).",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "yodo",
           "nombre": "Yodo (I)",
           "unidad": "µg",
-          "descripcion": "Oligoelemento esencial en todas las edades (crítico en embarazo, lactancia e infancia); componente indispensable de las hormonas tiroideas (T3 y T4) que regulan el metabolismo y el desarrollo cerebral."
+          "descripcion": "Oligoelemento esencial en todas las edades (crítico en embarazo, lactancia e infancia); componente indispensable de las hormonas tiroideas (T3 y T4) que regulan el metabolismo y el desarrollo cerebral.",
+          "beneficio": "Esencial para sintetizar hormonas tiroideas (T3 y T4), regular el metabolismo y el neurodesarrollo fetal.",
+          "precaucion": "Tanto el déficit como el exceso (UL 600 µg/d EFSA / 1 100 µg/d NASEM, p. ej. algas kombu/kelp) pueden desencadenar hipo o hipertiroidismo.",
+          "nivelPrecaucion": "alerta"
         },
         {
           "id": "molibdeno",
           "nombre": "Molibdeno (Mo)",
           "unidad": "µg",
-          "descripcion": "Oligoelemento esencial en todas las edades; cofactor de enzimas (sulfito oxidasa, xantina oxidasa, aldehído oxidasa) encargadas de metabolizar aminoácidos azufrados y purinas."
+          "descripcion": "Oligoelemento esencial en todas las edades; cofactor de enzimas (sulfito oxidasa, xantina oxidasa, aldehído oxidasa) encargadas de metabolizar aminoácidos azufrados y purinas.",
+          "beneficio": "Permite detoxificar sulfitos y metabolizar purinas mediante enzimas hepáticas y renales.",
+          "precaucion": "Rara deficiencia; respetar el UL de 600 µg/d (EFSA) a 2 000 µg/d (NASEM) evitando suplementos innecesarios.",
+          "nivelPrecaucion": "precaucion"
         }
       ]
     },
@@ -305,7 +440,10 @@
         "id": "colina",
         "nombre": "Colina",
         "unidad": "mg",
-        "descripcion": "Nutriente esencial distinto de las vitaminas en todas las etapas (con mayor demanda en embarazo, lactancia y desarrollo infantil); precursor de acetilcolina, fosfolípidos de membrana y grupos metilo."
+        "descripcion": "Nutriente esencial distinto de las vitaminas en todas las etapas (con mayor demanda en embarazo, lactancia y desarrollo infantil); precursor de acetilcolina, fosfolípidos de membrana y grupos metilo.",
+        "beneficio": "Apoya el desarrollo cerebral fetal, la memoria (acetilcolina) y previene acumulación grasa hepática.",
+        "precaucion": "Suplementos >3 500 mg/d (UL) pueden causar hipotensión, sudoración, olor corporal a pescado y malestar digestivo.",
+        "nivelPrecaucion": "precaucion"
       }
     ]
   },
@@ -316,14 +454,20 @@
         "nombre": "Grasas saturadas",
         "unidad": "g",
         "esLimite": true,
-        "descripcion": "Ácidos grasos sin dobles enlaces cuya ingesta elevada eleva el colesterol LDL y el riesgo cardiovascular; la OMS (2023) recomienda mantenerlos por debajo del 10% de la energía diaria."
+        "descripcion": "Ácidos grasos sin dobles enlaces cuya ingesta elevada eleva el colesterol LDL y el riesgo cardiovascular; la OMS (2023) recomienda mantenerlos por debajo del 10% de la energía diaria.",
+        "beneficio": "No son esenciales (el cuerpo las sintetiza); su control ayuda a proteger las arterias al sustituirlas por grasas insaturadas.",
+        "precaucion": "Superar el 10% de la energía (OMS; <6% según AHA en riesgo alto) eleva el colesterol c-LDL y el riesgo coronario.",
+        "nivelPrecaucion": "precaucion"
       },
       {
         "id": "grasas_trans",
         "nombre": "Grasas trans",
         "unidad": "g",
         "esLimite": true,
-        "descripcion": "Ácidos grasos insaturados con configuración trans (sobre todo de aceites parcialmente hidrogenados o fritura repetida); la OMS recomienda mantenerlos por debajo del 1% de la energía diaria o lo más cerca de cero posible."
+        "descripcion": "Ácidos grasos insaturados con configuración trans (sobre todo de aceites parcialmente hidrogenados o fritura repetida); la OMS recomienda mantenerlos por debajo del 1% de la energía diaria o lo más cerca de cero posible.",
+        "beneficio": "Ningún beneficio nutricional demostrado; reducirlas al mínimo mejora rápidamente el perfil lipídico.",
+        "precaucion": "Aumentan c-LDL, Lp(a) e inflamación y bajan c-HDL: la OMS recomienda evitarlas (<1% E o lo más cercano a 0 g).",
+        "nivelPrecaucion": "alerta"
       }
     ],
     "Azúcares con límite máximo": [
@@ -332,7 +476,10 @@
         "nombre": "Azúcares añadidos",
         "unidad": "g",
         "esLimite": true,
-        "descripcion": "Azúcares libres y jarabes incorporados durante el procesamiento o preparación de alimentos y bebidas; la OMS y las guías alimentarias recomiendan mantenerlos por debajo del 10% de la energía diaria (y evitarlos antes de los 2 años)."
+        "descripcion": "Azúcares libres y jarabes incorporados durante el procesamiento o preparación de alimentos y bebidas; la OMS y las guías alimentarias recomiendan mantenerlos por debajo del 10% de la energía diaria (y evitarlos antes de los 2 años).",
+        "beneficio": "No son esenciales; reducirlos favorece mejor salud dental, glucemia estable y menor grasa hepática.",
+        "precaucion": "Mantener <10% de la energía (ideal <5% según OMS; evitar por completo en menores de 2 años) por riesgo de caries, esteatosis y diabetes tipo 2.",
+        "nivelPrecaucion": "precaucion"
       }
     ],
     "Alcohol y estimulantes": [
@@ -341,14 +488,20 @@
         "nombre": "Alcohol (etanol)",
         "unidad": "g",
         "esLimite": true,
-        "descripcion": "Compuesto no esencial de bebidas fermentadas y destiladas que aporta 7 kcal por gramo; la OMS señala que no existe un nivel de consumo seguro libre de riesgo."
+        "descripcion": "Compuesto no esencial de bebidas fermentadas y destiladas que aporta 7 kcal por gramo; la OMS señala que no existe un nivel de consumo seguro libre de riesgo.",
+        "beneficio": "Ningún beneficio nutricional esencial; aporta 7 kcal/g vacías con prioridad metabólica hepática.",
+        "precaucion": "Carcinógeno Grupo 1 (OMS/IARC): no existe un nivel seguro de consumo. Evitar por completo en embarazo, lactancia, menores y hepatopatía.",
+        "nivelPrecaucion": "alerta"
       },
       {
         "id": "cafeina",
         "nombre": "Cafeína",
         "unidad": "mg",
         "esLimite": true,
-        "descripcion": "Alcaloide metilxantínico estimulante presente en café, té, mate, cacao y bebidas energizantes; la EFSA establece un límite seguro de hasta 400 mg/día en adultos sanos y 3 mg/kg/día en niños y adolescentes."
+        "descripcion": "Alcaloide metilxantínico estimulante presente en café, té, mate, cacao y bebidas energizantes; la EFSA establece un límite seguro de hasta 400 mg/día en adultos sanos y 3 mg/kg/día en niños y adolescentes.",
+        "beneficio": "En dosis moderadas aumenta el estado de alerta y puede mejorar ligeramente el rendimiento físico.",
+        "precaucion": "Límite EFSA: <=400 mg/d adultos, <=200 mg/d en embarazo/lactancia y <=3 mg/kg/d en menores; exceso causa ansiedad, insomnio, taquicardia y arritmias.",
+        "nivelPrecaucion": "alerta"
       }
     ]
   }

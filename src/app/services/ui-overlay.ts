@@ -15,8 +15,9 @@ import {
   resolverFichaNutriente,
 } from '../utils/nutriwiki.utils';
 import { LegalTabId } from '../data/legal-documents.data';
+import { PreferenciaDietetica } from '../utils/dietary-preference.utils';
 
-export type WikiMode = 'code' | 'nutrition';
+export type WikiMode = 'code' | 'nutrition' | 'food';
 
 export interface SidebarProfileDraftPatch {
   nombre?: string;
@@ -25,6 +26,7 @@ export interface SidebarProfileDraftPatch {
   altura?: number | null;
   peso?: number | null;
   emoji?: string;
+  preferenciaDietetica?: PreferenciaDietetica;
 }
 
 export interface SidebarProfileSnapshot {
@@ -37,6 +39,7 @@ export interface SidebarProfileSnapshot {
   altura: number | null;
   peso: number | null;
   emoji: string;
+  preferenciaDietetica: PreferenciaDietetica;
 }
 
 export interface SidebarProfileActionResult {
@@ -68,6 +71,7 @@ const PANEL_TITLES: Record<PanelId, string> = {
   settings: 'Ajustes',
   'custom-food': 'Alimentos personalizados',
   'custom-meal': 'Crear comida',
+  'compare-foods': 'Comparar alimentos',
   openwiki: 'Wiki de código',
 };
 
@@ -134,7 +138,12 @@ export class UiOverlay {
       if (legalOpen) {
         this.title.setTitle(`Legal, privacidad y fuentes | ${BASE_TITLE}`);
       } else if (panel === 'openwiki') {
-        const wikiTitle = mode === 'nutrition' ? 'Wiki de Nutrición' : PANEL_TITLES.openwiki;
+        const wikiTitle =
+          mode === 'nutrition'
+            ? 'Wiki de Nutrición'
+            : mode === 'food'
+              ? 'Wiki de Alimentos'
+              : PANEL_TITLES.openwiki;
         this.title.setTitle(`${wikiTitle} | ${BASE_TITLE}`);
       } else if (panel) {
         this.title.setTitle(`${PANEL_TITLES[panel]} | ${BASE_TITLE}`);
@@ -245,6 +254,7 @@ export class UiOverlay {
         altura: patch?.altura ?? null,
         peso: patch?.peso ?? null,
         emoji: patch?.emoji ?? '🙂',
+        preferenciaDietetica: patch?.preferenciaDietetica ?? 'ninguno',
       },
     };
   }
@@ -278,6 +288,19 @@ export class UiOverlay {
       resolved = targetOrNutrient;
     }
     this.wikiMode.set('nutrition');
+    this.nutriwikiPendingTarget.set(resolved);
+    this.nutriwikiPreferReaderMobile.set(preferReaderMobile);
+    this.openPanel('openwiki');
+  }
+
+  openFoodWiki(targetOrFoodId?: string | NutriwikiTarget, preferReaderMobile = false): void {
+    let resolved: NutriwikiTarget | null = null;
+    if (typeof targetOrFoodId === 'string' && targetOrFoodId.trim()) {
+      resolved = { nodeId: targetOrFoodId.trim() };
+    } else if (targetOrFoodId && typeof targetOrFoodId === 'object' && targetOrFoodId.nodeId) {
+      resolved = targetOrFoodId;
+    }
+    this.wikiMode.set('food');
     this.nutriwikiPendingTarget.set(resolved);
     this.nutriwikiPreferReaderMobile.set(preferReaderMobile);
     this.openPanel('openwiki');

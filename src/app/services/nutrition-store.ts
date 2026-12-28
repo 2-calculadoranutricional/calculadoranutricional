@@ -14,10 +14,12 @@ import { Alimento, ComidaItem, UsuarioPerfil } from '../models/nutrition.model';
 import {
   calcularTotalesComida,
   composicionesNutrientesIguales,
+  desglosesEpaDhaIguales,
   convertir,
-  evaluarMetaOLimite,
   soloLetras,
 } from '../utils/nutrition.utils';
+import { formatearReporteNutricional } from '../utils/share-report.utils';
+import { actualizarCantidadItemComida } from '../utils/custom-meal.utils';
 import {
   construirClaveComida,
   desglosarClaveComida,
@@ -32,6 +34,10 @@ import {
   mapearEdadAGrupoEtario,
   obtenerCdrrSodioPorGrupo,
 } from '../utils/vdr-referencias.utils';
+import {
+  PreferenciaDietetica,
+  sanitizarPreferenciaDietetica,
+} from '../utils/dietary-preference.utils';
 import { EmojiCatalog } from './emoji-catalog';
 import { EmojiRain } from './emoji-rain';
 import { FoodsCatalog } from './foods-catalog';
@@ -169,6 +175,10 @@ export class NutritionStore {
   readonly esPerfilHumanoActivo = computed<boolean>(() => {
     const activo = this.usuarioActivo();
     return activo !== GHOST_USER_KEY && Boolean(this.usuariosMap()[activo]);
+  });
+
+  readonly preferenciaDieteticaActiva = computed<PreferenciaDietetica>(() => {
+    return sanitizarPreferenciaDietetica(this.usuarioActualObj()?.preferenciaDietetica);
   });
 
   readonly perfilesHumanos = computed<UsuarioPerfil[]>(() => {
@@ -436,6 +446,7 @@ export class NutritionStore {
           (actualizado.id !== entry.alimento.id ||
             actualizado.categoria !== entry.alimento.categoria ||
             actualizado.subcategoria !== entry.alimento.subcategoria ||
+            !desglosesEpaDhaIguales(actualizado.desgloseEpaDha, entry.alimento.desgloseEpaDha) ||
             !composicionesNutrientesIguales(actualizado.composicion, entry.alimento.composicion))
         ) {
           cambio = true;
@@ -520,6 +531,10 @@ export class NutritionStore {
       perfil.altura = raw['altura'];
     } else if (raw['altura'] === null) {
       perfil.altura = null;
+    }
+    const preferencia = sanitizarPreferenciaDietetica(raw['preferenciaDietetica']);
+    if (preferencia !== 'ninguno') {
+      perfil.preferenciaDietetica = preferencia;
     }
 
     return perfil;
@@ -1105,6 +1120,60 @@ export class NutritionStore {
     this.verificarLluvia();
   }
 
+  actualizarCantidadItem(
+    comida: string,
+    index: number,
+    nuevoValor: number,
+    usuario = this.usuarioActivo(),
+    fecha = this.fechaActiva(),
+  ): { ok: true } | { ok: false; error: string } {
+    const key = construirClaveComida(usuario, fecha, comida);
+    const actuales = this.obtenerItemsComida(comida, usuario, fecha);
+    if (index < 0 || index >= actuales.length) {
+      return { ok: false, error: 'Elemento no encontrado.' };
+    }
+
+    const actual = actuales[index];
+    const res = actualizarCantidadItemComida(actual, nuevoValor);
+    if (!res.ok) {
+      this.ui.mostrarToast(res.error, 3200, 'error');
+      return { ok: false, error: res.error };
+    }
+
+    const listaSinActual = actuales.filter((_, idx) => idx !== index);
+    const totalesComidaSinActual = calcularTotalesComida(listaSinActual);
+    const totalesNuevo = calcularTotalesComida([res.item]);
+    const totalesAnterior = calcularTotalesComida([actual]);
+    const totalesDia = this.calcularComida('total', usuario, fecha);
+
+    for (const [nutriente, nuevoAporte] of Object.entries(totalesNuevo)) {
+      if (typeof nuevoAporte !== 'number' || !Number.isFinite(nuevoAporte) || nuevoAporte <= 0) {
+        continue;
+      }
+      const aporteAnterior = (totalesAnterior[nutriente] as number) || 0;
+      const baseComida = (totalesComidaSinActual[nutriente] as number) || 0;
+      const baseDia = Math.max(0, ((totalesDia[nutriente] as number) || 0) - aporteAnterior);
+      if (baseComida + nuevoAporte > MAX_NUTRIENTE_TOTAL || baseDia + nuevoAporte > MAX_NUTRIENTE_TOTAL) {
+        const msg = `No se puede actualizar "${actual.alimento.nombre}" porque "${nutriente}" superaría el límite de 7 dígitos enteros.`;
+        this.ui.mostrarToast(msg, 3200, 'error');
+        return { ok: false, error: msg };
+      }
+    }
+
+    const siguiente = actuales.map((item, idx) => (idx === index ? res.item : item));
+    this.datosComidasMap.update((map) => {
+      const updated = { ...map, [key]: siguiente };
+      if (fecha === this.fechaHoy()) {
+        updated[`${usuario}-${comida}`] = siguiente;
+      }
+      return updated;
+    });
+
+    this.guardarEnStorage();
+    this.verificarLluvia();
+    return { ok: true };
+  }
+
   dividirAlimentos(
     comida: string,
     divisorTexto: string,
@@ -1292,6 +1361,7 @@ export class NutritionStore {
     edad: number | null;
     peso: number | null;
     altura: number | null;
+    preferenciaDietetica?: PreferenciaDietetica;
     editandoKey?: string | null;
   }): void {
     const editKey = datos.editandoKey ?? null;
@@ -1302,18 +1372,26 @@ export class NutritionStore {
     const nombreLimpio = datos.nombreInput.trim().slice(0, 60);
 
     if (editKey && Object.hasOwn(this.usuariosMap(), editKey)) {
-      this.usuariosMap.update((map) => ({
-        ...map,
-        [editKey]: {
-          ...map[editKey],
-          nombreVisual: nombreLimpio,
-          emoji: emojiSeguro,
-          fechaNacimiento: datos.fechaNacimiento,
-          edad: datos.edad,
-          peso: datos.peso,
-          altura: datos.altura,
-        },
-      }));
+      this.usuariosMap.update((map) => {
+        const prev = map[editKey];
+        const preferencia =
+          datos.preferenciaDietetica !== undefined
+            ? sanitizarPreferenciaDietetica(datos.preferenciaDietetica)
+            : sanitizarPreferenciaDietetica(prev.preferenciaDietetica);
+        return {
+          ...map,
+          [editKey]: {
+            ...prev,
+            nombreVisual: nombreLimpio,
+            emoji: emojiSeguro,
+            fechaNacimiento: datos.fechaNacimiento,
+            edad: datos.edad,
+            peso: datos.peso,
+            altura: datos.altura,
+            preferenciaDietetica: preferencia,
+          },
+        };
+      });
       this.usuarioActivo.set(editKey);
     } else {
       const claveBase = FORBIDDEN_KEYS.has(nombreLimpio) ? `perfil_${nombreLimpio}` : nombreLimpio;
@@ -1334,6 +1412,7 @@ export class NutritionStore {
       nuevo.edad = datos.edad;
       nuevo.peso = datos.peso;
       nuevo.altura = datos.altura;
+      nuevo.preferenciaDietetica = sanitizarPreferenciaDietetica(datos.preferenciaDietetica);
 
       this.usuariosMap.update((map) => ({ ...map, [clave]: nuevo }));
       this.ordenUsuarios.update((ord) => [...ord, clave]);
@@ -1749,63 +1828,65 @@ export class NutritionStore {
     );
   }
 
+  private copiarConTextareaFallback(texto: string): boolean {
+    if (!isPlatformBrowser(this.platformId)) return false;
+    const body = this.doc?.body;
+    if (!body || typeof this.doc.createElement !== 'function' || typeof this.doc.execCommand !== 'function') {
+      return false;
+    }
+
+    const textarea = this.doc.createElement('textarea');
+    textarea.value = texto;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '-9999px';
+    textarea.style.left = '-9999px';
+    textarea.style.opacity = '0';
+    body.appendChild(textarea);
+
+    try {
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, texto.length);
+      return this.doc.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      textarea.remove();
+    }
+  }
+
   compartirResultados(
     comida: string,
     usuario = this.usuarioActivo(),
     fecha = this.fechaActiva(),
   ): string {
-    const totales = this.calcularComida(comida, usuario, fecha);
     const uObj = this.usuariosMap()[usuario];
     const vdrMap = uObj?.vdr ?? this.vdr();
     const distMap = uObj?.distribucionVDR ?? this.distribucionVDR();
     const nombreUsuario =
       usuario !== GHOST_USER_KEY ? soloLetras(uObj?.nombreVisual || usuario).trim() : '';
-    const fechaTexto = formatDateReadable(fecha, this.fechaHoy());
 
-    const titulo =
-      comida === 'total'
-        ? nombreUsuario
-          ? `📊 Resultados Totales de ${nombreUsuario} (${fechaTexto})`
-          : `📊 Resultados Totales (${fechaTexto})`
-        : nombreUsuario
-          ? `🍽️ ${comida} de ${nombreUsuario} (${fechaTexto})`
-          : `🍽️ ${comida} (${fechaTexto})`;
-    let texto = `${titulo}\n\n`;
-
-    const cdrrSodio = obtenerCdrrSodioPorGrupo(mapearEdadAGrupoEtario(uObj?.edad));
-
-    NUTRIENTES_PLANOS.forEach((n) => {
-      const val = +(Number(totales[n.nombre]) || 0).toFixed(2);
-      const base = vdrMap[n.nombre];
-      const esLimiteCeroConfigurado = Boolean(n.esLimite) && base === 0;
-      if (val === 0 && !esLimiteCeroConfigurado) return;
-
-      let porcTxt = '-';
-      let icono = '';
-
-      const obj = comida === 'total' ? 100 : distMap[comida] ?? 25;
-      const evalRes = evaluarMetaOLimite(
-        val,
-        base,
-        obj,
-        comida === 'total',
-        Boolean(n.esLimite),
-        n.nombre,
-        cdrrSodio,
-      );
-      if (evalRes.tieneMeta) {
-        porcTxt = evalRes.porcTxt;
-        icono = evalRes.icono;
+    const itemsPorComida: Record<string, ComidaItem[]> = {};
+    if (comida === 'total') {
+      for (const c of COMIDAS) {
+        itemsPorComida[c] = this.obtenerItemsComida(c, usuario, fecha);
       }
-
-      texto += `${icono} ${n.nombre}: ${val} ${n.unidad} (${porcTxt})\n`;
-    });
-
-    if (isPlatformBrowser(this.platformId) && navigator.clipboard) {
-      navigator.clipboard.writeText(texto).catch((err) => {
-        console.error('Error copiando al portapapeles:', err);
-      });
+    } else {
+      itemsPorComida[comida] = this.obtenerItemsComida(comida, usuario, fecha);
     }
+
+    const texto = formatearReporteNutricional({
+      comida,
+      usuarioKey: usuario,
+      ghostUserKey: GHOST_USER_KEY,
+      perfil: uObj,
+      fecha,
+      fechaHoy: this.fechaHoy(),
+      itemsPorComida,
+      vdr: vdrMap,
+      distribucionVDR: distMap,
+    });
 
     const mensajeToast =
       comida === 'total'
@@ -1816,12 +1897,54 @@ export class NutritionStore {
           ? `${comida.charAt(0).toUpperCase() + comida.slice(1)} de ${nombreUsuario} copiado al portapapeles.`
           : `${comida.charAt(0).toUpperCase() + comida.slice(1)} copiado al portapapeles.`;
 
-    this.ui.mostrarToast(
-      mensajeToast,
-      3200,
-      'copiado',
-      'Listo para pegar y compartir donde quieras.',
-    );
+    const mostrarExito = (): void => {
+      this.ui.mostrarToast(
+        mensajeToast,
+        3200,
+        'copiado',
+        'Listo para pegar y compartir donde quieras.',
+      );
+    };
+
+    const mostrarError = (): void => {
+      this.ui.mostrarToast(
+        'No se pudo copiar al portapapeles.',
+        3500,
+        'error',
+        'Tu navegador bloqueó el acceso al portapapeles.',
+      );
+    };
+
+    if (!isPlatformBrowser(this.platformId)) {
+      mostrarExito();
+      return texto;
+    }
+
+    const tieneClipboard =
+      typeof navigator !== 'undefined' &&
+      Boolean(navigator.clipboard) &&
+      typeof navigator.clipboard.writeText === 'function';
+
+    if (tieneClipboard) {
+      mostrarExito();
+      navigator.clipboard.writeText(texto).catch(() => {
+        if (!this.copiarConTextareaFallback(texto)) {
+          mostrarError();
+        }
+      });
+      return texto;
+    }
+
+    if (typeof this.doc.execCommand === 'function') {
+      if (this.copiarConTextareaFallback(texto)) {
+        mostrarExito();
+      } else {
+        mostrarError();
+      }
+      return texto;
+    }
+
+    mostrarExito();
     return texto;
   }
 }

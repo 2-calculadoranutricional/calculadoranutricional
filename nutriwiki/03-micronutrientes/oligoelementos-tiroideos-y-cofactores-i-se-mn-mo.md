@@ -63,3 +63,24 @@ El **Selenio** tiene una ventana estrecha de seguridad: EFSA redujo en 2023 su l
 
 - **Manganeso (Mn)**: componente de la **superóxido dismutasa mitocondrial (MnSOD)**, piruvato carboxilasa y arginasa; abundante en granos enteros, té, legumbres y frutos secos.
 - **Molibdeno (Mo)**: cofactor de **sulfito oxidasa** (detoxificación de sulfitos de aminoácidos azufrados), **xantina oxidasa** (purinas -> ácido úrico) y aldehído oxidasa; abundante en legumbres y cereales integrales.
+
+## Propiedades y beneficios respaldados por evidencia
+- **Yodo (I)**: sustrato esencial para la síntesis de hormonas tiroideas (`T3` y `T4`), que regulan la tasa metabólica basal, la termogénesis y el neurodesarrollo fetal e infantil.
+- **Selenio (Se)**: forma selenoproteínas como glutatión peroxidasa (defensa antioxidante) y desyodasas tiroideas (conversión de `T4` a `T3` activa), además de apoyar la función inmunitaria y reproductiva.
+- **Manganeso (Mn) y Molibdeno (Mo)**: actúan como cofactores enzimáticos clave en la protección antioxidante mitocondrial (`Mn-SOD`), la formación de matriz ósea/cartílago (`Mn`), la detoxificación de sulfitos y el metabolismo de purinas (`Mo`).
+
+## Preparación, fuentes y biodisponibilidad
+- **Yodo**: la sal yodada en cantidades moderadas, pescados marinos, lácteos y huevos aportan yodo estable; conservar la sal yodada en recipiente cerrado, seco y opaco evita pérdidas por volatilización. Las algas marinas varían enormemente en concentración y conviene moderarlas.
+- **Selenio**: pescados, mariscos, huevos, carnes, legumbres y nueces de Brasil; el contenido vegetal depende fuertemente del suelo donde se cultiva. Una sola nuez de Brasil puede superar ampliamente el requerimiento diario.
+- **Manganeso y Molibdeno**: legumbres, cereales integrales, frutos secos, semillas y verduras de hoja verde cubren fácilmente las necesidades diarias desde la dieta habitual sin necesidad de suplementación.
+
+## Advertencias, precauciones y contraindicaciones
+- **Yodo (UL: 600 µg/d EFSA / 1.100 µg/d NASEM)**: presenta una curva en U estrecha; tanto el déficit como el exceso (algas concentradas, suplementos o antisépticos yodados) pueden desencadenar hipotiroidismo, hipertiroidismo (efecto Jod-Basedow) o tiroiditis autoinmune.
+- **Selenio (UL: 255 µg/d EFSA / 400 µg/d NASEM)**: la selenosis crónica por exceso de suplementos o consumo diario habitual de varias nueces de Brasil produce olor a ajo en el aliento, fragilidad ungueal, caída del cabello, fatiga y alteraciones neurológicas.
+- **Manganeso (UL: 11 mg/d NASEM)** y **Molibdeno (UL: 600 µg/d EFSA / 2.000 µg/d NASEM)**: los excesos rara vez ocurren por alimentos; la sobrecarga de manganeso se relaciona con suplementos, agua contaminada o disfunción hepática (riesgo neurotóxico), y dosis altas de molibdeno pueden interferir con el metabolismo del cobre.
+
+## Interacciones y poblaciones sensibles
+- **Trastornos tiroideos y medicación**: personas con hipotiroidismo, hipertiroidismo, tiroiditis de Hashimoto o tratamiento con **levotiroxina** o antitiroideos deben evitar suplementos de yodo/algas concentradas salvo indicación endocrinológica; **amiodarona** contiene gran cantidad de yodo.
+- **Embarazo y lactancia**: las demandas de yodo y selenio aumentan para proteger el desarrollo cerebral del feto y el lactante; preferir dosis estándar en multivitamínicos prenatales y no exceder el UL.
+- **Hepatopatía crónica y dietas muy restrictivas**: la disfunción hepática reduce la excreción biliar de manganeso (evitar suplementos con `Mn`); las dietas veganas estrictas sin sal yodada requieren asegurar una fuente segura y medida de yodo.
+

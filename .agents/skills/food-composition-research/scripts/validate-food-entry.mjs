@@ -83,7 +83,6 @@ const PLANT_WHOLE_CATEGORIES = new Set([
   'Legumbres',
   'Frutos secos y semillas',
   'Tubérculos y raíces',
-  'Hongos y algas',
 ]);
 
 // Suspicious 1000x unit-slippage ceilings for non-supplement whole foods
@@ -288,11 +287,18 @@ for (const [idx, food] of foodsJson.entries()) {
     }
   }
 
-  // Fiber- and alcohol-adjusted Atwater sanity check
+  // Documented sugar-alcohol (polyol) mass (g/100 g) for foods whose official energy
+  // reflects ~2 kcal/g polyols instead of 4 kcal/g digestible carbohydrates (e.g., MEXT 09017 mannitol).
+  const DOCUMENTED_POLYOLS_G = {
+    alga_kombu_deshidratada: 23.4,
+  };
+
+  // Fiber-, polyol-, and alcohol-adjusted Atwater sanity check
   if (typeof kcal === 'number' && (prot > 0 || carb > 0 || fat > 0 || alc > 0)) {
     const fiberG = typeof fiber === 'number' ? Math.min(carb, fiber) : 0;
-    const availCarbG = Math.max(0, carb - fiberG);
-    const atwater = prot * 4 + availCarbG * 4 + fiberG * 2 + fat * 9 + alc * 7;
+    const polyolG = Math.min(Math.max(0, carb - fiberG), DOCUMENTED_POLYOLS_G[food.id] ?? 0);
+    const availCarbG = Math.max(0, carb - fiberG - polyolG);
+    const atwater = prot * 4 + availCarbG * 4 + (fiberG + polyolG) * 2 + fat * 9 + alc * 7;
     const diff = Math.abs(kcal - atwater);
     if (typeof fiber === 'number') {
       if (diff > Math.max(25, atwater * 0.25)) {
@@ -391,6 +397,37 @@ for (const [idx, food] of foodsJson.entries()) {
       `ERROR ${label}: SFA + ALA + LA + EPA/DHA (${lipidSubSum.toFixed(2)} g) > grasas_totales (${fat} g).`,
     );
     errors++;
+  }
+
+  if (food.desgloseEpaDha !== undefined) {
+    const d = food.desgloseEpaDha;
+    if (
+      !d ||
+      typeof d !== 'object' ||
+      Array.isArray(d) ||
+      typeof d.epa !== 'number' ||
+      !Number.isFinite(d.epa) ||
+      d.epa < 0 ||
+      typeof d.dha !== 'number' ||
+      !Number.isFinite(d.dha) ||
+      d.dha < 0
+    ) {
+      console.error(`ERROR ${label}: invalid desgloseEpaDha object (requires finite non-negative epa and dha).`);
+      errors++;
+    } else if (typeof comp.epa_dha === 'number') {
+      const sum = d.epa + d.dha;
+      if (Math.abs(sum - comp.epa_dha) > 0.5) {
+        console.error(
+          `ERROR ${label}: desgloseEpaDha (epa=${d.epa} + dha=${d.dha} = ${sum}) does not match composicion.epa_dha (${comp.epa_dha}).`,
+        );
+        errors++;
+      }
+    }
+  } else if (typeof comp.epa_dha === 'number' && comp.epa_dha > 0) {
+    console.warn(
+      `WARN  ${label}: composicion.epa_dha (${comp.epa_dha} mg) > 0 without desgloseEpaDha { epa, dha } breakdown.`,
+    );
+    warnings++;
   }
 
   // Biological & category plausibility guards

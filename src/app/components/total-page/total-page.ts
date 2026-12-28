@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   inject,
   signal,
@@ -87,6 +88,21 @@ import { NutrientTable } from '../nutrient-table/nutrient-table';
           </button>
         </div>
 
+        <div class="total-share-actions contenedor0">
+          <button
+            type="button"
+            class="btn-compartir"
+            [attr.data-copied]="copiadoReciente() ? 'true' : null"
+            (click)="compartirResultados()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              {{ copiadoReciente() ? 'check' : 'share' }}
+            </span>
+            <span class="btn-label">{{ copiadoReciente() ? 'Copiado' : 'Compartir' }}</span>
+          </button>
+          <span class="visually-hidden" role="status">{{ estadoCopiaTexto() }}</span>
+        </div>
+
         <section id="seccion0-total" class="seccion-card seccion-card-grafico meal-accent-multi" [class.hidden]="!graficoVisible()">
           <div class="seccion-card-header">
             <span class="seccion-card-title seccion-card-title-with-icon">
@@ -119,15 +135,12 @@ import { NutrientTable } from '../nutrient-table/nutrient-table';
               [vdr]="vdr()"
               [distribucionVdr]="distribucionVdr()"
               comida="total"
+              [items]="store.totalItemsActivo()"
               [mostrarTodos]="false"
               [cdrrSodioMax]="store.cdrrSodioActivo()"
               accentClass="meal-accent-multi"
             />
           </div>
-          <button type="button" class="btn-compartir" (click)="compartirResultados()">
-            <span class="material-symbols-outlined" aria-hidden="true">share</span>
-            <span class="btn-label">Compartir</span>
-          </button>
         </section>
       </div>
     </div>
@@ -136,10 +149,14 @@ import { NutrientTable } from '../nutrient-table/nutrient-table';
 export class TotalPage {
   readonly store = inject(NutritionStore);
   readonly ui = inject(UiOverlay);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly graficoVisible = signal<boolean>(true);
   readonly tablaVisible = signal<boolean>(true);
+  readonly copiadoReciente = signal<boolean>(false);
+  readonly estadoCopiaTexto = signal<string>('');
   private readonly tablaFueToggled = signal<boolean>(false);
+  private copyTimerId: ReturnType<typeof setTimeout> | null = null;
 
   readonly totales = computed(() => {
     this.store.datosComidas();
@@ -162,6 +179,13 @@ export class TotalPage {
   });
 
   constructor() {
+    this.destroyRef.onDestroy(() => {
+      if (this.copyTimerId !== null) {
+        clearTimeout(this.copyTimerId);
+        this.copyTimerId = null;
+      }
+    });
+
     effect(() => {
       const req = this.ui.totalFocusRequest();
       if (!req) return;
@@ -193,5 +217,15 @@ export class TotalPage {
 
   compartirResultados(): void {
     this.store.compartirResultados('total');
+    if (this.copyTimerId !== null) {
+      clearTimeout(this.copyTimerId);
+    }
+    this.copiadoReciente.set(true);
+    this.estadoCopiaTexto.set('Resumen nutricional copiado al portapapeles');
+    this.copyTimerId = setTimeout(() => {
+      this.copiadoReciente.set(false);
+      this.estadoCopiaTexto.set('');
+      this.copyTimerId = null;
+    }, 2200);
   }
 }

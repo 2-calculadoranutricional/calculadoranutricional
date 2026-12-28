@@ -15,6 +15,17 @@ import {
 } from '@angular/core';
 import { UiOverlay, WikiMode } from '../../services/ui-overlay';
 import {
+  FOODWIKI_DOMAIN_LABELS,
+  FOODWIKI_DOMAIN_SECTOR_ANGLES,
+  FOODWIKI_LEGEND_ITEMS,
+  FOODWIKI_SAFETY_FILTER_OPTIONS,
+  FOODWIKI_TYPE_COLOR_CLASS,
+  FoodWikiMeta,
+  FoodWikiQuickCard,
+  FoodWikiSafetyFilter,
+  matchesFoodWikiSafetyFilter,
+} from '../../utils/foodwiki.utils';
+import {
   NUTRIWIKI_DOMAIN_LABELS,
   NUTRIWIKI_DOMAIN_SECTOR_ANGLES,
   NUTRIWIKI_LEGEND_ITEMS,
@@ -29,6 +40,7 @@ import {
   matchesNutriwikiLevelFilter,
   obtenerVecinosSecuenciales,
   ordenarNodosCurriculo,
+  resolverFichaNutriente,
 } from '../../utils/nutriwiki.utils';
 import {
   clampGraphZoom,
@@ -75,6 +87,8 @@ export interface OpenwikiGraphNode {
   clinicalSummary?: NutriwikiClinicalSummary | null;
   sourceIds?: string[];
   nutrientAnchors?: string[];
+  quickCard?: FoodWikiQuickCard | null;
+  foodMeta?: FoodWikiMeta | null;
 }
 
 export interface OpenwikiGraphEdge {
@@ -97,6 +111,7 @@ export interface OpenwikiGraphData {
     sources?: number;
   };
   domains: string[];
+  domainLabels?: Record<string, string>;
   allowedDomains?: string[];
   sourcesRegistry?: NutriwikiSourceRecord[];
   nodes: OpenwikiGraphNode[];
@@ -224,8 +239,18 @@ function createInitialSimNodes(
     degreeMap.set(e.target, (degreeMap.get(e.target) ?? 0) + 1);
   }
 
-  const sectorAngles = mode === 'nutrition' ? NUTRIWIKI_DOMAIN_SECTOR_ANGLES : DOMAIN_SECTOR_ANGLES;
-  const typeColorMap = mode === 'nutrition' ? NUTRIWIKI_TYPE_COLOR_CLASS : TYPE_COLOR_CLASS;
+  const sectorAngles =
+    mode === 'nutrition'
+      ? NUTRIWIKI_DOMAIN_SECTOR_ANGLES
+      : mode === 'food'
+        ? FOODWIKI_DOMAIN_SECTOR_ANGLES
+        : DOMAIN_SECTOR_ANGLES;
+  const typeColorMap =
+    mode === 'nutrition'
+      ? NUTRIWIKI_TYPE_COLOR_CLASS
+      : mode === 'food'
+        ? FOODWIKI_TYPE_COLOR_CLASS
+        : TYPE_COLOR_CLASS;
 
   const domainBuckets = new Map<string, OpenwikiGraphNode[]>();
   for (const n of nodes) {
@@ -291,7 +316,13 @@ function createInitialSimNodes(
       radius: round1(radius),
       degree,
       isAnchor,
-      colorClass: typeColorMap[node.type] ?? (mode === 'nutrition' ? 'nw-type-nutriente' : 'ow-type-concept'),
+      colorClass:
+        typeColorMap[node.type] ??
+        (mode === 'nutrition'
+          ? 'nw-type-nutriente'
+          : mode === 'food'
+            ? 'fw-type-info'
+            : 'ow-type-concept'),
       shortTitle: shortNodeLabel(node.title),
     };
   });
@@ -488,12 +519,20 @@ function quadBezierPoint(
             ×
           </button>
           <h2 id="titulo-openwiki" class="barra-titulo">
-            {{ isNutritionMode() ? 'Wiki de Nutrición' : 'Wiki de código' }}
+            {{
+              isNutritionMode()
+                ? 'Wiki de Nutrición'
+                : isFoodMode()
+                  ? 'Wiki de Alimentos'
+                  : 'Wiki de código'
+            }}
           </h2>
           @if (graph(); as g) {
             <span class="ow-header-summary" aria-label="Estadísticas del grafo">
               @if (isNutritionMode()) {
                 {{ g.stats.pages }} fichas · {{ g.stats.sources ?? g.sourcesRegistry?.length ?? 0 }} fuentes oficiales · {{ g.stats.edges }} enlaces
+              } @else if (isFoodMode()) {
+                {{ g.stats.pages }} alimentos · {{ g.stats.sources ?? g.sourcesRegistry?.length ?? 0 }} fuentes oficiales · {{ g.stats.domains }} categorías
               } @else {
                 {{ g.stats.pages }} páginas · {{ g.stats.claims }} claims · {{ g.stats.edges }} enlaces
               }
@@ -505,7 +544,13 @@ function quadBezierPoint(
           <div
             class="vista-toggle-bar ow-mobile-tabs"
             role="tablist"
-            [attr.aria-label]="isNutritionMode() ? 'Vistas Wiki de Nutrición' : 'Vistas Wiki de código'"
+            [attr.aria-label]="
+              isNutritionMode()
+                ? 'Vistas Wiki de Nutrición'
+                : isFoodMode()
+                  ? 'Vistas Wiki de Alimentos'
+                  : 'Vistas Wiki de código'
+            "
           >
             <button
               type="button"
@@ -550,7 +595,9 @@ function quadBezierPoint(
               {{
                 isNutritionMode()
                   ? 'Cargando Wiki de Nutrición y fuentes oficiales…'
-                  : 'Cargando base de conocimiento de Wiki de código…'
+                  : isFoodMode()
+                    ? 'Cargando Wiki de Alimentos y fuentes oficiales…'
+                    : 'Cargando base de conocimiento de Wiki de código…'
               }}
             </p>
           </div>
@@ -570,10 +617,18 @@ function quadBezierPoint(
                   type="search"
                   class="ow-search-input"
                   [placeholder]="
-                    isNutritionMode() ? 'Buscar nutriente, patología o guía…' : 'Filtrar páginas o tags…'
+                    isNutritionMode()
+                      ? 'Buscar nutriente, patología o guía…'
+                      : isFoodMode()
+                        ? 'Buscar alimento, beneficio o precaución…'
+                        : 'Filtrar páginas o tags…'
                   "
                   [attr.aria-label]="
-                    isNutritionMode() ? 'Buscar en Wiki de Nutrición' : 'Filtrar páginas de Wiki de código'
+                    isNutritionMode()
+                      ? 'Buscar en Wiki de Nutrición'
+                      : isFoodMode()
+                        ? 'Buscar en Wiki de Alimentos'
+                        : 'Filtrar páginas de Wiki de código'
                   "
                   [value]="busqueda()"
                   (input)="onSearchInput($event)"
@@ -590,6 +645,21 @@ function quadBezierPoint(
                       [attr.data-level]="opt.id"
                       [attr.aria-pressed]="nivelActivo() === opt.id"
                       (click)="seleccionarNivel(opt.id)"
+                    >
+                      {{ opt.label }}
+                    </button>
+                  }
+                </div>
+              } @else if (isFoodMode()) {
+                <div class="nw-level-filters" role="group" aria-label="Filtrar alimentos por seguridad">
+                  @for (opt of foodSafetyFilterOptions; track opt.id) {
+                    <button
+                      type="button"
+                      class="nw-level-btn"
+                      [class.is-active]="safetyActivo() === opt.id"
+                      [attr.data-safety]="opt.id"
+                      [attr.aria-pressed]="safetyActivo() === opt.id"
+                      (click)="seleccionarSafety(opt.id)"
                     >
                       {{ opt.label }}
                     </button>
@@ -638,7 +708,13 @@ function quadBezierPoint(
               <div
                 class="ow-page-list"
                 role="listbox"
-                [attr.aria-label]="isNutritionMode() ? 'Fichas de Wiki de Nutrición' : 'Páginas de Wiki de código'"
+                [attr.aria-label]="
+                  isNutritionMode()
+                    ? 'Fichas de Wiki de Nutrición'
+                    : isFoodMode()
+                      ? 'Alimentos de Wiki de Alimentos'
+                      : 'Páginas de Wiki de código'
+                "
               >
                 @for (item of nodosFiltrados(); track item.id) {
                   <button
@@ -658,6 +734,8 @@ function quadBezierPoint(
                             #{{ item.order }} ·
                           }
                           {{ labelDominio(item.domain) }} · {{ levelLabelSummary(item.levels) }}
+                        } @else if (isFoodMode()) {
+                          {{ labelDominio(item.domain) }} · {{ item.type }}
                         } @else {
                           {{ labelDominio(item.domain) }} · {{ item.claimsCount }} claims
                         }
@@ -757,7 +835,13 @@ function quadBezierPoint(
                   class="ow-graph-svg"
                   [attr.viewBox]="svgViewBox()"
                   role="img"
-                  [attr.aria-label]="isNutritionMode() ? 'Mapa de relaciones de Wiki de Nutrición' : 'Mapa de relaciones de Wiki de código'"
+                  [attr.aria-label]="
+                    isNutritionMode()
+                      ? 'Mapa de relaciones de Wiki de Nutrición'
+                      : isFoodMode()
+                        ? 'Mapa de relaciones de Wiki de Alimentos'
+                        : 'Mapa de relaciones de Wiki de código'
+                  "
                 >
                   <defs>
                     <marker
@@ -884,6 +968,8 @@ function quadBezierPoint(
                       <span>{{ doc.readingMinutes ?? 5 }} min lectura</span>
                       <span>·</span>
                       <span>{{ resolvedDocSources().length }} fuentes</span>
+                    } @else if (isFoodMode()) {
+                      <span>{{ resolvedDocSources().length }} fuentes</span>
                     } @else {
                       <span>{{ doc.claimsCount }} claims</span>
                     }
@@ -898,11 +984,22 @@ function quadBezierPoint(
                       }
                     </div>
                   }
+                  @if (isFoodMode()) {
+                    <h1 class="ow-md-h1">{{ doc.title }}</h1>
+                  }
+                  @if (isFoodMode() && doc.foodMeta; as fm) {
+                    <div class="nw-curriculum-meta">
+                      <span><em>{{ fm.scientificName }}</em> · {{ fm.state }}</span>
+                      @if (fm.allergens.length > 0) {
+                        <span>Alérgenos: {{ fm.allergens.join(' · ') }}</span>
+                      }
+                    </div>
+                  }
                   @if (doc.description) {
                     <p class="ow-doc-desc">{{ doc.description }}</p>
                   }
                   @if (doc.tags.length > 0) {
-                    @if (isNutritionMode()) {
+                    @if (isOfficialWikiMode()) {
                       <div class="nw-doc-tags">
                         @for (tag of doc.tags; track tag; let last = $last) {
                           <span>#{{ tag }}</span>
@@ -960,6 +1057,41 @@ function quadBezierPoint(
                       <div class="nw-clinical-row">
                         <dt>Ajuste en calculadora</dt>
                         <dd>{{ cs.ajusteCalculadora }}</dd>
+                      </div>
+                    </dl>
+                  </section>
+                }
+
+                @if (isFoodMode() && doc.quickCard; as qc) {
+                  <section class="nutri-clinical-summary food-quick-summary" aria-label="Ficha rápida del alimento">
+                    <div class="nw-box-title">
+                      <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
+                      <span>Ficha rápida del alimento</span>
+                    </div>
+                    <dl class="nw-clinical-grid">
+                      <div class="nw-clinical-row">
+                        <dt>Origen y perfil</dt>
+                        <dd>{{ qc.origen }}</dd>
+                      </div>
+                      <div class="nw-clinical-row">
+                        <dt>Beneficios principales</dt>
+                        <dd>{{ qc.beneficios }}</dd>
+                      </div>
+                      <div
+                        class="nw-clinical-row"
+                        [class.nw-clinical-row-alert]="doc.foodMeta?.cautionLevel !== 'info'"
+                      >
+                        <dt>
+                          @if (doc.foodMeta?.cautionLevel !== 'info') {
+                            <span class="material-symbols-outlined nw-alert-icon" aria-hidden="true">warning</span>
+                          }
+                          <span>Advertencias y precauciones</span>
+                        </dt>
+                        <dd>{{ qc.precauciones }}</dd>
+                      </div>
+                      <div class="nw-clinical-row">
+                        <dt>Preparación y consumo</dt>
+                        <dd>{{ qc.preparacion }}</dd>
                       </div>
                     </dl>
                   </section>
@@ -1246,7 +1378,25 @@ function quadBezierPoint(
                     </div>
                   }
 
-                  @if (isNutritionMode() && resolvedDocSources().length > 0) {
+                  @if (isFoodMode() && foodNutrientLinks().length > 0) {
+                    <div class="ow-relations-group">
+                      <h3>Nutrientes relacionados en Wiki de Nutrición ({{ foodNutrientLinks().length }})</h3>
+                      <div class="ow-relations-grid">
+                        @for (nl of foodNutrientLinks(); track nl.key) {
+                          <button
+                            type="button"
+                            class="ow-rel-btn"
+                            (click)="abrirNutrienteEnWiki(nl.key)"
+                          >
+                            <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                            <span>{{ nl.label }}</span>
+                          </button>
+                        }
+                      </div>
+                    </div>
+                  }
+
+                  @if (isOfficialWikiMode() && resolvedDocSources().length > 0) {
                     <div class="ow-relations-group">
                       <h3>Fuentes oficiales verificadas ({{ resolvedDocSources().length }})</h3>
                       <div class="nw-sources-grid">
@@ -1310,6 +1460,7 @@ export class OpenwikiModal {
   readonly busqueda = signal('');
   readonly dominioActivo = signal('all');
   readonly nivelActivo = signal<NutriwikiLevelFilter>('all');
+  readonly safetyActivo = signal<FoodWikiSafetyFilter>('all');
   readonly selectedNodeId = signal('quickstart');
   readonly hoveredNodeId = signal<string | null>(null);
   readonly mobileTab = signal<OpenwikiMobileTab>('graph');
@@ -1340,12 +1491,21 @@ export class OpenwikiModal {
 
   readonly activeMode = computed<WikiMode>(() => this.ui.wikiMode());
   readonly isNutritionMode = computed<boolean>(() => this.activeMode() === 'nutrition');
+  readonly isFoodMode = computed<boolean>(() => this.activeMode() === 'food');
+  readonly isOfficialWikiMode = computed<boolean>(
+    () => this.isNutritionMode() || this.isFoodMode(),
+  );
   readonly levelFilterOptions = NUTRIWIKI_LEVEL_FILTER_OPTIONS;
+  readonly foodSafetyFilterOptions = FOODWIKI_SAFETY_FILTER_OPTIONS;
   readonly legendItems = computed(() =>
-    this.isNutritionMode() ? NUTRIWIKI_LEGEND_ITEMS : CODE_LEGEND_ITEMS,
+    this.isNutritionMode()
+      ? NUTRIWIKI_LEGEND_ITEMS
+      : this.isFoodMode()
+        ? FOODWIKI_LEGEND_ITEMS
+        : CODE_LEGEND_ITEMS,
   );
   readonly allowedExternalDomains = computed<readonly string[] | null>(() =>
-    this.isNutritionMode()
+    this.isOfficialWikiMode()
       ? (this.graph()?.allowedDomains ?? OFFICIAL_NUTRITION_ALLOWED_DOMAINS)
       : null,
   );
@@ -1403,11 +1563,14 @@ export class OpenwikiModal {
     if (!g) return [];
     const dom = this.dominioActivo();
     const isNutri = this.isNutritionMode();
+    const isFood = this.isFoodMode();
     const lvl = this.nivelActivo();
+    const safety = this.safetyActivo();
     const q = this.busqueda().trim().toLowerCase();
     const filtered = g.nodes.filter((node) => {
       if (dom !== 'all' && node.domain !== dom) return false;
       if (isNutri && !matchesNutriwikiLevelFilter(node.levels, lvl)) return false;
+      if (isFood && !matchesFoodWikiSafetyFilter(node.foodMeta, safety)) return false;
       if (!q) return true;
       return (
         node.title.toLowerCase().includes(q) ||
@@ -1415,7 +1578,11 @@ export class OpenwikiModal {
         node.tags.some((t) => t.toLowerCase().includes(q)) ||
         node.id.toLowerCase().includes(q) ||
         (node.audience?.toLowerCase().includes(q) ?? false) ||
-        (node.nutrientAnchors?.some((n) => n.toLowerCase().includes(q)) ?? false)
+        (node.nutrientAnchors?.some((n) => n.toLowerCase().includes(q)) ?? false) ||
+        (node.foodMeta?.scientificName?.toLowerCase().includes(q) ?? false) ||
+        (node.foodMeta?.benefitHighlight?.toLowerCase().includes(q) ?? false) ||
+        (node.foodMeta?.cautionHighlight?.toLowerCase().includes(q) ?? false) ||
+        (node.foodMeta?.allergens?.some((a) => a.toLowerCase().includes(q)) ?? false)
       );
     });
     return isNutri ? ordenarNodosCurriculo(filtered) : filtered;
@@ -1430,6 +1597,17 @@ export class OpenwikiModal {
     return this.nodeLookup().get(this.selectedNodeId()) ?? this.graph()?.nodes[0] ?? null;
   });
 
+  readonly foodNutrientLinks = computed(() => {
+    const doc = this.nodoSeleccionado();
+    if (!this.isFoodMode() || !doc?.foodMeta?.nutrientLinks?.length) return [];
+    return doc.foodMeta.nutrientLinks
+      .filter((k) => resolverFichaNutriente(k) !== null)
+      .map((key) => ({
+        key,
+        label: this.formatNutrientLinkLabel(key),
+      }));
+  });
+
   readonly sequentialNeighbors = computed(() => {
     const g = this.graph();
     const sel = this.nodoSeleccionado();
@@ -1442,7 +1620,7 @@ export class OpenwikiModal {
   readonly resolvedDocSources = computed<NutriwikiSourceRecord[]>(() => {
     const g = this.graph();
     const doc = this.nodoSeleccionado();
-    if (!g || !doc || !this.isNutritionMode()) return [];
+    if (!g || !doc || !this.isOfficialWikiMode()) return [];
     const reg = g.sourcesRegistry ?? [];
     if (reg.length === 0 || !doc.sourceIds?.length) return [];
     const allowed = g.allowedDomains ?? OFFICIAL_NUTRITION_ALLOWED_DOMAINS;
@@ -1489,6 +1667,7 @@ export class OpenwikiModal {
     const filterActive =
       this.dominioActivo() !== 'all' ||
       (this.isNutritionMode() && this.nivelActivo() !== 'all') ||
+      (this.isFoodMode() && this.safetyActivo() !== 'all') ||
       this.busqueda().trim().length > 0;
     const w = this.stageWidth();
     const h = this.stageHeight();
@@ -1968,6 +2147,7 @@ export class OpenwikiModal {
       this.busqueda.set('');
       this.dominioActivo.set('all');
       this.nivelActivo.set('all');
+      this.safetyActivo.set('all');
       this.hoveredNodeId.set(null);
       this.mermaidRawSet.set(new Set());
       this.errorCarga.set(null);
@@ -1980,8 +2160,8 @@ export class OpenwikiModal {
     if (cached) {
       if (modeChanged || this.graph() !== cached) {
         this.applyLoadedGraph(cached, mode);
-      } else if (hasPendingTarget && mode === 'nutrition') {
-        this.applyNutriwikiPendingTarget(cached);
+      } else if (hasPendingTarget && (mode === 'nutrition' || mode === 'food')) {
+        this.applyNutriwikiPendingTarget(cached, mode);
       }
       return;
     }
@@ -1994,13 +2174,18 @@ export class OpenwikiModal {
     this.graph.set(data);
     this.initializeSimulation(data, mode);
 
-    if (mode === 'nutrition' && this.applyNutriwikiPendingTarget(data)) {
+    if ((mode === 'nutrition' || mode === 'food') && this.applyNutriwikiPendingTarget(data, mode)) {
       return;
     }
 
     this.pendingAnchor = null;
     this.readerScrollResetPending = true;
-    const defaultRoot = mode === 'nutrition' ? NUTRIWIKI_ROOT_NODE_ID : 'quickstart';
+    const defaultRoot =
+      mode === 'nutrition'
+        ? NUTRIWIKI_ROOT_NODE_ID
+        : mode === 'food'
+          ? (data.nodes[0]?.id ?? 'huevo_entero_crudo')
+          : 'quickstart';
     const hasRoot = data.nodes.some((n) => n.id === defaultRoot);
     if (hasRoot) {
       this.selectedNodeId.set(defaultRoot);
@@ -2011,7 +2196,7 @@ export class OpenwikiModal {
     this.readerScrollNonce.update((n) => n + 1);
   }
 
-  private applyNutriwikiPendingTarget(data: OpenwikiGraphData): boolean {
+  private applyNutriwikiPendingTarget(data: OpenwikiGraphData, mode: WikiMode): boolean {
     const consumed = this.ui.consumeNutriwikiPendingTarget();
     if (!consumed) return false;
 
@@ -2019,13 +2204,14 @@ export class OpenwikiModal {
     const exists = data.nodes.some((n) => n.id === target.nodeId);
     const resolvedId = exists
       ? target.nodeId
-      : data.nodes.some((n) => n.id === NUTRIWIKI_ROOT_NODE_ID)
+      : mode === 'nutrition' && data.nodes.some((n) => n.id === NUTRIWIKI_ROOT_NODE_ID)
         ? NUTRIWIKI_ROOT_NODE_ID
         : (data.nodes[0]?.id ?? this.selectedNodeId());
 
     this.busqueda.set('');
     this.dominioActivo.set('all');
     this.nivelActivo.set('all');
+    this.safetyActivo.set('all');
 
     if (target.anchor) {
       this.pendingAnchor = target.anchor;
@@ -2052,8 +2238,15 @@ export class OpenwikiModal {
     const endpoint =
       mode === 'nutrition'
         ? '/assets/data/nutriwiki-graph.json'
-        : '/assets/data/openwiki-graph.json';
-    const label = mode === 'nutrition' ? 'Wiki de Nutrición' : 'Wiki de código';
+        : mode === 'food'
+          ? '/assets/data/foodwiki-graph.json'
+          : '/assets/data/openwiki-graph.json';
+    const label =
+      mode === 'nutrition'
+        ? 'Wiki de Nutrición'
+        : mode === 'food'
+          ? 'Wiki de Alimentos'
+          : 'Wiki de código';
     try {
       const resp = await fetch(endpoint);
       if (!resp.ok) {
@@ -2087,12 +2280,18 @@ export class OpenwikiModal {
     if (this.isNutritionMode()) {
       return NUTRIWIKI_DOMAIN_LABELS[domain] ?? domain;
     }
+    if (this.isFoodMode()) {
+      return this.graph()?.domainLabels?.[domain] ?? FOODWIKI_DOMAIN_LABELS[domain] ?? domain;
+    }
     return DOMAIN_LABELS[domain] ?? domain;
   }
 
   typeColorClass(type: string): string {
     if (this.isNutritionMode()) {
       return NUTRIWIKI_TYPE_COLOR_CLASS[type] ?? 'nw-type-nutriente';
+    }
+    if (this.isFoodMode()) {
+      return FOODWIKI_TYPE_COLOR_CLASS[type] ?? 'fw-type-info';
     }
     return TYPE_COLOR_CLASS[type] ?? 'ow-type-concept';
   }
@@ -2158,6 +2357,60 @@ export class OpenwikiModal {
   seleccionarNivel(nivel: NutriwikiLevelFilter): void {
     this.nivelActivo.set(nivel);
     this.syncSelectedWithFiltered();
+  }
+
+  seleccionarSafety(safety: FoodWikiSafetyFilter): void {
+    this.safetyActivo.set(safety);
+    this.syncSelectedWithFiltered();
+  }
+
+  abrirNutrienteEnWiki(nutrientKey: string): void {
+    this.ui.openNutriWiki(nutrientKey, true);
+  }
+
+  private formatNutrientLinkLabel(key: string): string {
+    const map: Record<string, string> = {
+      agua: 'Agua',
+      energia: 'Energía',
+      proteinas: 'Proteínas',
+      carbohidratos: 'Carbohidratos',
+      fibra_total: 'Fibra total',
+      grasas_totales: 'Grasas totales',
+      grasas_saturadas: 'Grasas saturadas',
+      grasas_trans: 'Grasas trans',
+      azucares_anadidos: 'Azúcares añadidos',
+      omega_3_ala: 'Omega 3 (ALA)',
+      omega_6_la: 'Omega 6 (LA)',
+      epa_dha: 'EPA + DHA',
+      vitamina_a: 'Vitamina A',
+      vitamina_c: 'Vitamina C',
+      vitamina_d: 'Vitamina D',
+      vitamina_e: 'Vitamina E',
+      vitamina_k: 'Vitamina K',
+      vitamina_b1: 'Vitamina B1 (tiamina)',
+      vitamina_b2: 'Vitamina B2 (riboflavina)',
+      vitamina_b3: 'Vitamina B3 (niacina)',
+      vitamina_b5: 'Vitamina B5',
+      vitamina_b6: 'Vitamina B6',
+      vitamina_b7: 'Vitamina B7 (biotina)',
+      vitamina_b9: 'Vitamina B9 (folato)',
+      vitamina_b12: 'Vitamina B12',
+      colina: 'Colina',
+      calcio: 'Calcio',
+      fosforo: 'Fósforo',
+      magnesio: 'Magnesio',
+      sodio: 'Sodio',
+      potasio: 'Potasio',
+      cloruro: 'Cloruro',
+      hierro: 'Hierro',
+      zinc: 'Zinc',
+      cobre: 'Cobre',
+      selenio: 'Selenio',
+      yodo: 'Yodo',
+      manganeso: 'Manganeso',
+      molibdeno: 'Molibdeno',
+    };
+    return Object.hasOwn(map, key) ? map[key] : key.replaceAll('_', ' ');
   }
 
   private syncSelectedWithFiltered(): void {
@@ -2260,6 +2513,7 @@ export class OpenwikiModal {
       this.hoveredNodeId() !== null ||
       this.dominioActivo() !== 'all' ||
       (this.isNutritionMode() && this.nivelActivo() !== 'all') ||
+      (this.isFoodMode() && this.safetyActivo() !== 'all') ||
       this.busqueda().trim().length > 0
     );
   }
@@ -2280,6 +2534,7 @@ export class OpenwikiModal {
     if (
       this.dominioActivo() !== 'all' ||
       (this.isNutritionMode() && this.nivelActivo() !== 'all') ||
+      (this.isFoodMode() && this.safetyActivo() !== 'all') ||
       this.busqueda().trim().length > 0
     ) {
       return this.filteredIdsSet().has(nodeId);

@@ -58,3 +58,24 @@ El $\alpha$-tocoferol es la única forma de vitamina E retenida preferentemente 
 - **Menaquinonas (`K2`, MK-n)**: presentes en fermentados y quesos, además de síntesis parcial por microbiota colónica.
 - Actúa como cofactor obligado de la $\gamma$-glutamil carboxilasa para activar los factores de coagulación **II (protrombina), VII, IX y X**, proteínas anticoagulantes C/S y proteínas óseas como **osteocalcina** y MGP vascular.
 - En recién nacidos la reserva placentaria es mínima y se indica profilaxis neonatal; en adultos tratados con warfarina o acenocumarol no debe eliminarse la vitamina K sino **mantenerla estable día a día** ([Interacciones fármaco-nutriente](../patologias/interacciones-farmaco-nutriente.md)).
+
+## Propiedades y beneficios respaldados por evidencia
+
+La **Vitamina E** protege los ácidos grasos poliinsaturados de las membranas celulares y lipoproteínas frente al estrés oxidativo. La **Vitamina K** resulta indispensable para la cascada normal de coagulación sanguínea y la carboxilación de proteínas que fijan calcio en el tejido óseo.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Acompañar hojas verdes (fuentes de K1) y semillas/frutos secos (fuentes de E) con grasas saludables facilita su incorporación micelar.
+- El calor extremo y la oxidación prolongada degradan el α-tocoferol en aceites vegetales; preferir aceites en envases opacos y evitar reutilizar aceite de fritura.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Riesgo de sangrado por megadosis de Vitamina E:** suplementos por encima del UL conservador EFSA (`300 mg/d`) o NASEM (`1 000 mg/d`) alteran la coagulación dependiente de Vitamina K.
+- **No sustituir tratamiento anticoagulante:** la Vitamina K dietética nunca debe manipularse bruscamente por cuenta propia cuando se toman antagonistas de la vitamina K.
+
+## Interacciones y poblaciones sensibles
+
+- **Warfarina / acenocumarol (AVK):** mantener constante el aporte diario de alimentos muy ricos en Vitamina K (espinaca, acelga, col rizada, perejil).
+- **Anticoagulantes, antiagregantes y quimioterapia/radioterapia:** evitar suplementos altos de Vitamina E sin aprobación médica.
+- **Recién nacidos y síndromes de malabsorción grasa (celiaquía no tratada, insuficiencia pancreática):** requieren control especializado.
+

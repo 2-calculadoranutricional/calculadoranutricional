@@ -143,3 +143,79 @@ Firebase Hosting cobra **$0.15 USD por GB** transferido después de los 10 GB gr
    - Recién ahí activás la nube **naranja (Proxied)** y configurás reglas de caché para activos estáticos/JSON.
 3. Cloudflare absorbe el tráfico repetido con **ancho de banda ilimitado gratis ($0)** y frena bots/ataques DDoS antes de que toquen Firebase.
 4. Cada vez que hagas un nuevo `firebase deploy`, tocá **"Purge Cache"** en Cloudflare (o automatizalo) para que los usuarios reciban la versión nueva al instante.
+
+---
+
+## 8. Hoja de Ruta Maestra: Miles de Alimentos + Chatbot IA (Embudo de 3 Capas «Decision 2 Ready»)
+
+Estrategia arquitectónica para escalar la calculadora a **5.000–10.000+ alimentos** e integrar un **Chatbot Nutricional** con velocidad instantánea, costo mínimo y casi cero alucinaciones, preparado para aprovechar **Gemini Decision 2** (`gemini-decision-2`) + **Gemini 3.5 Flash-Lite** (`gemini-3.5-flash-lite`) en cuanto **Firebase AI Logic** (`@firebase/ai`) incorpore la Decisions API.
+
+> **Nota sobre los dos tipos de hash en la app:**
+> - **Tablas Hash (`Map` / `Set`):** búsqueda en memoria en tiempo constante $O(1)$ (índice invertido para el buscador de alimentos y wikis).
+> - **Hashes criptográficos SHA-256:** verificación de integridad y caché (`.claims/` y `repo-lines-v1` en Code Wiki + versionado de catálogo/NutriWiki en IndexedDB).
+
+### Fase 1 — Capa 1: Base escalable para miles de alimentos y ambas wikis *(0 costo IA · <2 ms · 100% offline)*
+1. **Motor local de índice invertido con tablas hash (`Map<token, Set<id>>`):**
+   - Se precalcula una sola vez al cargar el catálogo para buscar entre miles de alimentos sin lag al escribir (sin llamar nunca a la IA en el buscador tradicional).
+   - **Normalización sin tildes ni mayúsculas** (`"acido"` encuentra `"ácido"`).
+   - **Diccionario de sinónimos regionales** (`palta` ↔ `aguacate`, `maní` ↔ `cacahuate`, `batata` ↔ `boniato`, `poroto` ↔ `frijol`, etc.) + búsqueda tolerante a errores tipográficos leves (prefijos/trigramas).
+2. **Buscador mejorado en NutriWiki y Code Wiki:**
+   - Aplica el mismo índice invertido y normalización sin tildes a las **44 fichas de NutriWiki** y las **16 de Code Wiki**, buscando también dentro del texto completo y no solo en títulos/etiquetas.
+3. **Versionado SHA-256 + caché en IndexedDB:**
+   - **Code Wiki (`openwiki/`):** conserva su sistema oficial SHA-256 (`.claims/`, `pageVersion`, `repo-lines-v1`, `sourceFingerprint`).
+   - **Catálogo masivo (`foods.json`) y NutriWiki (`nutriwiki-graph.json`):** manifiesto con huella SHA-256 de versión para guardar datos e índice en **IndexedDB** y re-descargar solo cuando realmente cambien.
+4. **Salida única compartida:** función pura `buscarCandidatos(consulta, topK = 25)` consumida tanto por la interfaz como por la Capa 2 de la IA.
+
+### Fase 2 — Capa 2: `DecisionRouter` con contrato nativo de Gemini Decision 2 *(Enrutamiento + Guardrails + Desambiguación + RAG exacto)*
+Un único servicio `DecisionRouter` diseñado desde el día 1 con los 3 primitivos exactos de la **Decisions API** (`noul` sí/no calibrado, `choice` de 2 a 255 opciones con `probabilities` + `confidence`, y `score` por rúbrica; 0 tokens de salida, ~120–170 ms, ~$0.10 / 1M tokens de entrada):
+
+1. **Enrutamiento de intención (`choice`):** clasifica cada mensaje del usuario en una ruta cerrada:
+   - `registrar_comida` · `analizar_dieta` · `consulta_nutriwiki` · `consulta_codewiki` · `fuera_de_alcance_medico`.
+2. **Guardrails clínicos y de seguridad (`noul` en paralelo):**
+   - ¿Describe síntomas graves o pide diagnóstico médico? ➔ activa aviso profesional obligatorio.
+   - ¿Implica acción delicada/destructiva (vaciar comida, eliminar registro/perfil)? ➔ fuerza confirmación visual en `<dialog id="alerta-modal">`.
+   - ¿Hay ambigüedad en el alimento o preparación (`confidence < 0.75`)? ➔ el chatbot pregunta antes de cargar nada.
+3. **Desambiguación exacta de alimentos (`choice` sobre Top 15–25 de Capa 1):**
+   - Recibe únicamente los candidatos reales que devolvió el índice hash local y selecciona el **ID exacto** de `foods.json` (distinguiendo crudo vs. cocido, deshidratado, marca, etc.) sin inventar nombres ni alucinar IDs.
+4. **RAG exacto sin base vectorial (`choice` directo):**
+   - Las **44 fichas de NutriWiki** y las **16 de Code Wiki** caben completas dentro del límite de 255 opciones de `choice`. El enrutador elige las **1–2 fichas exactas** que responden la duda sin necesitar base vectorial ni embeddings.
+
+**Arquitectura de doble adaptador intercambiable:**
+- **Adaptador A (activo hoy en Firebase AI Logic / Plan Spark):** usa una micro-llamada a `gemini-3.5-flash-lite` (`thinking: MINIMAL` + `responseSchema` cerrado con `enum`) devolviendo exactamente el mismo contrato tipado.
+- **Adaptador B (`gemini-decision-2`):** en cuanto Firebase AI Logic incorpore `v1beta/decisions` en `firebase/ai` (seguimiento: `firebase/firebase-ios-sdk#17118` + feature request en `firebase/firebase-js-sdk`) —o al pasar a Plan Blaze con un micro-proxy en Cloud Functions / Cloud Run—, se activa cambiando **un solo archivo adaptador** sin tocar la Fase 1 ni la Fase 3.
+
+### Fase 3 — Capa 3: Chatbot Nutricional y Agente conectado a la app *(`gemini-3.5-flash-lite` vía Firebase AI Logic)*
+1. **Contexto ultracompacto y preciso:**
+   - Reutiliza `GoogleAIBackend` (misma base que Gemini Live en `voice-firebase.client.ts`) recibiendo **únicamente**: el mensaje del usuario, los 1–3 alimentos exactos elegidos por Capa 2, las 1–2 fichas exactas de NutriWiki/Code Wiki y el resumen compacto del perfil e ingesta del día.
+2. **Acciones reales sobre las comidas del usuario:**
+   - Extrae gramajes/porciones en JSON estructurado y agrega o edita alimentos en Desayuno, Almuerzo, Merienda o Cena.
+   - Evalúa balance diario, déficits y relaciones clave (macros, fibra, EPA/DHA, Na:K, micronutrientes) proponiendo ajustes con alimentos reales del catálogo.
+   - Cita y abre directamente la ficha oficial de **NutriWiki** que respalda cada explicación.
+   - Mantiene la regla estricta de confirmación visual (`<dialog id="alerta-modal">`) para acciones delicadas o destructivas.
+
+---
+
+## 9. Internacionalización (i18n): Detección Automática e Idiomas
+
+Estrategia para lanzar inicialmente en **Español e Inglés** con detección automática según la región del usuario, dejando la arquitectura preparada para sumar después **Ruso (`ru`), Chino mandarín (`zh`), Francés (`fr`), Italiano (`it`)** u otros idiomas sin duplicar la app ni romper historiales guardados.
+
+### Etapa 1 — Español + Inglés con detección automática (0 ms · 100 % privada · offline)
+Sin pedir permiso de GPS ni llamar a APIs externas de geolocalización por IP (evita latencia, límites de cuota y errores con viajeros/VPN), se resuelve el idioma inicial en este orden de prioridad:
+
+1. **Elección manual guardada (`localStorage`):** si la persona eligió un idioma desde **Ajustes**, esa preferencia manda siempre y nunca se sobrescribe.
+2. **Idioma y región del navegador (`navigator.languages` / `navigator.language`):** lee la configuración real del dispositivo (`es-AR`, `es-ES`, `es-MX`, `en-US`, `en-GB`, etc.). Si empieza por `es`, activa **Español**; para inglés o cualquier otro idioma (mientras solo existan `es` y `en`), usa **Inglés** como idioma internacional por defecto.
+3. **Respaldo por zona horaria (`Intl.DateTimeFormat().resolvedOptions().timeZone`):** si el navegador no expone idioma claro, consulta zonas horarias hispanohablantes (`America/Argentina/*`, `Europe/Madrid`, `America/Mexico_City`, etc.) frente al resto del mundo.
+
+### Etapa 2 — Arquitectura escalable para múltiples idiomas (`es`, `en`, `ru`, `zh`, `fr`, `it`, ...)
+1. **Servicio central con `signal` + diccionarios bajo demanda (*lazy loading*):**
+   - En lugar de compilar una app distinta por idioma (`@angular/localize`), usar un servicio reactivo (`lang = signal('es')`) que cargue `/assets/i18n/<lang>.json` solo cuando el usuario elige ese idioma. Cambio instantáneo sin recargar página ni inflar el bundle inicial.
+2. **IDs internos invariables en almacenamiento:**
+   - Las claves persistidas en `localStorage`/Firestore (`vitamina_a`, `sodio`, `huevo_entero_crudo`, IDs de comidas) nunca se traducen; solo cambia una capa paralela de nombres, categorías y descripciones (`nutrients.i18n.<lang>.json`, `foods.i18n.<lang>.json`), preservando todas las comidas históricas si el usuario cambia de idioma.
+3. **Piezas que ya vienen listas o casi gratis:**
+   - **Buscador de emojis:** `emojibase-data` (ya instalado) incluye diccionarios nativos para `en`, `ru`, `zh`, `fr`, `it`, etc.
+   - **Calendario, decimales y orden alfabético:** usar `Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.Collator` y el locale dinámico de Angular Material (`MAT_DATE_LOCALE`) en lugar de literales fijos en español.
+   - **Voz (Gemini Live) y futuro Chatbot:** ambos son multilingües de forma nativa; basta pasarles el idioma activo en sus instrucciones de sistema.
+4. **Compilación automatizada de `NutriWiki` y `FoodWiki` por idioma:**
+   - Aprovechar el pipeline actual de compilación Markdown ➔ JSON para generar `/assets/data/<lang>/nutriwiki-graph.json` y `foodwiki-graph.json` con verificación automática de que cifras, unidades (`mg`, `µg`, `kcal`), anclas y enlaces oficiales HTTPS permanezcan intactos.
+
+

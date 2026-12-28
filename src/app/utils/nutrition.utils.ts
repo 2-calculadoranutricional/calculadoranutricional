@@ -5,7 +5,7 @@ import {
   NUTRIENTES_PLANOS,
   resolverNombreNutriente,
 } from '../data/nutrients.data';
-import { ComidaItem } from '../models/nutrition.model';
+import { ComidaItem, DesgloseEpaDha } from '../models/nutrition.model';
 
 export const CONVERSIONES: Record<string, Record<string, number>> = {
   energia: { kcal: 1, kJ: 4.184 },
@@ -131,6 +131,89 @@ export function calcularTotalesComida(
   }
 
   return totales;
+}
+
+export type CoberturaEstado = 'completo' | 'parcial' | 'sin_datos';
+
+export interface CoberturaNutriente {
+  estado: CoberturaEstado;
+  medidos: number;
+  total: number;
+  tieneManual: boolean;
+}
+
+export function calcularCoberturaNutrientes(
+  items: ComidaItem[],
+): Record<string, CoberturaNutriente> {
+  const medidosPorNutriente: Record<string, number> = {};
+  const manualesPorNutriente: Record<string, boolean> = {};
+  for (const name of NUTRIENT_NAMES) {
+    medidosPorNutriente[name] = 0;
+    manualesPorNutriente[name] = false;
+  }
+
+  let totalAlimentos = 0;
+
+  for (const item of items) {
+    if (!item || !item.alimento) continue;
+    const { alimento } = item;
+    const comp = alimento.composicion;
+
+    if (alimento.esManual) {
+      if (comp) {
+        for (const clave in comp) {
+          if (!Object.prototype.hasOwnProperty.call(comp, clave)) continue;
+          const valor = comp[clave];
+          if (typeof valor !== 'number' || !Number.isFinite(valor)) continue;
+          manualesPorNutriente[resolverNombreNutriente(clave)] = true;
+        }
+      }
+      continue;
+    }
+
+    totalAlimentos += 1;
+    const vistosEnItem = new Set<string>();
+    if (comp) {
+      for (const clave in comp) {
+        if (!Object.prototype.hasOwnProperty.call(comp, clave)) continue;
+        const valor = comp[clave];
+        if (typeof valor !== 'number' || !Number.isFinite(valor)) continue;
+        vistosEnItem.add(resolverNombreNutriente(clave));
+      }
+    }
+    // Sólidos totales se deriva automáticamente (peso - agua) para todo alimento pesado.
+    vistosEnItem.add('Sólidos totales');
+
+    for (const nombre of vistosEnItem) {
+      medidosPorNutriente[nombre] = (medidosPorNutriente[nombre] || 0) + 1;
+    }
+  }
+
+  const cobertura: Record<string, CoberturaNutriente> = {};
+  for (const name of NUTRIENT_NAMES) {
+    const medidos = medidosPorNutriente[name] || 0;
+    const tieneManual = Boolean(manualesPorNutriente[name]);
+    let estado: CoberturaEstado;
+
+    if (totalAlimentos === 0) {
+      estado = tieneManual ? 'completo' : 'sin_datos';
+    } else if (medidos === 0 && !tieneManual) {
+      estado = 'sin_datos';
+    } else if (medidos < totalAlimentos) {
+      estado = 'parcial';
+    } else {
+      estado = 'completo';
+    }
+
+    cobertura[name] = {
+      estado,
+      medidos,
+      total: totalAlimentos,
+      tieneManual,
+    };
+  }
+
+  return cobertura;
 }
 
 export function colorPorcentajeVDR(p: number, obj: number, esTotal: boolean): string {
@@ -384,4 +467,125 @@ export function composicionesNutrientesIguales(
     if (a[k] !== b[k]) return false;
   }
   return true;
+}
+
+export function desglosesEpaDhaIguales(
+  a?: DesgloseEpaDha,
+  b?: DesgloseEpaDha,
+): boolean {
+  if (!a && !b) return true;
+  if (!a || !b) return false;
+  return a.epa === b.epa && a.dha === b.dha;
+}
+
+export interface ResumenEpaDha {
+  total: number;
+  epa: number;
+  dha: number;
+  sinDesglose: number;
+  tieneDesglose: boolean;
+}
+
+export function calcularDesgloseEpaDha(items: ComidaItem[]): ResumenEpaDha {
+  let total = 0;
+  let epa = 0;
+  let dha = 0;
+  let sinDesglose = 0;
+  let tieneDesglose = false;
+
+  for (const item of items) {
+    if (!item || !item.alimento) continue;
+    const { alimento, peso } = item;
+    if (typeof peso !== 'number' || !Number.isFinite(peso) || peso <= 0) continue;
+    const comp = alimento.composicion;
+    if (!comp) continue;
+
+    let epaDhaPor100: number | undefined;
+    if (Object.hasOwn(comp, 'EPA + DHA')) {
+      epaDhaPor100 = comp['EPA + DHA'];
+    } else if (Object.hasOwn(comp, 'epa_dha')) {
+      epaDhaPor100 = comp['epa_dha'];
+    }
+    if (typeof epaDhaPor100 !== 'number' || !Number.isFinite(epaDhaPor100) || epaDhaPor100 <= 0) {
+      continue;
+    }
+
+    const factor = peso / 100;
+    const aporte = epaDhaPor100 * factor;
+    total += aporte;
+
+    const d = !alimento.esManual ? alimento.desgloseEpaDha : undefined;
+    if (
+      d &&
+      typeof d.epa === 'number' &&
+      Number.isFinite(d.epa) &&
+      d.epa >= 0 &&
+      typeof d.dha === 'number' &&
+      Number.isFinite(d.dha) &&
+      d.dha >= 0
+    ) {
+      const epaItem = d.epa * factor;
+      const dhaItem = d.dha * factor;
+      epa += epaItem;
+      dha += dhaItem;
+      const resto = aporte - (epaItem + dhaItem);
+      if (resto > 0.01) {
+        sinDesglose += resto;
+      }
+      tieneDesglose = true;
+    } else {
+      sinDesglose += aporte;
+    }
+  }
+
+  const round6 = (v: number): number => (v > 0 ? Math.round(v * 1e6) / 1e6 : 0);
+  return {
+    total: round6(total),
+    epa: round6(epa),
+    dha: round6(dha),
+    sinDesglose: round6(sinDesglose),
+    tieneDesglose,
+  };
+}
+
+function formatearMgDesglose(valor: number): string {
+  if (!Number.isFinite(valor) || valor < 0.005) return '0';
+  if (valor >= 1) return String(+valor.toFixed(1));
+  return String(+valor.toFixed(2));
+}
+
+export function formatearDesgloseEpaDhaTabla(resumen: ResumenEpaDha): string | null {
+  if (!resumen.tieneDesglose || resumen.total <= 0) return null;
+  const epaTxt = formatearMgDesglose(resumen.epa);
+  const dhaTxt = formatearMgDesglose(resumen.dha);
+  if (resumen.sinDesglose >= 0.05) {
+    const sinTxt = formatearMgDesglose(resumen.sinDesglose);
+    return `EPA ${epaTxt} · DHA ${dhaTxt} · +${sinTxt} sin desglose`;
+  }
+  return `EPA ${epaTxt} · DHA ${dhaTxt} mg`;
+}
+
+export function formatearDesgloseEpaDhaReporte(resumen: ResumenEpaDha): string | null {
+  if (!resumen.tieneDesglose || resumen.total <= 0) return null;
+  const epaTxt = formatearMgDesglose(resumen.epa);
+  const dhaTxt = formatearMgDesglose(resumen.dha);
+  if (resumen.sinDesglose >= 0.05) {
+    const sinTxt = formatearMgDesglose(resumen.sinDesglose);
+    return `EPA ${epaTxt} mg · DHA ${dhaTxt} mg · +${sinTxt} mg sin desglose`;
+  }
+  return `EPA ${epaTxt} mg · DHA ${dhaTxt} mg`;
+}
+
+export function formatearDesgloseEpaDhaDetalle(resumen: ResumenEpaDha): string | null {
+  if (!resumen.tieneDesglose || resumen.total <= 0) return null;
+  const epaTxt = formatearMgDesglose(resumen.epa);
+  const dhaTxt = formatearMgDesglose(resumen.dha);
+  if (resumen.sinDesglose >= 0.05) {
+    const sinTxt = formatearMgDesglose(resumen.sinDesglose);
+    return `Desglose verificado en alimentos: EPA ${epaTxt} mg · DHA ${dhaTxt} mg (+${sinTxt} mg sin desglose de registros manuales o alimentos sin separar).`;
+  }
+  const suma = resumen.epa + resumen.dha;
+  const pctEpa = suma > 0 ? Math.round((resumen.epa / suma) * 100) : 0;
+  const pctDha = suma > 0 ? 100 - pctEpa : 0;
+  return `Desglose verificado: EPA ${epaTxt} mg (${pctEpa}%) · DHA ${dhaTxt} mg (${pctDha}%).`;
 }

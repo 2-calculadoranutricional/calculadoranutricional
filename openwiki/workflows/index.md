@@ -1,5 +1,6 @@
 ## Archivos
 
+- [Comparativa de alimentos lado a lado](food-comparison.md) — Flujo de FoodCompareModal (#compare-foods) desde RightSidebar (#btn-comparar-alimentos) y motor puro food-compare.utils.ts para comparar dos alimentos con gramos personalizados, barras de macros, destacados, filtros y tabla accesible.
 - [Configuración VDR, referencias poblacionales, distribución y documentación legal](vdr-and-distribution-settings.md) — Flujo de carga de referencias poblacionales DRI/NASEM 2023/OMS/EFSA, edición de metas y límites diarios en VdrPanel (#panel), porcentajes por comida en DistributionPanel (#panel2) y acceso a Términos, Privacidad y Fuentes en SettingsModal (#settings) y LegalModal (#legal-modal).
 - [Drawers móviles GPU de 3 estados y capa de overlays](mobile-drawers-and-overlays.md) — Mecánica táctil de DrawerController en pantallas menores a 768 px, bloqueo de scroll, accesibilidad inert y cierre por Escape.
 - [Registro de comidas, buscador, división y perfiles](meal-logging-and-manual-editor.md) — Flujo completo en MealSection, MealPage (catálogo, Alimentos y comidas, dividir comida, compartir y guardar como comida), ManualEditor, CustomFoodModal y CustomMealModal.
