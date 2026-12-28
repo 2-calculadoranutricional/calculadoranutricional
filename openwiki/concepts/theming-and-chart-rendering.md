@@ -15,10 +15,10 @@ sources:
     resource: "repo://src/styles.css"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-28T01:09:08.539Z"
+  at: "2026-12-28T03:21:01.088Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-28T01:09:08.539Z"
+    at: "2026-12-28T03:21:01.088Z"
 ---
 
 # Tematización claro/oscuro y renderizado en Chart.js

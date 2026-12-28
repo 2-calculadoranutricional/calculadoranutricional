@@ -7,8 +7,6 @@ tags: ["build", "angular-cli", "csr", "firebase-hosting", "gemini-live", "eslint
 updated: "2026-12-08"
 related: ["../quickstart.md", "storage-persistence-and-migrations.md", "../integrations/agent-skills-and-tooling.md"]
 sources:
-  - id: "openwiki-source-5f5b95b3d6a215fa02ceb945"
-    resource: "repo://.env.example"
   - id: "openwiki-source-e119253b3c3737247dc63f2a"
     resource: "repo://.openwikiignore"
   - id: "openwiki-source-73378d4ee3f791429188ddb5"
@@ -23,10 +21,10 @@ sources:
     resource: "repo://src/index.html"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-28T01:09:08.539Z"
+  at: "2026-12-28T03:21:01.088Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-28T01:09:08.539Z"
+    at: "2026-12-28T03:21:01.088Z"
 ---
 
 # Compilación, linting y restricciones de entorno
@@ -38,7 +36,7 @@ La aplicación utiliza el toolchain oficial de **Angular CLI 21** (`@angular/bui
 [`angular.json`](../../angular.json) define los siguientes parámetros clave en el objetivo `build`:
 
 - **Builder moderno CSR estático:** `@angular/build:application` con `browser: "src/main.ts"` (sin entradas `server`, `outputMode` ni `ssr`), `styles: ["src/styles.css"]`, publicación estática de `public/` (donde residen `assets/data/foods.json`, `assets/data/openwiki-graph.json`, `assets/data/nutriwiki-graph.json` y las fuentes offline `assets/fonts/google-sans-flex-latin.woff2`, `google-sans-flex-latin-ext.woff2` y `material-symbols-outlined.woff2` precargadas desde [`src/index.html`](../../src/index.html)) y copia directa de `data.json` y `messages.json` de `node_modules/emojibase-data/es` hacia `/assets/emojibase/es`.
-- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`able-stock-488502-v6` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas en [`.env.example`](../../.env.example).
+- **Carga perezosa del SDK de Firebase AI Logic y configuración pública:** [`firebase-applet-config.json`](../../firebase-applet-config.json) aporta los identificadores públicos del proyecto (`able-stock-488502-v6` y el campo opcional `recaptchaSiteKey`), mientras `VoiceAssistant` carga [`voice-firebase.client.ts`](../../src/app/services/voice-firebase.client.ts) bajo demanda mediante `import()` solo al activar la voz, sin penalizar el bundle inicial ni exigir variables de entorno secretas.
 - **Presupuestos de tamaño en producción:**
   - Bundle `initial`: advertencia en `1MB`, error en `2MB`.
   - `anyComponentStyle`: advertencia en `4kB`, error en `8kB`. Por esta razón los estilos compartidos y extensos (incluyendo el selector de perfiles, tarjetas de carrusel, dock de voz y filas de emojis) se centralizan en [`src/styles.css`](../../src/styles.css) en lugar de inflar hojas por componente.
