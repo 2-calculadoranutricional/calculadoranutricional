@@ -73,3 +73,24 @@ Sólidos totales (g) = Peso total del alimento (g) - Agua (g)
 ## Significado clínico
 
 En [Adulto Mayor (51 a 70+ años)](../ciclos-vida/adulto-mayor-51-y-70-mas.md), la atenuación hipotalámica de la sed hace frecuente llegar a menos del 60% del AI hídrico; inversamente, en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) estadio G5 o insuficiencia cardíaca descompensada puede requerirse restricción hídrica individualizada.
+
+## Propiedades y beneficios respaldados por evidencia
+
+Una hidratación suficiente sostiene el volumen plasmático, la perfusión renal y cerebral, la lubricación articular, el transporte de nutrientes y la consistencia del bolo fecal (especialmente cuando aumenta el consumo de fibra). Según NASEM y EFSA, en población sana el agua no aporta calorías y sustituye con beneficio a bebidas azucaradas para el control ponderal y glucémico.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Aproximadamente el **75–80 %** del agua total diaria proviene de agua potable e infusiones sin azúcar, y el **20–25 %** restante procede de frutas, verduras, lácteos, caldos y preparaciones cocidas.
+- Los alimentos deshidratados o cocidos en seco pierden agua y concentran sus **sólidos totales**, por lo que hidratar semillas, legumbres o cereales incrementa su humedad sin añadir calorías.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Deshidratación:** fiebre, diarrea, vómitos, ejercicio intenso en calor y edad avanzada incrementan rápidamente las pérdidas y el riesgo de mareos, caída de tensión arterial y daño renal agudo.
+- **Sobrecarga hídrica e hiponatremia:** beber volúmenes extremos en pocas horas (especialmente durante pruebas de resistencia sin reposición de sodio) puede diluir el sodio plasmático.
+
+## Interacciones y poblaciones sensibles
+
+- **Adultos mayores:** presentan menor percepción de sed; conviene ofrecer líquidos de forma fraccionada a lo largo del día.
+- **Enfermedad renal crónica avanzada, insuficiencia cardíaca y cirrosis descompensada:** pueden requerir tope hídrico médico estricto.
+- **Diuréticos y litio:** las variaciones bruscas de hidratación modifican la concentración sanguínea y el balance electrolítico.
+

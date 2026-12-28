@@ -38,7 +38,13 @@ import {
   formatearCantidadDisplay,
   resolverEtiquetaComida,
   resumirComidaPersonalizada,
+  sanitizarDecimalTexto,
 } from '../../utils/custom-meal.utils';
+import {
+  esCategoriaCompatibleConDieta,
+  esSubcategoriaCompatibleConDieta,
+  filtrarAlimentosPorDieta,
+} from '../../utils/dietary-preference.utils';
 import { calcularTotalesComida } from '../../utils/nutrition.utils';
 import { ManualEditor } from '../manual-editor/manual-editor';
 
@@ -51,20 +57,6 @@ interface ItemBorradorDisplay {
   unidad: string;
   esManual: boolean;
   meta: string;
-}
-
-function sanitizarDecimalTexto(raw: string): string {
-  let texto = raw.replace(/[^0-9.,]/g, '').replace(',', '.');
-  const partes = texto.split('.');
-  if (partes.length > 2) {
-    texto = `${partes[0]}.${partes.slice(1).join('')}`;
-  }
-  const [enteros = '', decimales] = texto.split('.');
-  const ent = enteros.slice(0, 7);
-  if (decimales !== undefined) {
-    return `${ent}.${decimales.slice(0, 4)}`;
-  }
-  return ent;
 }
 
 @Component({
@@ -347,10 +339,11 @@ function sanitizarDecimalTexto(raw: string): string {
                     type="text"
                     inputmode="decimal"
                     appEditableInput
-                    [soloEnteros]="true"
+                    [permitirDecimales]="true"
                     class="input-peso"
                     placeholder="100"
                     autocomplete="off"
+                    (input)="onPesoInput($event)"
                   />
                 </div>
               </div>
@@ -620,10 +613,29 @@ export class CustomMealModal {
     });
 
     effect(() => {
-      const alimentos = this.foodsCatalog.alimentos();
-      if (alimentos.length === 0) return;
+      const alimentos = this.alimentosCompatibles();
+      this.store.preferenciaDieteticaActiva();
+      if (alimentos.length === 0) {
+        untracked(() => {
+          this.poolSugerencias.set([]);
+        });
+        return;
+      }
       untracked(() => {
-        if (this.buscadorActivo() && this.poolSugerencias().length === 0) {
+        const catActual = this.categoriaFiltro();
+        if (catActual) {
+          const grupo = this.gruposCategorias().find((g) => g.categoria === catActual);
+          if (!grupo) {
+            this.categoriaFiltro.set('');
+            this.subcategoriaFiltro.set('');
+          } else {
+            const subActual = this.subcategoriaFiltro();
+            if (subActual && !grupo.subcategorias.includes(subActual)) {
+              this.subcategoriaFiltro.set('');
+            }
+          }
+        }
+        if (this.buscadorActivo()) {
           const buscar = this.buscarRef()?.nativeElement;
           if (buscar && buscar.value.trim() !== '') {
             this.onBuscarInput();
@@ -635,12 +647,24 @@ export class CustomMealModal {
     });
   }
 
+  readonly alimentosCompatibles = computed<Alimento[]>(() =>
+    filtrarAlimentosPorDieta(
+      this.foodsCatalog.alimentos(),
+      this.store.preferenciaDieteticaActiva(),
+    ),
+  );
+
   readonly gruposCategorias = computed<CategoriaGrupo[]>(() => {
+    const pref = this.store.preferenciaDieteticaActiva();
     const mapa = new Map<string, Set<string>>();
     for (const grupo of CATEGORIAS_ESTRUCTURA) {
-      mapa.set(grupo.categoria, new Set(grupo.subcategorias));
+      if (!esCategoriaCompatibleConDieta(grupo.categoria, pref)) continue;
+      const subsCompatibles = grupo.subcategorias.filter((sub) =>
+        esSubcategoriaCompatibleConDieta(grupo.categoria, sub, pref),
+      );
+      mapa.set(grupo.categoria, new Set(subsCompatibles));
     }
-    for (const a of this.foodsCatalog.alimentos()) {
+    for (const a of this.alimentosCompatibles()) {
       if (!a.categoria) continue;
       let subs = mapa.get(a.categoria);
       if (!subs) {
@@ -882,7 +906,7 @@ export class CustomMealModal {
     const rankMap = new Map<Alimento, number>();
     const coinciden: Alimento[] = [];
 
-    for (const a of this.foodsCatalog.alimentos()) {
+    for (const a of this.alimentosCompatibles()) {
       if (!this.coincideCategoria(a, cat, sub)) continue;
       const meta = idx.get(a);
       const nombreNorm = meta ? meta.norm : normalizarTextoBusqueda(a.nombre);
@@ -942,7 +966,7 @@ export class CustomMealModal {
   private actualizarPoolAleatorio(): void {
     const cat = this.categoriaFiltro();
     const sub = this.subcategoriaFiltro();
-    const base = this.foodsCatalog.alimentos().filter((a) => this.coincideCategoria(a, cat, sub));
+    const base = this.alimentosCompatibles().filter((a) => this.coincideCategoria(a, cat, sub));
     const mezclados = [...base];
     for (let i = mezclados.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -978,10 +1002,25 @@ export class CustomMealModal {
     }
   }
 
+  onPesoInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const original = input.value;
+    const limpio = sanitizarDecimalTexto(original);
+    if (limpio !== original) {
+      const start = input.selectionStart;
+      input.value = limpio;
+      if (isPlatformBrowser(this.platformId) && start !== null) {
+        const diff = original.length - limpio.length;
+        const caret = Math.max(0, Math.min(limpio.length, start - Math.max(0, diff)));
+        input.setSelectionRange(caret, caret);
+      }
+    }
+  }
+
   private seleccionarAlimento(alimento: Alimento): void {
     const buscar = this.buscarRef()?.nativeElement;
     const pesoEl = this.pesoRef()?.nativeElement;
-    const pesoTexto = pesoEl ? pesoEl.value.trim() : '';
+    const pesoTexto = sanitizarDecimalTexto(pesoEl ? pesoEl.value.trim() : '');
     const peso = pesoTexto === '' ? 100 : parseFloat(pesoTexto);
 
     if (!Number.isFinite(peso) || peso <= 0 || peso > 1_000_000) {

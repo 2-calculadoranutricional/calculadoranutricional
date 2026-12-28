@@ -38,6 +38,11 @@ import {
   PROFILE_SCROLL_INTERVAL_MS,
   ProfileDragStepResult,
 } from '../../utils/profile-drag.utils';
+import {
+  PREFERENCIA_DIETETICA_OPCIONES,
+  PreferenciaDietetica,
+  sanitizarPreferenciaDietetica,
+} from '../../utils/dietary-preference.utils';
 import { BirthDatePicker } from '../birth-date-picker/birth-date-picker';
 import { EmojiPicker } from '../emoji-picker/emoji-picker';
 
@@ -236,6 +241,34 @@ import { EmojiPicker } from '../emoji-picker/emoji-picker';
                     </div>
                   </div>
 
+                  <fieldset
+                    id="sidebar-preferencia-dietetica"
+                    class="sidebar-profile-diet-group"
+                  >
+                    <legend class="custom-food-label sidebar-profile-diet-legend">
+                      Alimentación
+                    </legend>
+                    <div
+                      class="sidebar-profile-diet-options"
+                      role="radiogroup"
+                      aria-label="Preferencia alimentaria"
+                    >
+                      @for (opcion of preferenciasDieteticas; track opcion.id) {
+                        <button
+                          type="button"
+                          [id]="'sidebar-diet-' + opcion.id"
+                          role="radio"
+                          class="sidebar-profile-diet-btn"
+                          [class.is-active]="preferenciaDietetica() === opcion.id"
+                          [attr.aria-checked]="preferenciaDietetica() === opcion.id"
+                          (click)="seleccionarPreferenciaDietetica(opcion.id)"
+                        >
+                          {{ opcion.label }}
+                        </button>
+                      }
+                    </div>
+                  </fieldset>
+
                   <div class="sidebar-profile-actions">
                     @if (editandoKey()) {
                       <button
@@ -335,6 +368,10 @@ import { EmojiPicker } from '../emoji-picker/emoji-picker';
           <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
           <span>Wiki de Nutrición</span>
         </button>
+        <button type="button" id="btn-abrir-foodwiki" class="menu-item" (click)="abrirFoodWiki()">
+          <span class="material-symbols-outlined" aria-hidden="true">nutrition</span>
+          <span>Wiki de Alimentos</span>
+        </button>
       </div>
     </div>
   `,
@@ -360,6 +397,8 @@ export class LeftSidebar {
   readonly editandoKey = signal<string | null>(null);
   readonly avatarSeleccionado = signal<string>('🙂');
   readonly fechaNacimiento = signal<string>('');
+  readonly preferenciaDietetica = signal<PreferenciaDietetica>('ninguno');
+  readonly preferenciasDieteticas = PREFERENCIA_DIETETICA_OPCIONES;
   readonly soloPerfilActual = signal(false);
 
   private focusTimer: ReturnType<typeof setTimeout> | null = null;
@@ -510,6 +549,7 @@ export class LeftSidebar {
     this.editandoKey.set(null);
     this.avatarSeleccionado.set('🙂');
     this.fechaNacimiento.set('');
+    this.preferenciaDietetica.set('ninguno');
     this.datosColapsados.set(false);
     this.creadorAbierto.set(true);
 
@@ -552,6 +592,7 @@ export class LeftSidebar {
     this.editandoKey.set(clave);
     this.avatarSeleccionado.set(emojiInicial);
     this.fechaNacimiento.set(u.fechaNacimiento || '');
+    this.preferenciaDietetica.set(sanitizarPreferenciaDietetica(u.preferenciaDietetica));
     this.datosColapsados.set(false);
     this.creadorAbierto.set(true);
 
@@ -732,6 +773,11 @@ export class LeftSidebar {
       }
     }
 
+    if (patch.preferenciaDietetica !== undefined) {
+      this.preferenciaDietetica.set(sanitizarPreferenciaDietetica(patch.preferenciaDietetica));
+      this.choreographer.highlightById('sidebar-preferencia-dietetica', 850);
+    }
+
     this.pendingFormValues = Object.keys(nextPending).length > 0 ? nextPending : null;
   }
 
@@ -761,6 +807,7 @@ export class LeftSidebar {
       altura: this.leerNumeroCampo(alturaRaw),
       peso: this.leerNumeroCampo(pesoRaw),
       emoji: this.avatarSeleccionado(),
+      preferenciaDietetica: this.preferenciaDietetica(),
     };
   }
 
@@ -848,7 +895,12 @@ export class LeftSidebar {
     this.creadorAbierto.set(false);
     this.editandoKey.set(null);
     this.fechaNacimiento.set('');
+    this.preferenciaDietetica.set('ninguno');
     this.datosColapsados.set(false);
+  }
+
+  seleccionarPreferenciaDietetica(preferencia: PreferenciaDietetica): void {
+    this.preferenciaDietetica.set(sanitizarPreferenciaDietetica(preferencia));
   }
 
   onFechaNacimientoChange(fecha: string): void {
@@ -930,11 +982,13 @@ export class LeftSidebar {
           edad,
           peso,
           altura,
+          preferenciaDietetica: this.preferenciaDietetica(),
           editandoKey: editKey,
         });
         this.creadorAbierto.set(false);
         this.editandoKey.set(null);
         this.fechaNacimiento.set('');
+        this.preferenciaDietetica.set('ninguno');
         this.datosColapsados.set(false);
         this.drawer.closeAll();
       },
@@ -990,6 +1044,11 @@ export class LeftSidebar {
   abrirNutriWiki(): void {
     this.drawer.closeAll();
     this.ui.openNutriWiki(undefined, false);
+  }
+
+  abrirFoodWiki(): void {
+    this.drawer.closeAll();
+    this.ui.openFoodWiki(undefined, false);
   }
 
   private crearTrashBin(): void {

@@ -56,6 +56,15 @@ import { MealCalendar } from '../meal-calendar/meal-calendar';
           <span class="material-symbols-outlined" aria-hidden="true">restaurant_menu</span>
           <span>Crear comida</span>
         </button>
+        <button
+          type="button"
+          id="btn-comparar-alimentos"
+          class="menu-item"
+          (click)="abrirCompararAlimentos()"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
+          <span>Comparar alimentos</span>
+        </button>
       </div>
 
       <div class="menu-section right-summary-box">
@@ -137,5 +146,10 @@ export class RightSidebar {
   abrirCrearComida(): void {
     this.drawer.closeAll();
     this.ui.openPanel('custom-meal');
+  }
+
+  abrirCompararAlimentos(): void {
+    this.drawer.closeAll();
+    this.ui.openPanel('compare-foods');
   }
 }

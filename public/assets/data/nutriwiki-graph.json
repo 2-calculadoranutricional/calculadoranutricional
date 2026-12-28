@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "wikiKind": "nutrition",
   "okfVersion": "nutriwiki-1.0",
-  "generatedAt": "2026-12-07T02:23:52.423Z",
+  "generatedAt": "2026-12-28T00:38:44.900Z",
   "language": "es",
   "stats": {
     "pages": 44,
@@ -885,6 +885,26 @@
           "level": 2,
           "text": "Significado clínico",
           "id": "significado-clínico"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -901,7 +921,7 @@
         "patologias/hipertiroidismo",
         "sistemas/funcion-renal-y-equilibrio-hidroelectrolitico"
       ],
-      "body": "# Agua, Hidratación y Sólidos Totales\n\nEl **agua** representa entre el 55% y el 65% de la masa corporal de un adulto (hasta 75% en el recién nacido) y constituye el medio indispensable para el transporte plasmático, las reacciones enzimáticas, la excreción renal y la termorregulación. No aporta energía (`0 kcal/g`).\n\n## Ingestas Adecuadas (AI) de agua total\n\n| Etapa / Sexo | AI NASEM (Agua total: bebidas + alimentos) | Contribución típica de bebidas |\n| --- | --- | --- |\n| Lactantes 0–6 m | 700 g/día | Exclusivamente leche materna o fórmula |\n| Lactantes 7–12 m | 800 g/día | Leche + agua y purés húmedos |\n| 1–3 años | 1,300 g/día | ~900 mL/día en bebidas |\n| 4–8 años | 1,700 g/día | ~1,200 mL/día en bebidas |\n| Varones 14–18 años | 3,300 g/día | ~2,600 mL/día en bebidas |\n| Mujeres 14–18 años | 2,300 g/día | ~1,800 mL/día en bebidas |\n| Varones adultos (≥19 años) | 3,700 g/día | ~3,000 mL/día en bebidas |\n| Mujeres adultas (≥19 años) | 2,700 g/día | ~2,200 mL/día en bebidas |\n\n## Sólidos totales\n\nEn nuestra calculadora, **Sólidos totales (`solidos_totales`)** aparece inmediatamente debajo de **Agua** dentro de la tarjeta **Peso Total**. Representa la fracción de materia seca de cada alimento o comida:\n\n```text\nSólidos totales (g) = Peso total del alimento (g) - Agua (g)\n```\n\n- En alimentos deshidratados (harinas, legumbres secas, frutos secos, aceites), los sólidos totales superan el 85–99% del peso.\n- En verduras frescas, leche o caldos, el agua representa 85–95%, mientras que los sólidos agrupan proteínas, carbohidratos, grasas, fibra y minerales.\n- A diferencia del agua, `Sólidos totales` **no tiene VDR oficial** poblacional y se calcula dinámicamente en cada comida y resumen total.\n\n## Significado clínico\n\nEn [Adulto Mayor (51 a 70+ años)](../ciclos-vida/adulto-mayor-51-y-70-mas.md), la atenuación hipotalámica de la sed hace frecuente llegar a menos del 60% del AI hídrico; inversamente, en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) estadio G5 o insuficiencia cardíaca descompensada puede requerirse restricción hídrica individualizada.\n",
+      "body": "# Agua, Hidratación y Sólidos Totales\n\nEl **agua** representa entre el 55% y el 65% de la masa corporal de un adulto (hasta 75% en el recién nacido) y constituye el medio indispensable para el transporte plasmático, las reacciones enzimáticas, la excreción renal y la termorregulación. No aporta energía (`0 kcal/g`).\n\n## Ingestas Adecuadas (AI) de agua total\n\n| Etapa / Sexo | AI NASEM (Agua total: bebidas + alimentos) | Contribución típica de bebidas |\n| --- | --- | --- |\n| Lactantes 0–6 m | 700 g/día | Exclusivamente leche materna o fórmula |\n| Lactantes 7–12 m | 800 g/día | Leche + agua y purés húmedos |\n| 1–3 años | 1,300 g/día | ~900 mL/día en bebidas |\n| 4–8 años | 1,700 g/día | ~1,200 mL/día en bebidas |\n| Varones 14–18 años | 3,300 g/día | ~2,600 mL/día en bebidas |\n| Mujeres 14–18 años | 2,300 g/día | ~1,800 mL/día en bebidas |\n| Varones adultos (≥19 años) | 3,700 g/día | ~3,000 mL/día en bebidas |\n| Mujeres adultas (≥19 años) | 2,700 g/día | ~2,200 mL/día en bebidas |\n\n## Sólidos totales\n\nEn nuestra calculadora, **Sólidos totales (`solidos_totales`)** aparece inmediatamente debajo de **Agua** dentro de la tarjeta **Peso Total**. Representa la fracción de materia seca de cada alimento o comida:\n\n```text\nSólidos totales (g) = Peso total del alimento (g) - Agua (g)\n```\n\n- En alimentos deshidratados (harinas, legumbres secas, frutos secos, aceites), los sólidos totales superan el 85–99% del peso.\n- En verduras frescas, leche o caldos, el agua representa 85–95%, mientras que los sólidos agrupan proteínas, carbohidratos, grasas, fibra y minerales.\n- A diferencia del agua, `Sólidos totales` **no tiene VDR oficial** poblacional y se calcula dinámicamente en cada comida y resumen total.\n\n## Significado clínico\n\nEn [Adulto Mayor (51 a 70+ años)](../ciclos-vida/adulto-mayor-51-y-70-mas.md), la atenuación hipotalámica de la sed hace frecuente llegar a menos del 60% del AI hídrico; inversamente, en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) estadio G5 o insuficiencia cardíaca descompensada puede requerirse restricción hídrica individualizada.\n\n## Propiedades y beneficios respaldados por evidencia\n\nUna hidratación suficiente sostiene el volumen plasmático, la perfusión renal y cerebral, la lubricación articular, el transporte de nutrientes y la consistencia del bolo fecal (especialmente cuando aumenta el consumo de fibra). Según NASEM y EFSA, en población sana el agua no aporta calorías y sustituye con beneficio a bebidas azucaradas para el control ponderal y glucémico.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Aproximadamente el **75–80 %** del agua total diaria proviene de agua potable e infusiones sin azúcar, y el **20–25 %** restante procede de frutas, verduras, lácteos, caldos y preparaciones cocidas.\n- Los alimentos deshidratados o cocidos en seco pierden agua y concentran sus **sólidos totales**, por lo que hidratar semillas, legumbres o cereales incrementa su humedad sin añadir calorías.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Deshidratación:** fiebre, diarrea, vómitos, ejercicio intenso en calor y edad avanzada incrementan rápidamente las pérdidas y el riesgo de mareos, caída de tensión arterial y daño renal agudo.\n- **Sobrecarga hídrica e hiponatremia:** beber volúmenes extremos en pocas horas (especialmente durante pruebas de resistencia sin reposición de sodio) puede diluir el sodio plasmático.\n\n## Interacciones y poblaciones sensibles\n\n- **Adultos mayores:** presentan menor percepción de sed; conviene ofrecer líquidos de forma fraccionada a lo largo del día.\n- **Enfermedad renal crónica avanzada, insuficiencia cardíaca y cirrosis descompensada:** pueden requerir tope hídrico médico estricto.\n- **Diuréticos y litio:** las variaciones bruscas de hidratación modifican la concentración sanguínea y el balance electrolítico.\n\n",
       "order": 6,
       "levels": [
         "Estudiante",
@@ -973,6 +993,26 @@
           "level": 2,
           "text": "Rangos AMDR oficiales por grupo etario (NASEM)",
           "id": "rangos-amdr-oficiales-por-grupo-etario-nasem"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -992,7 +1032,7 @@
         "macronutrientes/proteinas-y-calidad-proteica",
         "micronutrientes/vitamina-c-y-complejo-b-energetico"
       ],
-      "body": "# Bioenergética, Sistema Atwater y Rangos AMDR\n\nLa **Energía (`kcal`)** de los alimentos sostiene el metabolismo basal (60–75% del gasto en personas sedentarias), el efecto térmico de los alimentos (~10%) y la actividad física.\n\n## De la bomba calorimétrica a los factores de Atwater\n\nCuando un alimento se oxida en calorímetro de bomba libera su **energía bruta**, pero el organismo humano pierde fracción no digerida en heces y nitrógeno proteico excretado en forma de urea por la orina. De allí surgen los **factores de energía metabolizable de Atwater**:\n\n| Sustrato | Energía metabolizable estándar | Observación fisiológica |\n| --- | --- | --- |\n| Carbohidratos disponibles (azúcares y almidón) | **4 kcal/g** (17 kJ/g) | Sustrato oxidativo rápido para cerebro y músculo |\n| Proteínas | **4 kcal/g** (17 kJ/g) | Descuenta ~1.25 kcal/g perdidas como urea urinaria |\n| Lípidos (grasas totales) | **9 kcal/g** (37 kJ/g) | Máxima densidad energética y menor efecto térmico (~2–3%) |\n| Fibra dietética fermentable | **2 kcal/g** (8 kJ/g) | Energía recuperada mediante ácidos grasos de cadena corta colónicos |\n| [Alcohol (etanol)](../bioactivos/azucares-anadidos-alcohol-y-cafeina.md#alcohol-etanol-y-posición-oms) | **7 kcal/g** (29 kJ/g) | Prioridad oxidativa hepática; no almacenable como glucógeno |\n\n## Rangos AMDR oficiales por grupo etario (NASEM)\n\n| Grupo etario | Carbohidratos (% EER) | Grasas totales (% EER) | Proteínas (% EER) |\n| --- | --- | --- | --- |\n| 1–3 años | 45–65% | **30–40%** | 5–20% |\n| 4–18 años | 45–65% | **25–35%** | 10–30% |\n| Adultos ≥ 19 años | 45–65% | **20–35%** | 10–35% |\n\nEn lactantes (`0–12 meses`), los lípidos representan ~40–55% de la energía total procedente de leche materna o fórmula para sostener el rápido crecimiento neuronal. Para el detalle bioquímico de cada macronutriente, avanza a [Proteínas y Calidad Proteica](proteinas-y-calidad-proteica.md).\n",
+      "body": "# Bioenergética, Sistema Atwater y Rangos AMDR\n\nLa **Energía (`kcal`)** de los alimentos sostiene el metabolismo basal (60–75% del gasto en personas sedentarias), el efecto térmico de los alimentos (~10%) y la actividad física.\n\n## De la bomba calorimétrica a los factores de Atwater\n\nCuando un alimento se oxida en calorímetro de bomba libera su **energía bruta**, pero el organismo humano pierde fracción no digerida en heces y nitrógeno proteico excretado en forma de urea por la orina. De allí surgen los **factores de energía metabolizable de Atwater**:\n\n| Sustrato | Energía metabolizable estándar | Observación fisiológica |\n| --- | --- | --- |\n| Carbohidratos disponibles (azúcares y almidón) | **4 kcal/g** (17 kJ/g) | Sustrato oxidativo rápido para cerebro y músculo |\n| Proteínas | **4 kcal/g** (17 kJ/g) | Descuenta ~1.25 kcal/g perdidas como urea urinaria |\n| Lípidos (grasas totales) | **9 kcal/g** (37 kJ/g) | Máxima densidad energética y menor efecto térmico (~2–3%) |\n| Fibra dietética fermentable | **2 kcal/g** (8 kJ/g) | Energía recuperada mediante ácidos grasos de cadena corta colónicos |\n| [Alcohol (etanol)](../bioactivos/azucares-anadidos-alcohol-y-cafeina.md#alcohol-etanol-y-posición-oms) | **7 kcal/g** (29 kJ/g) | Prioridad oxidativa hepática; no almacenable como glucógeno |\n\n## Rangos AMDR oficiales por grupo etario (NASEM)\n\n| Grupo etario | Carbohidratos (% EER) | Grasas totales (% EER) | Proteínas (% EER) |\n| --- | --- | --- | --- |\n| 1–3 años | 45–65% | **30–40%** | 5–20% |\n| 4–18 años | 45–65% | **25–35%** | 10–30% |\n| Adultos ≥ 19 años | 45–65% | **20–35%** | 10–35% |\n\nEn lactantes (`0–12 meses`), los lípidos representan ~40–55% de la energía total procedente de leche materna o fórmula para sostener el rápido crecimiento neuronal. Para el detalle bioquímico de cada macronutriente, avanza a [Proteínas y Calidad Proteica](proteinas-y-calidad-proteica.md).\n\n## Propiedades y beneficios respaldados por evidencia\n\nCubrir el gasto energético adecuado (EER) sostiene la respiración celular, la síntesis tisular, la función tiroidea y reproductiva, el crecimiento infantil y el rendimiento físico e intelectual. La evidencia de NASEM y FAO muestra que la calidad del sustrato (proteína, fibra, grasas insaturadas) importa tanto como el total de kilocalorías.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Los métodos de cocción modifican la **densidad energética**: hervir o cocinar al vapor retiene o suma agua (menos kcal por 100 g), mientras que freír o deshidratar concentra calorías (más kcal por 100 g).\n- Los alimentos enteros y ricos en fibra requieren mayor masticación y gasto digestivo que las bebidas azucaradas o ultraprocesados refinados.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Superávit energético crónico:** favorece acumulación de grasa visceral y ectópica (hígado graso), resistencia a la insulina y riesgo cardiovascular.\n- **Déficit energético severo:** aumenta el riesgo de pérdida de masa magra, deficiencias de micronutrientes, amenorrea y baja densidad mineral ósea (baja disponibilidad energética relativa).\n\n## Interacciones y poblaciones sensibles\n\n- **Infancia, adolescencia, embarazo y lactancia:** requieren energía adicional para crecimiento y síntesis tisular; nunca aplicar déficits calóricos sin valoración pediátrica u obstétrica.\n- **Hipertiroidismo, infecciones crónicas o recuperación posquirúrgica:** elevan el gasto basal, mientras que el hipotiroidismo no tratado o el uso de ciertos fármacos pueden reducirlo.\n\n",
       "order": 7,
       "levels": [
         "Estudiante",
@@ -1064,6 +1104,26 @@
           "level": 2,
           "text": "Necesidades por etapa y contexto clínico",
           "id": "necesidades-por-etapa-y-contexto-clínico"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1081,7 +1141,7 @@
         "macronutrientes/bioenergetica-y-atwater",
         "patologias/vih-sida"
       ],
-      "body": "# Proteínas y Calidad Proteica (PDCAAS / DIAAS)\n\nLas **proteínas** son polímeros de aminoácidos que aportan nitrógeno indispensable para sintetizar masa muscular esquelética, enzimas metabólicas, albúmina, anticuerpos, receptores de membrana y matriz ósea de colágeno (`4 kcal/g`).\n\n## Calidad proteica: de PDCAAS a DIAAS (FAO 2013)\n\n- **PDCAAS**: mide digestibilidad fecal total y trunca cualquier puntaje superior a `1.0`, pudiendo sobreestimar proteínas vegetales por fermentación bacteriana en colon.\n- **DIAAS (*Digestible Indispensable Amino Acid Score*)**: mide la digestibilidad **ileal verdadera** de cada aminoácido esencial por separado y **no trunca** por encima de 100%, reflejando mejor la capacidad real de mezclas alimentarias para cubrir el aminoácido limitante.\n\n| Fuente alimentaria | Aminoácido típicamente limitante | Estrategia de complementación |\n| --- | --- | --- |\n| Cereales (arroz, trigo, maíz, avena) | Lisina (y en parte treonina) | Combinar en el día con legumbres (lentejas, garbanzos, soya) |\n| Legumbres tradicionales (lenteja, frijol) | Metionina + Cisteína | Combinar con cereales o semillas (sésamo, girasol) |\n| Soya, huevo, lácteos, carne, pescado | Perfil completo (DIAAS ≥ 100%) | Alta densidad de leucina (~2.5–3 g por ración de 25–30 g proteína) |\n\n## Necesidades por etapa y contexto clínico\n\n- **Adulto sano sedentario**: `0.80 g/kg/día` (RDA NASEM para mantener balance nitrogenado neutro).\n- **Adulto mayor (≥65 años, ESPEN)**: `1.0–1.2 g/kg/día` para vencer la resistencia anabólica muscular.\n- **ERC estadios 3–5 sin diálisis (KDIGO 2024)**: mantener alrededor de `0.8 g/kg/día` evitando dietas hiperproteicas (`>1.3 g/kg`); en **hemodiálisis o diálisis peritoneal** sube a `1.0–1.2 g/kg/día` para reponer pérdidas del dializado. Ver [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) y [Aminoácidos esenciales](aminoacidos-esenciales-y-pares-dri.md).\n",
+      "body": "# Proteínas y Calidad Proteica (PDCAAS / DIAAS)\n\nLas **proteínas** son polímeros de aminoácidos que aportan nitrógeno indispensable para sintetizar masa muscular esquelética, enzimas metabólicas, albúmina, anticuerpos, receptores de membrana y matriz ósea de colágeno (`4 kcal/g`).\n\n## Calidad proteica: de PDCAAS a DIAAS (FAO 2013)\n\n- **PDCAAS**: mide digestibilidad fecal total y trunca cualquier puntaje superior a `1.0`, pudiendo sobreestimar proteínas vegetales por fermentación bacteriana en colon.\n- **DIAAS (*Digestible Indispensable Amino Acid Score*)**: mide la digestibilidad **ileal verdadera** de cada aminoácido esencial por separado y **no trunca** por encima de 100%, reflejando mejor la capacidad real de mezclas alimentarias para cubrir el aminoácido limitante.\n\n| Fuente alimentaria | Aminoácido típicamente limitante | Estrategia de complementación |\n| --- | --- | --- |\n| Cereales (arroz, trigo, maíz, avena) | Lisina (y en parte treonina) | Combinar en el día con legumbres (lentejas, garbanzos, soya) |\n| Legumbres tradicionales (lenteja, frijol) | Metionina + Cisteína | Combinar con cereales o semillas (sésamo, girasol) |\n| Soya, huevo, lácteos, carne, pescado | Perfil completo (DIAAS ≥ 100%) | Alta densidad de leucina (~2.5–3 g por ración de 25–30 g proteína) |\n\n## Necesidades por etapa y contexto clínico\n\n- **Adulto sano sedentario**: `0.80 g/kg/día` (RDA NASEM para mantener balance nitrogenado neutro).\n- **Adulto mayor (≥65 años, ESPEN)**: `1.0–1.2 g/kg/día` para vencer la resistencia anabólica muscular.\n- **ERC estadios 3–5 sin diálisis (KDIGO 2024)**: mantener alrededor de `0.8 g/kg/día` evitando dietas hiperproteicas (`>1.3 g/kg`); en **hemodiálisis o diálisis peritoneal** sube a `1.0–1.2 g/kg/día` para reponer pérdidas del dializado. Ver [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) y [Aminoácidos esenciales](aminoacidos-esenciales-y-pares-dri.md).\n\n## Propiedades y beneficios respaldados por evidencia\n\nUn aporte proteico adecuado y repartido en varias comidas mantiene la masa muscular y la fuerza física, respalda la respuesta inmunitaria, la reparación de heridas, la integridad ósea y genera mayor saciedad que cantidades equivalentes de carbohidratos refinados.\n\n## Preparación, fuentes y biodisponibilidad\n\n- La cocción suave (hervido, vapor, plancha sin carbonización) mejora la digestibilidad del huevo, las legumbres y las carnes, inactivando inhibidores de tripsina y avidina.\n- En alimentación vegetariana o vegana, combinar legumbres, cereales integrales, frutos secos, semillas o derivados de soya a lo largo del día cubre sin dificultad los aminoácidos indispensables.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Déficit proteico:** conduce a pérdida de masa muscular (sarcopenia), debilidad inmune, edema en desnutrición grave y mala cicatrización.\n- **Exceso prolongado en vulnerable renal:** aunque el riñón sano tolera ingestas moderadamente altas dentro del AMDR, superar de forma crónica `1.3–2.0 g/kg/d` sin evaluación médica puede acelerar el deterioro en enfermedad renal crónica no diagnosticada.\n\n## Interacciones y poblaciones sensibles\n\n- **Adultos mayores, convalecencia y patologías hipercatabólicas:** requieren metas superiores (`1.0–1.2 g/kg/d` o más según ESPEN) acompañadas de ejercicio de fuerza cuando sea posible.\n- **Enfermedad renal crónica, fenilcetonuria o hepatopatía con encefalopatía:** exigen pautas proteicas individualizadas.\n- **Levodopa (enfermedad de Parkinson):** comidas muy altas en proteína pueden competir en el transporte intestinal y cerebral con el fármaco; coordinar horarios con neurología.\n\n",
       "order": 8,
       "levels": [
         "Estudiante",
@@ -1153,6 +1213,26 @@
           "level": 2,
           "text": "Los 9 aminoácidos esenciales y funciones clave",
           "id": "los-9-aminoácidos-esenciales-y-funciones-clave"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1168,7 +1248,7 @@
         "macronutrientes/proteinas-y-calidad-proteica",
         "sistemas/sistema-endocrino-glucemia-y-tiroides"
       ],
-      "body": "# Aminoácidos Esenciales y Pares Oficiales DRI/OMS\n\nEn las tablas de referencia **NASEM** y **FAO/OMS**, el requerimiento humano de proteína se desglosa en **9 entradas esenciales** (`mg/día`).\n\n## Pares azufrados y aromáticos en las tablas DRI\n\n| Entrada oficial en la calculadora | Qué agrupa | Justificación bioquímica |\n| --- | --- | --- |\n| **Metionina + Cisteína** (SAA) | Metionina + Cisteína total | La metionina (esencial) dona azufre mediante transulfuración para sintetizar cisteína; aportar cisteína dietética ahorra hasta ~40–50% del requerimiento de metionina |\n| **Fenilalanina + Tirosina** (AAA) | Fenilalanina + Tirosina total | La fenilalanina (esencial) se hidroxila en hígado (vía PAH y BH4) a tirosina, precursora directa de **tiroxina (T4/T3)**, dopamina, noradrenalina y melanina |\n\nEsta agrupación es exactamente la razón por la que la calculadora unifica ambos pares en lugar de listar 11 entradas separadas y migra automáticamente cualquier registro antiguo con cisteína o tirosina sueltas.\n\n## Los 9 aminoácidos esenciales y funciones clave\n\n| Aminoácido | RDA adulto NASEM (`mg/kg/d`) | Función metabólica distintiva |\n| --- | --- | --- |\n| **Leucina** (BCAA) | 42 | Activa la vía mTORC1 como gatillo de síntesis proteica muscular |\n| **Isoleucina** (BCAA) | 19 | Captación muscular de glucosa, cetogénesis y glucogénesis |\n| **Valina** (BCAA) | 24 | Recambio muscular y metabolismo energético tisular |\n| **Lisina** | 38 | Hidroxilisina en colágeno, absorción cálcica y síntesis de carnitina; limitante en cereales |\n| **Fenilalanina + Tirosina** | 33 | Síntesis de catecolaminas y hormonas tiroideas |\n| **Treonina** | 20 | Mucinas protectoras del epitelio intestinal e inmunoglobulinas |\n| **Metionina + Cisteína** | 19 | Donante universal de metilos (SAM), glutatión (GSH) antioxidante y taurina |\n| **Histidina** | 14 | Sitio activo de hemoglobina y mioglobina, carnosina muscular e histamina |\n| **Triptófano** | 5 | Precursor de serotonina, melatonina y **niacina endógena** (`60 mg triptófano ≈ 1 mg NE`) |\n\nPara profundizar en situaciones donde cisteína, tirosina, glutamina o arginina dejan de sintetizarse en cantidad suficiente, revisa [Condicionalmente esenciales](../bioactivos/aminoacidos-y-compuestos-condicionalmente-esenciales.md).\n",
+      "body": "# Aminoácidos Esenciales y Pares Oficiales DRI/OMS\n\nEn las tablas de referencia **NASEM** y **FAO/OMS**, el requerimiento humano de proteína se desglosa en **9 entradas esenciales** (`mg/día`).\n\n## Pares azufrados y aromáticos en las tablas DRI\n\n| Entrada oficial en la calculadora | Qué agrupa | Justificación bioquímica |\n| --- | --- | --- |\n| **Metionina + Cisteína** (SAA) | Metionina + Cisteína total | La metionina (esencial) dona azufre mediante transulfuración para sintetizar cisteína; aportar cisteína dietética ahorra hasta ~40–50% del requerimiento de metionina |\n| **Fenilalanina + Tirosina** (AAA) | Fenilalanina + Tirosina total | La fenilalanina (esencial) se hidroxila en hígado (vía PAH y BH4) a tirosina, precursora directa de **tiroxina (T4/T3)**, dopamina, noradrenalina y melanina |\n\nEsta agrupación es exactamente la razón por la que la calculadora unifica ambos pares en lugar de listar 11 entradas separadas y migra automáticamente cualquier registro antiguo con cisteína o tirosina sueltas.\n\n## Los 9 aminoácidos esenciales y funciones clave\n\n| Aminoácido | RDA adulto NASEM (`mg/kg/d`) | Función metabólica distintiva |\n| --- | --- | --- |\n| **Leucina** (BCAA) | 42 | Activa la vía mTORC1 como gatillo de síntesis proteica muscular |\n| **Isoleucina** (BCAA) | 19 | Captación muscular de glucosa, cetogénesis y glucogénesis |\n| **Valina** (BCAA) | 24 | Recambio muscular y metabolismo energético tisular |\n| **Lisina** | 38 | Hidroxilisina en colágeno, absorción cálcica y síntesis de carnitina; limitante en cereales |\n| **Fenilalanina + Tirosina** | 33 | Síntesis de catecolaminas y hormonas tiroideas |\n| **Treonina** | 20 | Mucinas protectoras del epitelio intestinal e inmunoglobulinas |\n| **Metionina + Cisteína** | 19 | Donante universal de metilos (SAM), glutatión (GSH) antioxidante y taurina |\n| **Histidina** | 14 | Sitio activo de hemoglobina y mioglobina, carnosina muscular e histamina |\n| **Triptófano** | 5 | Precursor de serotonina, melatonina y **niacina endógena** (`60 mg triptófano ≈ 1 mg NE`) |\n\nPara profundizar en situaciones donde cisteína, tirosina, glutamina o arginina dejan de sintetizarse en cantidad suficiente, revisa [Condicionalmente esenciales](../bioactivos/aminoacidos-y-compuestos-condicionalmente-esenciales.md).\n\n## Propiedades y beneficios respaldados por evidencia\n\nLos aminoácidos esenciales permiten la síntesis continua de músculo esquelético (leucina), colágeno (lisina), hemoglobina (histidina), glutatión antioxidante (metionina + cisteína), hormonas tiroideas y catecolaminas (fenilalanina + tirosina), mucinas protectoras (treonina) y serotonina/melatonina (triptófano).\n\n## Preparación, fuentes y biodisponibilidad\n\n- Los alimentos de origen animal y la soya ofrecen todos los aminoácidos esenciales en proporciones altas y buena digestibilidad ileal.\n- Remojar y cocer completamente las legumbres y combinarlas en el día con cereales o semillas compensa la menor proporción relativa de lisina (en cereales) o metionina + cisteína (en legumbres).\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Sin UL para alimentos habituales:** los riesgos se asocian principalmente a **suplementos aislados en megadosis**, que pueden competir por transportadores intestinales/cerebrales y ocasionar desequilibrios metabólicos o malestar digestivo.\n- **No sustituyen tratamiento médico:** los suplementos de aminoácidos aislados no curan depresión, trastornos del sueño ni patologías tiroideas.\n\n## Interacciones y poblaciones sensibles\n\n- **Fenilcetonuria (PKU):** exige restricción médica estricta de fenilalanina.\n- **Antidepresivos ISRS, IMAO y triptanes:** evitar suplementos concentrados de triptófano o 5-HTP por riesgo de síndrome serotoninérgico.\n- **Prematuros, hepatopatía severa y errores congénitos del metabolismo:** pueden requerir fórmulas especializadas bajo control clínico.\n\n",
       "order": 9,
       "levels": [
         "Intermedio",
@@ -1246,6 +1326,26 @@
           "level": 2,
           "text": "Lectura práctica en la calculadora y en diabetes",
           "id": "lectura-práctica-en-la-calculadora-y-en-diabetes"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1267,7 +1367,7 @@
         "sistemas/sistema-digestivo-y-absorcion",
         "sistemas/sistema-endocrino-glucemia-y-tiroides"
       ],
-      "body": "# Carbohidratos Totales y Fibra Dietética\n\nLos **Carbohidratos (`4 kcal/g` en fracción disponible)** constituyen el sustrato preferente del sistema nervioso central y el único combustible anaerobio de los eritrocitos y la médula renal. La RDA NASEM de **`130 g/día`** (a partir de 1 año) refleja el mínimo requerido por el cerebro sin depender de cetosis prolongada ni gluconeogénesis proteica excesiva.\n\n## Fibra dietética soluble e insoluble\n\nLa OMS (2023) y NASEM recomiendan obtener los carbohidratos primordialmente de cereales integrales, legumbres, verduras y frutas enteras que aporten **al menos `25 g/día` en adultos (OMS) o `14 g / 1,000 kcal` (AI NASEM)**:\n\n| Fracción de fibra | Fuentes principales | Mecanismo fisiológico | Beneficio clínico clave |\n| --- | --- | --- | --- |\n| **Soluble / viscosa** (β-glucanos, pectinas, mucílagos, psyllium) | Avena, cebada, legumbres, manzana, chía | Forma gel en intestino delgado; retrasa vaciamiento gástrico y atrapa ácidos biliares | Atenúa pico glucémico posprandial y reduce colesterol **c-LDL** |\n| **Insoluble** (celulosa, lignina, hemicelulosa no fermentable) | Salvado de trigo, granos enteros, frutos secos, piel de vegetales | Aumenta volumen fecal y acelera tiempo de tránsito colónico | Prevención de estreñimiento y enfermedad diverticular |\n| **Prebiótica fermentable** (inulina, GOS, almidón resistente) | Plátano verde, ajo, cebolla, legumbre cocida y enfriada | Fermentada por microbiota en acetato, propionato y **butirato** | Nutre colonocitos, fortalece barrera epitelial e inmunidad mucosa |\n\n## Lectura práctica en la calculadora y en diabetes\n\n- En tablas USDA y en nuestra calculadora, el campo **Carbohidratos** expresa **carbohidrato total por diferencia** (es decir, incluye tanto almidones y azúcares como `Fibra total`).\n- Para cálculo de bolo prandial o manejo glucémico en [Diabetes Tipo 1](../patologias/diabetes-tipo-1.md) y [Diabetes Tipo 2](../patologias/diabetes-tipo-2.md), evalúa conjuntamente `Carbohidratos`, `Fibra total` y `Azúcares añadidos`.\n",
+      "body": "# Carbohidratos Totales y Fibra Dietética\n\nLos **Carbohidratos (`4 kcal/g` en fracción disponible)** constituyen el sustrato preferente del sistema nervioso central y el único combustible anaerobio de los eritrocitos y la médula renal. La RDA NASEM de **`130 g/día`** (a partir de 1 año) refleja el mínimo requerido por el cerebro sin depender de cetosis prolongada ni gluconeogénesis proteica excesiva.\n\n## Fibra dietética soluble e insoluble\n\nLa OMS (2023) y NASEM recomiendan obtener los carbohidratos primordialmente de cereales integrales, legumbres, verduras y frutas enteras que aporten **al menos `25 g/día` en adultos (OMS) o `14 g / 1,000 kcal` (AI NASEM)**:\n\n| Fracción de fibra | Fuentes principales | Mecanismo fisiológico | Beneficio clínico clave |\n| --- | --- | --- | --- |\n| **Soluble / viscosa** (β-glucanos, pectinas, mucílagos, psyllium) | Avena, cebada, legumbres, manzana, chía | Forma gel en intestino delgado; retrasa vaciamiento gástrico y atrapa ácidos biliares | Atenúa pico glucémico posprandial y reduce colesterol **c-LDL** |\n| **Insoluble** (celulosa, lignina, hemicelulosa no fermentable) | Salvado de trigo, granos enteros, frutos secos, piel de vegetales | Aumenta volumen fecal y acelera tiempo de tránsito colónico | Prevención de estreñimiento y enfermedad diverticular |\n| **Prebiótica fermentable** (inulina, GOS, almidón resistente) | Plátano verde, ajo, cebolla, legumbre cocida y enfriada | Fermentada por microbiota en acetato, propionato y **butirato** | Nutre colonocitos, fortalece barrera epitelial e inmunidad mucosa |\n\n## Lectura práctica en la calculadora y en diabetes\n\n- En tablas USDA y en nuestra calculadora, el campo **Carbohidratos** expresa **carbohidrato total por diferencia** (es decir, incluye tanto almidones y azúcares como `Fibra total`).\n- Para cálculo de bolo prandial o manejo glucémico en [Diabetes Tipo 1](../patologias/diabetes-tipo-1.md) y [Diabetes Tipo 2](../patologias/diabetes-tipo-2.md), evalúa conjuntamente `Carbohidratos`, `Fibra total` y `Azúcares añadidos`.\n\n## Propiedades y beneficios respaldados por evidencia\n\nLa evidencia de la OMS (2023) y SACN vincula los carbohidratos procedentes de cereales integrales, legumbres, frutas enteras y verduras (junto a `≥ 25 g/día` de fibra) con menor mortalidad cardiovascular, mejor control glucémico, menor colesterol c-LDL, mayor diversidad de microbiota intestinal y menor riesgo de cáncer colorrectal.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Cocer y enfriar alimentos con almidón (arroz, papa, avena, legumbres) aumenta la formación de **almidón resistente**, un tipo de carbohidrato fermentable de menor respuesta glucémica.\n- Preferir la fruta entera frente a jugos preserva la matriz de fibra soluble e insoluble y reduce la velocidad de absorción de azúcares.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Aumentos bruscos de fibra sin agua:** pueden provocar distensión abdominal, gases o estreñimiento; incrementar gradualmente y acompañar con hidratación adecuada.\n- **Dietas pobres en fibra (<15 g/d):** se asocian con peor tránsito intestinal, dislipidemia y mayor riesgo cardiometabólico.\n\n## Interacciones y poblaciones sensibles\n\n- **Diabetes y prediabetes:** priorizar fuentes con fibra y vigilar la carga total por comida junto con la medicación hipoglucemiante.\n- **Trastornos digestivos funcionales o brotes inflamatorios intestinales:** puede requerirse ajustar temporalmente la fracción de fibra insoluble o fermentable.\n- **Suplementos concentrados de fibra y levotiroxina/minerales:** espaciar su toma para evitar reducción en la absorción.\n\n",
       "order": 10,
       "levels": [
         "Estudiante",
@@ -1341,6 +1441,26 @@
           "level": 2,
           "text": "EPA y DHA de cadena larga",
           "id": "epa-y-dha-de-cadena-larga"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1359,7 +1479,7 @@
         "micronutrientes/vitaminas-e-y-k",
         "patologias/diabetes-tipo-2"
       ],
-      "body": "# Grasas Totales, ALA, Linoleico y EPA + DHA\n\nLas **Grasas totales (`9 kcal/g`)** integran triglicéridos de reserva, fosfolípidos de bicapa celular, ésteres de ácidos grasos y vehículo indispensable para micelizar **vitaminas A, D, E y K**.\n\n## Ácidos grasos estrictamente esenciales: LA y ALA\n\nEl ser humano carece de enzimas $\\Delta 12$ y $\\Delta 15$ desaturasas, por lo que requiere obligatoriamente en la dieta:\n- **Ácido linoleico (`Omega 6 LA`, C18:2 n-6)**: mantiene la integridad de ceramidas de la barrera epidérmica y es precursor del ácido araquidónico (AA). Fuentes: aceite de girasol, maíz, soya, nueces.\n- **Ácido alfa-linolénico (`Omega 3 ALA`, C18:3 n-3)**: precursor de eicosanoides menos inflamatorios y de ácidos grasos de cadena muy larga. Fuentes: linaza, chía, nuez de castilla, aceite de canola y soya.\n\n## EPA y DHA de cadena larga\n\nAunque el hígado puede elongar y desaturar ALA hacia **EPA** (20:5 n-3) y **DHA** (22:6 n-3), la eficiencia de conversión en humanos es baja (<5–10% a EPA y frecuentemente <1–3% a DHA) y compite con un exceso dietético de Omega-6 por la enzima $\\Delta 6$-desaturasa. Por ello:\n- **EFSA y FAO/OMS** fijan una recomendación combinada oficial de **`250 mg/día de EPA + DHA`** en adultos sanos (`100 mg/día` de DHA en lactantes y niños menores de 2 años para maduración retiniana y cortical cerebral).\n- En la calculadora se reporta la suma unificada **EPA + DHA (`mg`)** en consonancia con las tablas oficiales y con la guía de calidad lipídica de [Grasas saturadas y trans](../bioactivos/grasas-saturadas-y-trans.md).\n",
+      "body": "# Grasas Totales, ALA, Linoleico y EPA + DHA\n\nLas **Grasas totales (`9 kcal/g`)** integran triglicéridos de reserva, fosfolípidos de bicapa celular, ésteres de ácidos grasos y vehículo indispensable para micelizar **vitaminas A, D, E y K**.\n\n## Ácidos grasos estrictamente esenciales: LA y ALA\n\nEl ser humano carece de enzimas $\\Delta 12$ y $\\Delta 15$ desaturasas, por lo que requiere obligatoriamente en la dieta:\n- **Ácido linoleico (`Omega 6 LA`, C18:2 n-6)**: mantiene la integridad de ceramidas de la barrera epidérmica y es precursor del ácido araquidónico (AA). Fuentes: aceite de girasol, maíz, soya, nueces.\n- **Ácido alfa-linolénico (`Omega 3 ALA`, C18:3 n-3)**: precursor de eicosanoides menos inflamatorios y de ácidos grasos de cadena muy larga. Fuentes: linaza, chía, nuez de castilla, aceite de canola y soya.\n\n## EPA y DHA de cadena larga\n\nAunque el hígado puede elongar y desaturar ALA hacia **EPA** (20:5 n-3) y **DHA** (22:6 n-3), la eficiencia de conversión en humanos es baja (<5–10% a EPA y frecuentemente <1–3% a DHA) y compite con un exceso dietético de Omega-6 por la enzima $\\Delta 6$-desaturasa. Por ello:\n- **EFSA y FAO/OMS** fijan una recomendación combinada oficial de **`250 mg/día de EPA + DHA`** en adultos sanos (`100 mg/día` de DHA en lactantes y niños menores de 2 años para maduración retiniana y cortical cerebral).\n- En la calculadora se reporta la suma unificada **EPA + DHA (`mg`)** en consonancia con las tablas oficiales y con la guía de calidad lipídica de [Grasas saturadas y trans](../bioactivos/grasas-saturadas-y-trans.md).\n\n## Propiedades y beneficios respaldados por evidencia\n\nLos ácidos grasos esenciales (LA y ALA) son indispensables para la barrera cutánea y la integridad celular. **EPA y DHA** (250 mg/día en adultos) respaldan la salud cardiovascular, reducen triglicéridos elevados y resultan esenciales para la maduración cerebral y visual durante el embarazo y la infancia. Reemplazar grasas saturadas por grasas insaturadas reduce el colesterol c-LDL.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Los aceites ricos en PUFA (lino, chía, girasol, nuez) y los pescados azules deben protegerse de la luz, el calor excesivo y la fritura repetida para evitar oxidación lipídica y formación de compuestos no deseados.\n- Moler semillas de lino o hidratar chía mejora la biodisponibilidad de su ALA frente a ingerirlas enteras.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Dosis farmacológicas de omega-3 (>3 000–5 000 mg/d):** solo deben tomarse bajo indicación médica por riesgo de sangrado aumentado y posible mayor incidencia de fibrilación auricular.\n- **Dietas excesivamente bajas en grasa (<20% E):** dificultan absorber las vitaminas liposolubles A, D, E y K.\n\n## Interacciones y poblaciones sensibles\n\n- **Anticoagulantes y antiagregantes (warfarina, AAS, clopidogrel):** vigilar suplementos concentrados de EPA + DHA.\n- **Embarazo, lactancia y primeros 2 años:** requieren un aporte fiable de DHA (pescados bajos en mercurio o microalgas en dietas veganas).\n- **Dietas veganas o vegetarianas estrictas:** la conversión de ALA a DHA es limitada; valorar fuentes de microalgas certificadas.\n\n",
       "order": 11,
       "levels": [
         "Estudiante",
@@ -1435,6 +1555,26 @@
           "level": 2,
           "text": "Vitamina D (colecalciferol) y homeostasis mineral",
           "id": "vitamina-d-colecalciferol-y-homeostasis-mineral"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1455,7 +1595,7 @@
         "sistemas/sistema-digestivo-y-absorcion",
         "sistemas/sistema-inmune-oseo-y-neuromuscular"
       ],
-      "body": "# Vitaminas Liposolubles: Vitamina A y Vitamina D\n\nAmbas vitaminas requieren presencia de grasa dietética y sales biliares para su incorporación en quilomicrones y almacenamiento hepático o adiposo.\n\n## Vitamina A (Equivalentes de Actividad de Retinol, RAE)\n\n- `1 µg RAE` = `1 µg` de retinol preformado (hígado, yema, lácteos) = `12 µg` de $\\beta$-caroteno dietético (zanahoria, calabaza, espinaca) = `24 µg` de $\\alpha$-caroteno o $\\beta$-criptoxantina.\n- Regula los pigmentos visuales de rodopsina, la diferenciación de epitelios mucosos y la respuesta inmunitaria.\n- **Toxicidad y UL**: únicamente el **retinol preformado** (y retinoides farmacológicos) conlleva riesgo de hepatotoxicidad, cefalea hipertensiva craneal y teratogenicidad en embarazo; los carotenoides dietéticos no producen hipervitaminosis A.\n\n## Vitamina D (colecalciferol) y homeostasis mineral\n\n- La síntesis cutánea vía radiación UVB (`7-dehidrocolesterol -> vitamina D3`) suele resultar insuficiente en invierno de latitudes altas, piel muy pigmentada, adulto mayor o baja exposición solar.\n- El hígado hidroxila D3 a **25(OH)D** (marcador sérico de estado nutricional) y el riñón la activa mediante $1\\alpha$-hidroxilasa (estimulada por PTH) a **1,25(OH)2D (calcitriol)**.\n- Promueve absorción intestinal activa de [Calcio y Fósforo](macrominerales-oseos-ca-p-mg.md) y mineralización ósea; en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) cae la activación renal y aparece hiperparatiroidismo secundario.\n",
+      "body": "# Vitaminas Liposolubles: Vitamina A y Vitamina D\n\nAmbas vitaminas requieren presencia de grasa dietética y sales biliares para su incorporación en quilomicrones y almacenamiento hepático o adiposo.\n\n## Vitamina A (Equivalentes de Actividad de Retinol, RAE)\n\n- `1 µg RAE` = `1 µg` de retinol preformado (hígado, yema, lácteos) = `12 µg` de $\\beta$-caroteno dietético (zanahoria, calabaza, espinaca) = `24 µg` de $\\alpha$-caroteno o $\\beta$-criptoxantina.\n- Regula los pigmentos visuales de rodopsina, la diferenciación de epitelios mucosos y la respuesta inmunitaria.\n- **Toxicidad y UL**: únicamente el **retinol preformado** (y retinoides farmacológicos) conlleva riesgo de hepatotoxicidad, cefalea hipertensiva craneal y teratogenicidad en embarazo; los carotenoides dietéticos no producen hipervitaminosis A.\n\n## Vitamina D (colecalciferol) y homeostasis mineral\n\n- La síntesis cutánea vía radiación UVB (`7-dehidrocolesterol -> vitamina D3`) suele resultar insuficiente en invierno de latitudes altas, piel muy pigmentada, adulto mayor o baja exposición solar.\n- El hígado hidroxila D3 a **25(OH)D** (marcador sérico de estado nutricional) y el riñón la activa mediante $1\\alpha$-hidroxilasa (estimulada por PTH) a **1,25(OH)2D (calcitriol)**.\n- Promueve absorción intestinal activa de [Calcio y Fósforo](macrominerales-oseos-ca-p-mg.md) y mineralización ósea; en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) cae la activación renal y aparece hiperparatiroidismo secundario.\n\n## Propiedades y beneficios respaldados por evidencia\n\nLa **Vitamina A** protege la visión en baja luz, la diferenciación de piel y mucosas, la respuesta inmunitaria y el crecimiento infantil. La **Vitamina D** es esencial para mineralizar hueso y dientes, prevenir raquitismo y osteomalacia, sostener la fuerza muscular y modular la inmunidad.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Como ambas son **liposolubles**, se absorben mucho mejor cuando se consumen junto a grasas saludables (aceite de oliva, huevo, palta, frutos secos).\n- Una cocción suave de zanahoria, calabaza o espinaca rompe paredes celulares y aumenta la disponibilidad de β-caroteno sin destruir su actividad.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Teratogenicidad y hepatotoxicidad (Vitamina A preformada):** nunca superar el UL de `3 000 µg RAE/día` en adultos con suplementos o consumo excesivo de hígado, especialmente en **embarazo o búsqueda gestacional**.\n- **Hipercalcemia (Vitamina D):** el consumo crónico de megadosis (`>100 µg/d` / `4 000 UI`) sin control analítico provoca hipercalcemia, náuseas, deshidratación, litiasis renal y daño vascular.\n\n## Interacciones y poblaciones sensibles\n\n- **Retinoides farmacológicos (isotretinoína):** prohibido combinar con suplementos de vitamina A preformada.\n- **Embarazo, lactancia, lactantes exclusivos y adultos mayores:** grupos prioritarios de vigilancia; los lactantes amamantados suelen requerir profilaxis pediátrica de Vitamina D.\n- **Orlistat, colestiramina y corticoides:** pueden disminuir la absorción o metabolizar más rápido la Vitamina D y A.\n\n",
       "order": 12,
       "levels": [
         "Estudiante",
@@ -1528,6 +1668,26 @@
           "level": 2,
           "text": "Vitamina K: coagulación y salud ósea",
           "id": "vitamina-k-coagulación-y-salud-ósea"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1543,7 +1703,7 @@
         "patologias/interacciones-farmaco-nutriente",
         "sistemas/sistema-digestivo-y-absorcion"
       ],
-      "body": "# Vitaminas Liposolubles: Vitamina E y Vitamina K\n\n## Vitamina E ($\\alpha$-tocoferol)\n\nEl $\\alpha$-tocoferol es la única forma de vitamina E retenida preferentemente por la proteína hepática de transferencia ($\\alpha$-TTP) para distribuirse en lipoproteínas y proteger las membranas ricas en PUFA frente a la peroxidación lipídica.\n- Cuando cede un electrón a un radical peroxilo, el radical tocoferoxilo es regenerado por la [Vitamina C](vitamina-c-y-complejo-b-energetico.md) en la interfase acuosa.\n- Fuentes: aceites vegetales (girasol, cártamo, oliva), almendras, avellanas, semillas de girasol y aguacate.\n- La suplementación por encima del límite conservador EFSA (`300 mg/día`) incrementa riesgo hemorrágico, especialmente junto a antiagregantes o déficit de Vitamina K.\n\n## Vitamina K: coagulación y salud ósea\n\n- **Filoquinona (`K1`)**: presente en hojas verdes (espinaca, col rizada, brócoli, acelga); aporta ~90% de la ingesta dietética.\n- **Menaquinonas (`K2`, MK-n)**: presentes en fermentados y quesos, además de síntesis parcial por microbiota colónica.\n- Actúa como cofactor obligado de la $\\gamma$-glutamil carboxilasa para activar los factores de coagulación **II (protrombina), VII, IX y X**, proteínas anticoagulantes C/S y proteínas óseas como **osteocalcina** y MGP vascular.\n- En recién nacidos la reserva placentaria es mínima y se indica profilaxis neonatal; en adultos tratados con warfarina o acenocumarol no debe eliminarse la vitamina K sino **mantenerla estable día a día** ([Interacciones fármaco-nutriente](../patologias/interacciones-farmaco-nutriente.md)).\n",
+      "body": "# Vitaminas Liposolubles: Vitamina E y Vitamina K\n\n## Vitamina E ($\\alpha$-tocoferol)\n\nEl $\\alpha$-tocoferol es la única forma de vitamina E retenida preferentemente por la proteína hepática de transferencia ($\\alpha$-TTP) para distribuirse en lipoproteínas y proteger las membranas ricas en PUFA frente a la peroxidación lipídica.\n- Cuando cede un electrón a un radical peroxilo, el radical tocoferoxilo es regenerado por la [Vitamina C](vitamina-c-y-complejo-b-energetico.md) en la interfase acuosa.\n- Fuentes: aceites vegetales (girasol, cártamo, oliva), almendras, avellanas, semillas de girasol y aguacate.\n- La suplementación por encima del límite conservador EFSA (`300 mg/día`) incrementa riesgo hemorrágico, especialmente junto a antiagregantes o déficit de Vitamina K.\n\n## Vitamina K: coagulación y salud ósea\n\n- **Filoquinona (`K1`)**: presente en hojas verdes (espinaca, col rizada, brócoli, acelga); aporta ~90% de la ingesta dietética.\n- **Menaquinonas (`K2`, MK-n)**: presentes en fermentados y quesos, además de síntesis parcial por microbiota colónica.\n- Actúa como cofactor obligado de la $\\gamma$-glutamil carboxilasa para activar los factores de coagulación **II (protrombina), VII, IX y X**, proteínas anticoagulantes C/S y proteínas óseas como **osteocalcina** y MGP vascular.\n- En recién nacidos la reserva placentaria es mínima y se indica profilaxis neonatal; en adultos tratados con warfarina o acenocumarol no debe eliminarse la vitamina K sino **mantenerla estable día a día** ([Interacciones fármaco-nutriente](../patologias/interacciones-farmaco-nutriente.md)).\n\n## Propiedades y beneficios respaldados por evidencia\n\nLa **Vitamina E** protege los ácidos grasos poliinsaturados de las membranas celulares y lipoproteínas frente al estrés oxidativo. La **Vitamina K** resulta indispensable para la cascada normal de coagulación sanguínea y la carboxilación de proteínas que fijan calcio en el tejido óseo.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Acompañar hojas verdes (fuentes de K1) y semillas/frutos secos (fuentes de E) con grasas saludables facilita su incorporación micelar.\n- El calor extremo y la oxidación prolongada degradan el α-tocoferol en aceites vegetales; preferir aceites en envases opacos y evitar reutilizar aceite de fritura.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Riesgo de sangrado por megadosis de Vitamina E:** suplementos por encima del UL conservador EFSA (`300 mg/d`) o NASEM (`1 000 mg/d`) alteran la coagulación dependiente de Vitamina K.\n- **No sustituir tratamiento anticoagulante:** la Vitamina K dietética nunca debe manipularse bruscamente por cuenta propia cuando se toman antagonistas de la vitamina K.\n\n## Interacciones y poblaciones sensibles\n\n- **Warfarina / acenocumarol (AVK):** mantener constante el aporte diario de alimentos muy ricos en Vitamina K (espinaca, acelga, col rizada, perejil).\n- **Anticoagulantes, antiagregantes y quimioterapia/radioterapia:** evitar suplementos altos de Vitamina E sin aprobación médica.\n- **Recién nacidos y síndromes de malabsorción grasa (celiaquía no tratada, insuficiencia pancreática):** requieren control especializado.\n\n",
       "order": 13,
       "levels": [
         "Estudiante",
@@ -1611,6 +1771,26 @@
           "level": 2,
           "text": "Sinergias clave",
           "id": "sinergias-clave"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1629,7 +1809,7 @@
         "patologias/hipertiroidismo",
         "patologias/vih-sida"
       ],
-      "body": "# Vitamina C y Complejo B Energético (B1 a B7)\n\nLas vitaminas hidrosolubles presentan reservas corporales limitadas (días a pocas semanas, salvo B12) y alta sensibilidad al lavado en cocción con abundante agua descartada.\n\n| Vitamina | Coenzima / Forma activa | Rol bioquímico central | Déficit / Precaución clínica |\n| --- | --- | --- | --- |\n| **Vitamina C** | Ácido ascórbico | Hidroxilación de prolina/lisina en **colágeno**, síntesis de carnitina y noradrenalina, reducción intestinal de $\\text{Fe}^{3+} \\to \\text{Fe}^{2+}$ | Escorbuto; fumadores requieren `+35 mg/d`; >2,000 mg causa diarrea osmótica y riesgo de litiasis oxálica |\n| **Vitamina B1 (tiamina)** | TPP (tiamina pirofosfato) | Descarboxilación oxidativa de piruvato y $\\alpha$-cetoglutarato; vía pentosas fosfato | Beriberi y **síndrome de Wernicke-Korsakoff** en trastorno por consumo de alcohol o malnutrición aguda |\n| **Vitamina B2 (riboflavina)** | FMN y FAD | Transporte electrónico mitocondrial y regeneración de glutatión y B6 | Queilitis angular, estomatitis y glositis; sensible a luz ultravioleta |\n| **Vitamina B3 (niacina)** | NAD y NADP | Más de 400 reacciones redox catabólicas y anabólicas | Pelagra; dosis altas de ácido nicotínico en suplementos causan vasodilatación (\"flush\") y hepatotoxicidad |\n| **Vitamina B5 (ácido pantoténico)** | Coenzima A (CoA) | Ciclo de Krebs, $\\beta$-oxidación de ácidos grasos y síntesis de acetilcolina | Muy ubicua; deficiencia aislada rara (parestesia en pies en desnutrición extrema) |\n| **Vitamina B6 (piridoxina)** | PLP (piridoxal fosfato) | Transaminación y descarboxilación de aminoácidos, síntesis de grupo hemo, serotonina y GABA | Anemia microcítica, irritabilidad; UL conservador EFSA `12 mg/día` para evitar **neuropatía axonal sensitiva** |\n| **Vitamina B7 (biotina)** | Cofactor de carboxilasas | Gluconeogénesis (piruvato carboxilasa) y síntesis de ácidos grasos (acetil-CoA carboxilasa) | Avidina de clara de huevo cruda impide su absorción; suplementos de biotina alteran pruebas tiroideas y troponina |\n\n## Sinergias clave\n\n- Combina fuentes vegetales de [Hierro no hemo](oligoelementos-hematopoyeticos-fe-zn-cu.md) (lentejas, espinaca) con pimiento, cítricos o kiwi ricos en **Vitamina C** para triplicar su absorción.\n- Revisa el metabolismo metílico en [Eje metilación: Folato, B12 y Colina](eje-metilacion-folato-b12-colina.md).\n",
+      "body": "# Vitamina C y Complejo B Energético (B1 a B7)\n\nLas vitaminas hidrosolubles presentan reservas corporales limitadas (días a pocas semanas, salvo B12) y alta sensibilidad al lavado en cocción con abundante agua descartada.\n\n| Vitamina | Coenzima / Forma activa | Rol bioquímico central | Déficit / Precaución clínica |\n| --- | --- | --- | --- |\n| **Vitamina C** | Ácido ascórbico | Hidroxilación de prolina/lisina en **colágeno**, síntesis de carnitina y noradrenalina, reducción intestinal de $\\text{Fe}^{3+} \\to \\text{Fe}^{2+}$ | Escorbuto; fumadores requieren `+35 mg/d`; >2,000 mg causa diarrea osmótica y riesgo de litiasis oxálica |\n| **Vitamina B1 (tiamina)** | TPP (tiamina pirofosfato) | Descarboxilación oxidativa de piruvato y $\\alpha$-cetoglutarato; vía pentosas fosfato | Beriberi y **síndrome de Wernicke-Korsakoff** en trastorno por consumo de alcohol o malnutrición aguda |\n| **Vitamina B2 (riboflavina)** | FMN y FAD | Transporte electrónico mitocondrial y regeneración de glutatión y B6 | Queilitis angular, estomatitis y glositis; sensible a luz ultravioleta |\n| **Vitamina B3 (niacina)** | NAD y NADP | Más de 400 reacciones redox catabólicas y anabólicas | Pelagra; dosis altas de ácido nicotínico en suplementos causan vasodilatación (\"flush\") y hepatotoxicidad |\n| **Vitamina B5 (ácido pantoténico)** | Coenzima A (CoA) | Ciclo de Krebs, $\\beta$-oxidación de ácidos grasos y síntesis de acetilcolina | Muy ubicua; deficiencia aislada rara (parestesia en pies en desnutrición extrema) |\n| **Vitamina B6 (piridoxina)** | PLP (piridoxal fosfato) | Transaminación y descarboxilación de aminoácidos, síntesis de grupo hemo, serotonina y GABA | Anemia microcítica, irritabilidad; UL conservador EFSA `12 mg/día` para evitar **neuropatía axonal sensitiva** |\n| **Vitamina B7 (biotina)** | Cofactor de carboxilasas | Gluconeogénesis (piruvato carboxilasa) y síntesis de ácidos grasos (acetil-CoA carboxilasa) | Avidina de clara de huevo cruda impide su absorción; suplementos de biotina alteran pruebas tiroideas y troponina |\n\n## Sinergias clave\n\n- Combina fuentes vegetales de [Hierro no hemo](oligoelementos-hematopoyeticos-fe-zn-cu.md) (lentejas, espinaca) con pimiento, cítricos o kiwi ricos en **Vitamina C** para triplicar su absorción.\n- Revisa el metabolismo metílico en [Eje metilación: Folato, B12 y Colina](eje-metilacion-folato-b12-colina.md).\n\n## Propiedades y beneficios respaldados por evidencia\n\nLa **Vitamina C** respalda la formación de colágeno, la inmunidad, la cicatrización, el reciclaje antioxidante de la Vitamina E y la absorción de hierro vegetal. Las vitaminas **B1–B7** actúan como coenzimas clave para extraer energía de carbohidratos, grasas y proteínas y sostener la integridad nerviosa, hematológica y cutánea.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Las vitaminas hidrosolubles se pierden con facilidad en el agua de cocción descartada y por exposición prolongada al calor o la luz UV (especialmente C, B1 y B2).\n- Priorizar vapor, salteado breve, microondas con poca agua o consumo crudo de frutas y hortalizas frescas conserva mucho mejor su contenido. Cocer bien el huevo inactiva la avidina y libera la **biotina (B7)**.\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Piridoxina (B6) en suplementos:** superar el UL conservador EFSA 2023 (`12 mg/día`) durante meses puede producir **neuropatía periférica sensitiva** irreversible o de lenta recuperación.\n- **Niacina (B3) ácida y Vitamina C en megadosis:** dosis altas de ácido nicotínico causan rubor y hepatotoxicidad; `>2 000 mg/d` de Vitamina C provocan diarrea osmótica y riesgo de litiasis oxálica.\n\n## Interacciones y poblaciones sensibles\n\n- **Análisis clínicos (biotina / B7):** suspender suplementos altos de biotina antes de análisis tiroideos o cardíacos (troponina) según indique el laboratorio, ya que causan falsos resultados.\n- **Trastorno por consumo de alcohol y vómitos persistentes:** riesgo crítico de deficiencia de **tiamina (B1)** (encefalopatía de Wernicke).\n- **Fumadores:** necesitan `+35 mg/día` extra de Vitamina C por mayor estrés oxidativo.\n\n",
       "order": 14,
       "levels": [
         "Estudiante",
@@ -1713,6 +1893,26 @@
           "level": 2,
           "text": "Colina y metabolismo de un carbono",
           "id": "colina-y-metabolismo-de-un-carbono"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1733,7 +1933,7 @@
         "sistemas/sistema-digestivo-y-absorcion",
         "sistemas/sistema-inmune-oseo-y-neuromuscular"
       ],
-      "body": "# Eje Metilación: Folato (B9), Cobalamina (B12) y Colina\n\n**Folato (B9)**, **Cobalamina (B12)** y **Colina** convergen en la síntesis de nucleótidos (ADN/ARN), la remetilación de homocisteína a metionina y la producción de **S-adenosilmetionina (SAM)**.\n\n## Vitamina B9 (folato) y Equivalentes de Folato Dietético (EFD)\n\n- `1 µg EFD` = `1 µg` de folato natural (legumbres, verduras de hoja verde) = `0.6 µg` de ácido fólico en alimentos fortificados o suplemento con comida.\n- **Riesgo de exceso de ácido fólico (`UL 1,000 µg/día`)**: dosis altas de ácido fólico sintético pueden corregir la anemia macrocítica causada por déficit de B12 mientras progresa de forma silenciosa la desmielinización medular (*degeneración combinada subaguda*).\n\n## Vitamina B12 (cobalamina) y absorción gástrica\n\n1. En el estómago, el HCl y la pepsina liberan B12 unida a proteínas animales; se une primero a haptocorrina salival.\n2. En duodeno, las proteasas pancreáticas la transfieren al **factor intrínseco gástrico**, complejo que se absorbe por endocitosis en íleon terminal (cubilina/amnionless).\n3. **Grupos críticos**: personas veganas/vegetarianas estrictas (fuentes solo animales o fortificadas), adultos mayores >50 años con gastritis atrófica, usuarios crónicos de IBP y pacientes en tratamiento prolongado con **metformina** ([Diabetes Tipo 2](../patologias/diabetes-tipo-2.md)).\n\n## Colina y metabolismo de un carbono\n\nClasificada en los DRI como **nutriente esencial tipo vitamina**, la colina es precursora del neurotransmisor **acetilcolina**, de la fosfatidilcolina de lipoproteínas VLDL hepáticas (previniendo esteatosis hepática) y de **betaína**, vía alterna para remetilar homocisteína cuando el folato es bajo. Fuentes destacadas: huevo (yema), hígado, soya, carne, pescado y brócoli.\n",
+      "body": "# Eje Metilación: Folato (B9), Cobalamina (B12) y Colina\n\n**Folato (B9)**, **Cobalamina (B12)** y **Colina** convergen en la síntesis de nucleótidos (ADN/ARN), la remetilación de homocisteína a metionina y la producción de **S-adenosilmetionina (SAM)**.\n\n## Vitamina B9 (folato) y Equivalentes de Folato Dietético (EFD)\n\n- `1 µg EFD` = `1 µg` de folato natural (legumbres, verduras de hoja verde) = `0.6 µg` de ácido fólico en alimentos fortificados o suplemento con comida.\n- **Riesgo de exceso de ácido fólico (`UL 1,000 µg/día`)**: dosis altas de ácido fólico sintético pueden corregir la anemia macrocítica causada por déficit de B12 mientras progresa de forma silenciosa la desmielinización medular (*degeneración combinada subaguda*).\n\n## Vitamina B12 (cobalamina) y absorción gástrica\n\n1. En el estómago, el HCl y la pepsina liberan B12 unida a proteínas animales; se une primero a haptocorrina salival.\n2. En duodeno, las proteasas pancreáticas la transfieren al **factor intrínseco gástrico**, complejo que se absorbe por endocitosis en íleon terminal (cubilina/amnionless).\n3. **Grupos críticos**: personas veganas/vegetarianas estrictas (fuentes solo animales o fortificadas), adultos mayores >50 años con gastritis atrófica, usuarios crónicos de IBP y pacientes en tratamiento prolongado con **metformina** ([Diabetes Tipo 2](../patologias/diabetes-tipo-2.md)).\n\n## Colina y metabolismo de un carbono\n\nClasificada en los DRI como **nutriente esencial tipo vitamina**, la colina es precursora del neurotransmisor **acetilcolina**, de la fosfatidilcolina de lipoproteínas VLDL hepáticas (previniendo esteatosis hepática) y de **betaína**, vía alterna para remetilar homocisteína cuando el folato es bajo. Fuentes destacadas: huevo (yema), hígado, soya, carne, pescado y brócoli.\n\n## Propiedades y beneficios respaldados por evidencia\n\nEl **folato (B9)** previene anemia megaloblástica y defectos del tubo neural al inicio del embarazo. La **Vitamina B12** es indispensable para la mielina nerviosa y la eritropoyesis. La **colina** apoya el desarrollo cerebral fetal, la memoria (acetilcolina) y exporta triglicéridos desde el hígado evitando hígado graso por déficit.\n\n## Preparación, fuentes y biodisponibilidad\n\n- Los folatos naturales de hojas verdes y legumbres se pierden parcialmente al hervir con abundante agua; preferir cocción al vapor o reutilizar caldos de legumbres.\n- El ácido fólico sintético (alimentos fortificados/suplementos) tiene mayor biodisponibilidad que el folato natural (`0.6 µg ácido fólico ≈ 1 µg EFD`).\n- La **Vitamina B12** natural no se encuentra en cantidades fiables en vegetales ni algas comunes (los análogos corrinoides de ciertas algas pueden ser biológicamente inactivos o interferir en análisis).\n\n## Advertencias, precauciones y contraindicaciones\n\n- **Enmascaramiento neurológico (B9 vs. B12):** superar `1 000 µg/día` de ácido fólico sintético puede ocultar una anemia por falta de B12 mientras avanza daño neurológico irreversible.\n- **Colina en exceso suplementario (>3 500 mg/d):** puede ocasionar hipotensión, sudoración, molestias digestivas y olor corporal a pescado.\n\n## Interacciones y poblaciones sensibles\n\n- **Veganos, vegetarianos estrictos, >50 años y cirugía bariátrica:** requieren fuentes fortificadas o suplementación pautada de **Vitamina B12** con control analítico.\n- **Metformina e inhibidores de bomba de protones (IBP):** su uso crónico reduce la absorción de B12.\n- **Metotrexato y anticonvulsivos:** interactúan con el metabolismo del folato; ajustar únicamente bajo control médico.\n\n",
       "order": 15,
       "levels": [
         "Intermedio",
@@ -1811,6 +2011,26 @@
           "level": 2,
           "text": "Magnesio (Mg) y cofactores ATP",
           "id": "magnesio-mg-y-cofactores-atp"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1831,7 +2051,7 @@
         "sistemas/sistema-digestivo-y-absorcion",
         "sistemas/sistema-inmune-oseo-y-neuromuscular"
       ],
-      "body": "# Macrominerales Óseos y Energéticos: Calcio, Fósforo y Magnesio\n\n## Calcio (Ca) y fracción absorbible\n\nMás del 99% del calcio corporal forma hidroxiapatita ósea y dental, mientras el 1% ionizado circulante controla contracción muscular, conducción cardíaca y coagulación. Su absorción varía enormemente según matriz:\n- **Crucíferas bajas en oxalato** (brócoli, bok choy, col rizada): ~50–60% de biodisponibilidad.\n- **Lácteos, bebidas vegetales fortificadas y tofu coagulado con calcio**: ~30–32% de biodisponibilidad.\n- **Espinacas y acelgas**: solo ~5% por formación de oxalato cálcico insoluble.\n\n## Fósforo (P) y carga de aditivos\n\nIntegra ATP, fosfocreatina, membranas celulares y ADN. En población sana es raro el déficit; el problema clínico contemporáneo es la sobrecarga de **aditivos fosfatados inorgánicos** (refrescos de cola, carnes inyectadas, quesos fundidos), que se absorben casi al **90–100%** frente al ~40–60% del fósforo orgánico animal y ~20–40% del fósforo fitato vegetal. Esto resulta crítico en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md).\n\n## Magnesio (Mg) y cofactores ATP\n\nCofactor en más de 300 reacciones enzimáticas (todo uso de ATP requiere el complejo `Mg-ATP`). Sus fuentes principales son semillas, frutos secos, legumbres, cacao y granos integrales.\n- **Nota clave sobre su UL**: el límite superior (`250 mg/d` EFSA, `350 mg/d` NASEM) aplica **exclusivamente a sales farmacológicas/suplementos** (que provocan diarrea osmótica), **no** al magnesio intrínseco de los alimentos.\n",
+      "body": "# Macrominerales Óseos y Energéticos: Calcio, Fósforo y Magnesio\n\n## Calcio (Ca) y fracción absorbible\n\nMás del 99% del calcio corporal forma hidroxiapatita ósea y dental, mientras el 1% ionizado circulante controla contracción muscular, conducción cardíaca y coagulación. Su absorción varía enormemente según matriz:\n- **Crucíferas bajas en oxalato** (brócoli, bok choy, col rizada): ~50–60% de biodisponibilidad.\n- **Lácteos, bebidas vegetales fortificadas y tofu coagulado con calcio**: ~30–32% de biodisponibilidad.\n- **Espinacas y acelgas**: solo ~5% por formación de oxalato cálcico insoluble.\n\n## Fósforo (P) y carga de aditivos\n\nIntegra ATP, fosfocreatina, membranas celulares y ADN. En población sana es raro el déficit; el problema clínico contemporáneo es la sobrecarga de **aditivos fosfatados inorgánicos** (refrescos de cola, carnes inyectadas, quesos fundidos), que se absorben casi al **90–100%** frente al ~40–60% del fósforo orgánico animal y ~20–40% del fósforo fitato vegetal. Esto resulta crítico en [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md).\n\n## Magnesio (Mg) y cofactores ATP\n\nCofactor en más de 300 reacciones enzimáticas (todo uso de ATP requiere el complejo `Mg-ATP`). Sus fuentes principales son semillas, frutos secos, legumbres, cacao y granos integrales.\n- **Nota clave sobre su UL**: el límite superior (`250 mg/d` EFSA, `350 mg/d` NASEM) aplica **exclusivamente a sales farmacológicas/suplementos** (que provocan diarrea osmótica), **no** al magnesio intrínseco de los alimentos.\n\n## Propiedades y beneficios respaldados por evidencia\n- **Calcio (Ca)**: sostiene la mineralización ósea y dental junto con fósforo, además de la contracción muscular, la conducción nerviosa, la secreción hormonal y la coagulación sanguínea (NASEM/EFSA).\n- **Fósforo (P)**: forma cristales de hidroxiapatita en hueso y es componente estructural de ATP, ADN/ARN y fosfolípidos de membrana, indispensable para el metabolismo energético celular.\n- **Magnesio (Mg)**: actúa como cofactor en cientos de reacciones enzimáticas dependientes de ATP, síntesis proteica, transmisión neuromuscular, regulación de la glucemia y estabilidad del ritmo cardíaco.\n\n## Preparación, fuentes y biodisponibilidad\n- **Calcio**: lácteos fermentados, pescados pequeños con espina blanda, tofu coagulado con sales de calcio y bebidas vegetales fortificadas presentan alta biodisponibilidad; remojar y cocinar legumbres o elegir verduras bajas en oxalatos (brócoli, col rizada) mejora su absorción respecto a espinaca o acelga cruda.\n- **Fósforo**: abundante en carnes, pescados, huevos, lácteos, semillas y legumbres; el fósforo de aditivos inorgánicos (sales fosfatadas en ultraprocesados) se absorbe en proporción mucho mayor (`~90–100%`) que el fitato vegetal (`~40–50%`).\n- **Magnesio**: frutos secos, semillas, legumbres, granos integrales, cacao sin azúcar y vegetales de hoja verde; el agua mineral rica en magnesio contribuye al aporte diario sin irritar el tracto digestivo.\n\n## Advertencias, precauciones y contraindicaciones\n- **Calcio (UL: 2.500 mg/d EFSA / 2.000–2.500 mg/d NASEM)**: el exceso prolongado mediante suplementos favorece hipercalciuria, litiasis renal (cálculos), estreñimiento e hipercalcemia; priorizar el aporte desde alimentos reales antes de suplementar.\n- **Fósforo (UL: 3.000–4.000 mg/d NASEM)**: ingestas crónicas muy elevadas —sobre todo por aditivos en bebidas y ultraprocesados— alteran la relación `Ca:P`, estimulan PTH y FGF-23 y se asocian con calcificación vascular en enfermedad renal crónica.\n- **Magnesio (UL suplementos: 250 mg/d EFSA / 350 mg/d NASEM)**: dosis farmacológicas elevadas provocan diarrea osmótica, náuseas y calambres abdominales; la toxicidad sistémica grave ocurre principalmente en insuficiencia renal o abuso de laxantes/antiácidos con magnesio.\n\n## Interacciones y poblaciones sensibles\n- **Interacciones farmacológicas**: el calcio y el magnesio forman complejos insolubles que reducen la absorción de **levotiroxina**, **bifosfonatos**, **tetraciclinas**, **fluoroquinolonas** e inhibidores de la integrasa; separar su toma oral al menos 2–4 horas según indicación médica. El calcio también compite en el intestino con el hierro no hemo.\n- **Insuficiencia renal**: requiere control estricto de fósforo (especialmente aditivos), magnesio y calcio bajo supervisión nefrológica debido a la excreción urinaria reducida.\n- **Embarazo, adolescencia y mayores**: tienen demandas elevadas de calcio y magnesio para masa ósea; evitar megadosis de suplementos y acompañar el calcio con un estado adecuado de vitamina D.\n\n",
       "order": 16,
       "levels": [
         "Estudiante",
@@ -1911,6 +2131,26 @@
           "level": 2,
           "text": "Cloruro (Cl) y equilibrio ácido-base",
           "id": "cloruro-cl-y-equilibrio-ácido-base"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -1931,7 +2171,7 @@
         "sistemas/funcion-renal-y-equilibrio-hidroelectrolitico",
         "sistemas/sistema-cardiovascular-y-vascularizacion"
       ],
-      "body": "# Electrolitos Principales: Sodio, Potasio y Cloruro\n\n## Sodio (Na)\n\nPrincipal catión extracelular; determina la osmolaridad plasmática y el volumen intravascular. Revisa la evaluación verde/amarillo/rojo en [Evaluación dual del Sodio AI–CDRR](../fundamentos/evaluacion-dual-del-sodio-ai-cdrr.md). Más del 70% del sodio de la dieta moderna proviene de panes procesados, embutidos, quesos salados, caldos comerciales y comidas fuera del hogar, no solo del salero doméstico.\n\n## Potasio (K) y cociente sodio potasio\n\nEl potasio (~98% intracelular) mantiene el potencial de membrana en reposo de miocitos y neuronas. Una ingesta alta desde frutas, verduras, papa, aguacate y legumbres favorece la natriuresis renal y la vasodilatación endotelial mediada por óxido nítrico (eje del patrón **DASH** en [Hipertensión y Dislipidemias](../patologias/hipertension-y-dislipidemias.md)).\n- En riñón sano no hay UL alimentario para potasio; en cambio, ante TFGe reducida (<30 mL/min) o combinación de IECA/ARA-II y antagonistas mineralocorticoides se requiere control individualizado de hiperpotasemia.\n\n## Cloruro (Cl) y equilibrio ácido-base\n\nPrincipal anión extracelular; viaja acoplado al sodio en el cloruro sódico (`sal ≈ 40% Na + 60% Cl`), sostiene la secreción gástrica de $\\text{HCl}$ y participa en el intercambio cloruro-bicarbonato renal y eritrocitario (efecto Hamburger). Las pérdidas intensas por vómito prolongado provocan alcalosis metabólica hipoclorémica.\n",
+      "body": "# Electrolitos Principales: Sodio, Potasio y Cloruro\n\n## Sodio (Na)\n\nPrincipal catión extracelular; determina la osmolaridad plasmática y el volumen intravascular. Revisa la evaluación verde/amarillo/rojo en [Evaluación dual del Sodio AI–CDRR](../fundamentos/evaluacion-dual-del-sodio-ai-cdrr.md). Más del 70% del sodio de la dieta moderna proviene de panes procesados, embutidos, quesos salados, caldos comerciales y comidas fuera del hogar, no solo del salero doméstico.\n\n## Potasio (K) y cociente sodio potasio\n\nEl potasio (~98% intracelular) mantiene el potencial de membrana en reposo de miocitos y neuronas. Una ingesta alta desde frutas, verduras, papa, aguacate y legumbres favorece la natriuresis renal y la vasodilatación endotelial mediada por óxido nítrico (eje del patrón **DASH** en [Hipertensión y Dislipidemias](../patologias/hipertension-y-dislipidemias.md)).\n- En riñón sano no hay UL alimentario para potasio; en cambio, ante TFGe reducida (<30 mL/min) o combinación de IECA/ARA-II y antagonistas mineralocorticoides se requiere control individualizado de hiperpotasemia.\n\n## Cloruro (Cl) y equilibrio ácido-base\n\nPrincipal anión extracelular; viaja acoplado al sodio en el cloruro sódico (`sal ≈ 40% Na + 60% Cl`), sostiene la secreción gástrica de $\\text{HCl}$ y participa en el intercambio cloruro-bicarbonato renal y eritrocitario (efecto Hamburger). Las pérdidas intensas por vómito prolongado provocan alcalosis metabólica hipoclorémica.\n\n## Propiedades y beneficios respaldados por evidencia\n- **Sodio (Na) y Cloruro (Cl)**: en cantidades fisiológicas moderadas, sostienen el volumen plasmático, la presión arterial, la transmisión nerviosa, la contracción muscular y la producción de ácido clorhídrico gástrico necesario para la digestión.\n- **Potasio (K)**: principal catión intracelular; contrarresta el efecto presor del sodio promoviendo natriuresis renal, reduce la presión arterial en adultos con hipertensión y resulta esencial para la excitabilidad neuromuscular y el ritmo cardíaco (OMS/NASEM).\n\n## Preparación, fuentes y biodisponibilidad\n- **Reducir sodio oculto**: la mayor parte del sodio en la dieta urbana proviene de panadería, fiambres, quesos curados, caldos concentrados, salsas y ultraprocesados más que del salero de mesa; enjuagar legumbres/vegetales enlatados y sazonar con hierbas, ajo, especias y cítricos reduce el sodio sin sacrificar sabor.\n- **Aumentar potasio desde alimentos**: priorizar frutas, verduras, tubérculos, legumbres y frutos secos sin sal; la cocción por hervido abundante lixivia potasio hacia el agua, por lo que cocinar al vapor, hornear o aprovechar el caldo de cocción preserva mejor el mineral.\n- **Relación Na:K**: acercar el sodio al techo saludable (`< 2.000 mg/d` OMS) mientras se cubre el aporte de potasio favorece el equilibrio cardiovascular.\n\n## Advertencias, precauciones y contraindicaciones\n- **Sodio (CDRR: 2.300 mg/d NASEM / meta OMS < 2.000 mg/d)**: el exceso sostenido eleva el riesgo de hipertensión arterial, accidente cerebrovascular, enfermedad cardiovascular y daño renal. En la calculadora, un sodio bajo en alimentos frescos **no** activa alerta roja (banda dual `AI–CDRR`).\n- **Potasio (suplementos)**: no existe un UL para potasio proveniente de alimentos en personas con función renal normal, pero los suplementos concentrados o sustitutos de sal con `KCl` pueden causar irritación gastrointestinal o hiperpotasemia peligrosa si hay disfunción renal.\n- **Cloruro**: asociado mayoritariamente al cloruro sódico; un consumo elevado de sal también eleva la carga osmótica e hipertensiva junto con el sodio.\n\n## Interacciones y poblaciones sensibles\n- **Enfermedad renal crónica e hiperpotasemia**: las personas con tasa de filtrado glomerular reducida deben individualizar tanto sodio como potasio con su nefrólogo/nutricionista; evitar sustitutos de sal a base de cloruro de potasio sin autorización clínica.\n- **Fármacos que alteran electrolitos**: inhibidores de la ECA (`IECA`), `ARA-II`, ahorradores de potasio (espironolactona) y `AINEs` favorecen retención de potasio; en cambio, diuréticos de asa o tiazidas pueden provocar hipopotasemia o hiponatremia.\n- **Sudoración extrema, vómitos o diarrea**: requieren reposición equilibrada de agua y electrolitos; tanto la deshidratación como la sobrehidratación exclusiva con agua sin sodio en esfuerzos muy prolongados pueden desbalancear la natremia.\n\n",
       "order": 17,
       "levels": [
         "Básico",
@@ -2010,6 +2250,26 @@
           "level": 2,
           "text": "Cobre (Cu) y antagonismo con zinc",
           "id": "cobre-cu-y-antagonismo-con-zinc"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -2027,7 +2287,7 @@
         "sistemas/sistema-digestivo-y-absorcion",
         "sistemas/sistema-inmune-oseo-y-neuromuscular"
       ],
-      "body": "# Oligoelementos Clave: Hierro, Zinc y Cobre\n\n## Hierro (Fe): hemo, no hemo y hepcidina\n\n- **Hierro hemo** (mioglobina/hemoglobina de carnes, aves, pescados): absorción estable (~15–35%), poco sensible a inhibidores.\n- **Hierro no hemo** (legumbres, semillas, cereales fortificados, verduras): absorción variable (~2–15%); **potenciada** por [Vitamina C](vitamina-c-y-complejo-b-energetico.md) y ácidos orgánicos, e **inhibida** en la misma comida por fitatos, taninos/polifenoles del té y café, y dosis elevadas de calcio.\n- **Hepcidina**: hormona hepática que bloquea ferroportina cuando hay reservas altas o **inflamación sistémica** (anemia de enfermedad crónica en ERC o infecciones).\n\n## Zinc (Zn) e inmunidad\n\nCofactor estructural (\"dedos de zinc\") y catalítico de más de 300 enzimas, transcripción génica, maduración linfocitaria T, síntesis proteica, sentido del gusto y cicatrización. En cereales integrales y legumbres los fitatos reducen su absorción; remojo, germinación y fermentación con masa madre aumentan su biodisponibilidad.\n\n## Cobre (Cu) y antagonismo con zinc\n\nEl cobre integra la **ceruloplasmina** (oxidasa indispensable para movilizar hierro hacia transferrina), citocromo c oxidasa mitocondrial, lisil oxidasa del colágeno y superóxido dismutasa.\n- **Interacción crítica**: dosis crónicas de zinc por encima del UL (`25 mg/d` EFSA) inducen sobreexpresión de **metalotioneína** en el enterocito, la cual atrapa preferentemente al cobre y bloquea su paso a sangre. Todo aporte prolongado de zinc debe respetar el margen seguro respecto a `Cu`.\n",
+      "body": "# Oligoelementos Clave: Hierro, Zinc y Cobre\n\n## Hierro (Fe): hemo, no hemo y hepcidina\n\n- **Hierro hemo** (mioglobina/hemoglobina de carnes, aves, pescados): absorción estable (~15–35%), poco sensible a inhibidores.\n- **Hierro no hemo** (legumbres, semillas, cereales fortificados, verduras): absorción variable (~2–15%); **potenciada** por [Vitamina C](vitamina-c-y-complejo-b-energetico.md) y ácidos orgánicos, e **inhibida** en la misma comida por fitatos, taninos/polifenoles del té y café, y dosis elevadas de calcio.\n- **Hepcidina**: hormona hepática que bloquea ferroportina cuando hay reservas altas o **inflamación sistémica** (anemia de enfermedad crónica en ERC o infecciones).\n\n## Zinc (Zn) e inmunidad\n\nCofactor estructural (\"dedos de zinc\") y catalítico de más de 300 enzimas, transcripción génica, maduración linfocitaria T, síntesis proteica, sentido del gusto y cicatrización. En cereales integrales y legumbres los fitatos reducen su absorción; remojo, germinación y fermentación con masa madre aumentan su biodisponibilidad.\n\n## Cobre (Cu) y antagonismo con zinc\n\nEl cobre integra la **ceruloplasmina** (oxidasa indispensable para movilizar hierro hacia transferrina), citocromo c oxidasa mitocondrial, lisil oxidasa del colágeno y superóxido dismutasa.\n- **Interacción crítica**: dosis crónicas de zinc por encima del UL (`25 mg/d` EFSA) inducen sobreexpresión de **metalotioneína** en el enterocito, la cual atrapa preferentemente al cobre y bloquea su paso a sangre. Todo aporte prolongado de zinc debe respetar el margen seguro respecto a `Cu`.\n\n## Propiedades y beneficios respaldados por evidencia\n- **Hierro (Fe)**: componente central de la hemoglobina y la mioglobina para el transporte y almacenamiento de oxígeno, así como de citocromos mitocondriales y enzimas de síntesis de ADN.\n- **Zinc (Zn)**: cofactor estructural y catalítico de más de 300 enzimas; sostiene la inmunidad innata y adaptativa, la cicatrización, la síntesis proteica, el sentido del gusto/olfato y el crecimiento normal.\n- **Cobre (Cu)**: indispensable para la formación de colágeno y elastina, la síntesis de melanina, la producción de energía mitocondrial (citocromo c oxidasa), la defensa antioxidante (`SOD`) y la movilización del hierro vía ceruloplasmina.\n\n## Preparación, fuentes y biodisponibilidad\n- **Potenciar hierro no hemo**: combinar legumbres, cereales integrales, semillas y verduras de hoja verde con vitamina C (cítricos, pimiento, kiwi, tomate) en la misma comida multiplica la absorción del hierro vegetal; remojar, germinar o fermentar legumbres reduce el contenido de fitatos.\n- **Separar inhibidores del hierro**: el té, café, cacao y suplementos o lácteos ricos en calcio reducen la absorción de hierro si se consumen junto con la comida principal; espaciarlos 1–2 horas mejora el aprovechamiento.\n- **Zinc y cobre**: las fuentes animales (carnes, mariscos, huevos) entregan zinc de alta biodisponibilidad; en dietas vegetales, remojar/fermentar legumbres y frutos secos mejora la absorción de zinc. Cacao sin azúcar, legumbres, nueces y vísceras son buenas fuentes de cobre.\n\n## Advertencias, precauciones y contraindicaciones\n- **Hierro (UL: 45 mg/d NASEM)**: no existen vías fisiológicas rápidas para excretar el exceso de hierro; la suplementación innecesaria provoca sobrecarga oxidativa, daño hepático y molestias gastrointestinales. En la población pediátrica, la sobredosis accidental de comprimidos de hierro es una emergencia toxicológica grave.\n- **Zinc (UL: 25 mg/d EFSA / 40 mg/d NASEM)**: ingestas crónicas altas inducen deficiencia secundaria de cobre (anemia sideroblástica, neutropenia, alteraciones neurológicas), reducen el colesterol `HDL` y causan náuseas; los sprays nasales con zinc se han asociado a pérdida de olfato.\n- **Cobre (UL: 5 mg/d EFSA / 10 mg/d NASEM)**: dosis excesivas (incluidos suplementos o agua contaminada por tuberías ácidas) causan malestar digestivo, daño hepático y toxicidad oxidativa.\n\n## Interacciones y poblaciones sensibles\n- **Trastornos de sobrecarga**: las personas con **hemocromatosis hereditaria** deben evitar suplementos de hierro y alcohol excesivo; quienes padecen **enfermedad de Wilson** requieren restricción clínica estricta de cobre.\n- **Competencia mineral e interacciones**: altas dosis de zinc antagonizan la absorción de cobre; calcio y hierro compiten entre sí. Los suplementos de hierro o zinc pueden reducir la absorción de **levotiroxina**, **tetraciclinas** y **fluoroquinolonas** (espaciar tomas al menos 2 horas).\n- **Embarazo, menstruación abundante y dietas vegetales**: incrementan el requerimiento de hierro (y la vigilancia de ferritina en laboratorio); cualquier suplementación debe confirmarse y dosificarse con profesional de salud.\n\n",
       "order": 18,
       "levels": [
         "Estudiante",
@@ -2108,6 +2368,26 @@
           "level": 2,
           "text": "Manganeso (Mn) y Molibdeno (Mo)",
           "id": "manganeso-mn-y-molibdeno-mo"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [],
@@ -2122,7 +2402,7 @@
         "patologias/vih-sida",
         "sistemas/sistema-endocrino-glucemia-y-tiroides"
       ],
-      "body": "# Oligoelementos Tiroideos y Cofactores: Yodo, Selenio, Manganeso y Molibdeno\n\n## Yodo (I) y síntesis hormonal\n\nEl tirocito concentra yoduro plasmático mediante el simportador sodio/yodo (NIS) para yodar residuos tirosilo de tiroglobulina y producir **T4 (tiroxina)** y **T3 (triyodotironina)**. Tanto la carencia (bocio, hipotiroidismo y cretinismo fetal) como el exceso agudo/crónico desde suplementos de algas marinas alteran la glándula. Fuentes estables: sal yodada, pescado marino, lácteos y huevo.\n\n## Selenio (Se) y selenoproteínas\n\nLa glándula tiroides posee la mayor concentración tisular de selenio del organismo debido a dos familias de selenoproteínas:\n1. **Glutatión peroxidasas (GPx) y tiorredoxina reductasas**: neutralizan el peróxido de hidrógeno ($\\text{H}_2\\text{O}_2$) generado durante la yodación tiroidea, protegiendo el tejido frente al estrés oxidativo.\n2. **Desyodasas (DIO1, DIO2, DIO3)**: convierten la prohormona **T4 en T3 biológicamente activa** en tejidos periféricos.\n\nEl **Selenio** tiene una ventana estrecha de seguridad: EFSA redujo en 2023 su límite superior conservador a **`255 µg/día`** para prevenir **selenosis** (fragilidad ungueal, caída capilar, aliento aliáceo y riesgo metabólico). Una o dos nueces de Brasil pueden aportar toda la RDA diaria o incluso acercarse al límite según suelo de origen.\n\n## Manganeso (Mn) y Molibdeno (Mo)\n\n- **Manganeso (Mn)**: componente de la **superóxido dismutasa mitocondrial (MnSOD)**, piruvato carboxilasa y arginasa; abundante en granos enteros, té, legumbres y frutos secos.\n- **Molibdeno (Mo)**: cofactor de **sulfito oxidasa** (detoxificación de sulfitos de aminoácidos azufrados), **xantina oxidasa** (purinas -> ácido úrico) y aldehído oxidasa; abundante en legumbres y cereales integrales.\n",
+      "body": "# Oligoelementos Tiroideos y Cofactores: Yodo, Selenio, Manganeso y Molibdeno\n\n## Yodo (I) y síntesis hormonal\n\nEl tirocito concentra yoduro plasmático mediante el simportador sodio/yodo (NIS) para yodar residuos tirosilo de tiroglobulina y producir **T4 (tiroxina)** y **T3 (triyodotironina)**. Tanto la carencia (bocio, hipotiroidismo y cretinismo fetal) como el exceso agudo/crónico desde suplementos de algas marinas alteran la glándula. Fuentes estables: sal yodada, pescado marino, lácteos y huevo.\n\n## Selenio (Se) y selenoproteínas\n\nLa glándula tiroides posee la mayor concentración tisular de selenio del organismo debido a dos familias de selenoproteínas:\n1. **Glutatión peroxidasas (GPx) y tiorredoxina reductasas**: neutralizan el peróxido de hidrógeno ($\\text{H}_2\\text{O}_2$) generado durante la yodación tiroidea, protegiendo el tejido frente al estrés oxidativo.\n2. **Desyodasas (DIO1, DIO2, DIO3)**: convierten la prohormona **T4 en T3 biológicamente activa** en tejidos periféricos.\n\nEl **Selenio** tiene una ventana estrecha de seguridad: EFSA redujo en 2023 su límite superior conservador a **`255 µg/día`** para prevenir **selenosis** (fragilidad ungueal, caída capilar, aliento aliáceo y riesgo metabólico). Una o dos nueces de Brasil pueden aportar toda la RDA diaria o incluso acercarse al límite según suelo de origen.\n\n## Manganeso (Mn) y Molibdeno (Mo)\n\n- **Manganeso (Mn)**: componente de la **superóxido dismutasa mitocondrial (MnSOD)**, piruvato carboxilasa y arginasa; abundante en granos enteros, té, legumbres y frutos secos.\n- **Molibdeno (Mo)**: cofactor de **sulfito oxidasa** (detoxificación de sulfitos de aminoácidos azufrados), **xantina oxidasa** (purinas -> ácido úrico) y aldehído oxidasa; abundante en legumbres y cereales integrales.\n\n## Propiedades y beneficios respaldados por evidencia\n- **Yodo (I)**: sustrato esencial para la síntesis de hormonas tiroideas (`T3` y `T4`), que regulan la tasa metabólica basal, la termogénesis y el neurodesarrollo fetal e infantil.\n- **Selenio (Se)**: forma selenoproteínas como glutatión peroxidasa (defensa antioxidante) y desyodasas tiroideas (conversión de `T4` a `T3` activa), además de apoyar la función inmunitaria y reproductiva.\n- **Manganeso (Mn) y Molibdeno (Mo)**: actúan como cofactores enzimáticos clave en la protección antioxidante mitocondrial (`Mn-SOD`), la formación de matriz ósea/cartílago (`Mn`), la detoxificación de sulfitos y el metabolismo de purinas (`Mo`).\n\n## Preparación, fuentes y biodisponibilidad\n- **Yodo**: la sal yodada en cantidades moderadas, pescados marinos, lácteos y huevos aportan yodo estable; conservar la sal yodada en recipiente cerrado, seco y opaco evita pérdidas por volatilización. Las algas marinas varían enormemente en concentración y conviene moderarlas.\n- **Selenio**: pescados, mariscos, huevos, carnes, legumbres y nueces de Brasil; el contenido vegetal depende fuertemente del suelo donde se cultiva. Una sola nuez de Brasil puede superar ampliamente el requerimiento diario.\n- **Manganeso y Molibdeno**: legumbres, cereales integrales, frutos secos, semillas y verduras de hoja verde cubren fácilmente las necesidades diarias desde la dieta habitual sin necesidad de suplementación.\n\n## Advertencias, precauciones y contraindicaciones\n- **Yodo (UL: 600 µg/d EFSA / 1.100 µg/d NASEM)**: presenta una curva en U estrecha; tanto el déficit como el exceso (algas concentradas, suplementos o antisépticos yodados) pueden desencadenar hipotiroidismo, hipertiroidismo (efecto Jod-Basedow) o tiroiditis autoinmune.\n- **Selenio (UL: 255 µg/d EFSA / 400 µg/d NASEM)**: la selenosis crónica por exceso de suplementos o consumo diario habitual de varias nueces de Brasil produce olor a ajo en el aliento, fragilidad ungueal, caída del cabello, fatiga y alteraciones neurológicas.\n- **Manganeso (UL: 11 mg/d NASEM)** y **Molibdeno (UL: 600 µg/d EFSA / 2.000 µg/d NASEM)**: los excesos rara vez ocurren por alimentos; la sobrecarga de manganeso se relaciona con suplementos, agua contaminada o disfunción hepática (riesgo neurotóxico), y dosis altas de molibdeno pueden interferir con el metabolismo del cobre.\n\n## Interacciones y poblaciones sensibles\n- **Trastornos tiroideos y medicación**: personas con hipotiroidismo, hipertiroidismo, tiroiditis de Hashimoto o tratamiento con **levotiroxina** o antitiroideos deben evitar suplementos de yodo/algas concentradas salvo indicación endocrinológica; **amiodarona** contiene gran cantidad de yodo.\n- **Embarazo y lactancia**: las demandas de yodo y selenio aumentan para proteger el desarrollo cerebral del feto y el lactante; preferir dosis estándar en multivitamínicos prenatales y no exceder el UL.\n- **Hepatopatía crónica y dietas muy restrictivas**: la disfunción hepática reduce la excreción biliar de manganeso (evitar suplementos con `Mn`); las dietas veganas estrictas sin sal yodada requieren asegurar una fuente segura y medida de yodo.\n\n",
       "order": 19,
       "levels": [
         "Intermedio",
@@ -2268,6 +2548,26 @@
           "level": 2,
           "text": "Grasas trans industriales y rumiantes",
           "id": "grasas-trans-industriales-y-rumiantes"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [
@@ -2286,7 +2586,7 @@
         "sistemas/metabolismo-hepatico-y-transporte-lipoproteico",
         "sistemas/sistema-cardiovascular-y-vascularizacion"
       ],
-      "body": "# Lípidos con Límite Máximo: Grasas Saturadas y Grasas Trans\n\nA diferencia de los ácidos grasos esenciales ([LA, ALA, EPA + DHA](../macronutrientes/lipidos-y-acidos-grasos-esenciales.md)), el organismo sintetiza ácidos grasos saturados endógenamente y no existe ningún requerimiento dietético mínimo.\n\n## Grasas saturadas (`< 10%` E OMS; `< 6%` AHA en riesgo alto)\n\nLos ácidos grasos saturados de cadena media-larga (láurico C12:0, mirístico C14:0, palmítico C16:0) regulan a la baja la expresión hepática de **receptores de LDL**, elevando la concentración circulante de partículas aterogénicas apoB/c-LDL.\n- **Regla de sustitución isoenergética (OMS 2023 / AHA)**: los mayores descensos de eventos coronarios se obtienen al reemplazar energía proveniente de grasas saturadas (mantequilla, carnes grasas, aceite de palma/coco, bollería) por **ácidos grasos poliinsaturados (PUFA)** y **monoinsaturados (MUFA)** (aceite de oliva virgen, nueces, semillas, pescado azul), seguidos por carbohidratos de grano entero con fibra.\n- Como se detalla en [Colesterol dietético](../fundamentos/colesterol-dietetico.md), este marcador explica la mayor parte del efecto del patrón alimentario sobre el perfil lipídico sérico.\n\n## Grasas trans industriales y rumiantes\n\nLas **grasas trans** generadas por hidrogenación parcial industrial de aceites vegetales (y fritura repetida a alta temperatura) elevan simultáneamente **c-LDL**, **Lp(a)** e inflamación endotelial mientras reducen **c-HDL**, aumentando de forma marcada la mortalidad cardiovascular incluso en ingestas bajas (`>1%` E).\n- La iniciativa OMS **REPLACE** busca su eliminación del suministro alimentario global; en la calculadora admite incluso meta manual `0 g` (`Lím. 0` en **Personalizar VDR%**).\n",
+      "body": "# Lípidos con Límite Máximo: Grasas Saturadas y Grasas Trans\n\nA diferencia de los ácidos grasos esenciales ([LA, ALA, EPA + DHA](../macronutrientes/lipidos-y-acidos-grasos-esenciales.md)), el organismo sintetiza ácidos grasos saturados endógenamente y no existe ningún requerimiento dietético mínimo.\n\n## Grasas saturadas (`< 10%` E OMS; `< 6%` AHA en riesgo alto)\n\nLos ácidos grasos saturados de cadena media-larga (láurico C12:0, mirístico C14:0, palmítico C16:0) regulan a la baja la expresión hepática de **receptores de LDL**, elevando la concentración circulante de partículas aterogénicas apoB/c-LDL.\n- **Regla de sustitución isoenergética (OMS 2023 / AHA)**: los mayores descensos de eventos coronarios se obtienen al reemplazar energía proveniente de grasas saturadas (mantequilla, carnes grasas, aceite de palma/coco, bollería) por **ácidos grasos poliinsaturados (PUFA)** y **monoinsaturados (MUFA)** (aceite de oliva virgen, nueces, semillas, pescado azul), seguidos por carbohidratos de grano entero con fibra.\n- Como se detalla en [Colesterol dietético](../fundamentos/colesterol-dietetico.md), este marcador explica la mayor parte del efecto del patrón alimentario sobre el perfil lipídico sérico.\n\n## Grasas trans industriales y rumiantes\n\nLas **grasas trans** generadas por hidrogenación parcial industrial de aceites vegetales (y fritura repetida a alta temperatura) elevan simultáneamente **c-LDL**, **Lp(a)** e inflamación endotelial mientras reducen **c-HDL**, aumentando de forma marcada la mortalidad cardiovascular incluso en ingestas bajas (`>1%` E).\n- La iniciativa OMS **REPLACE** busca su eliminación del suministro alimentario global; en la calculadora admite incluso meta manual `0 g` (`Lím. 0` en **Personalizar VDR%**).\n\n## Propiedades y beneficios respaldados por evidencia\n- **Grasas saturadas (SFA)**: son un nutriente energético no esencial que el organismo puede sintetizar; no obstante, las matrices alimentarias que contienen pequeñas cantidades naturales dentro de un patrón saludable aportan estabilidad estructural, absorción de vitaminas liposolubles y saciedad.\n- **Grasas trans industriales (TFA)**: **no aportan ningún beneficio fisiológico ni nutricional** y no tienen un umbral seguro de consumo; su reducción al mínimo posible (`< 1% kcal` o `0 g`) reduce de manera consistente la mortalidad y los eventos cardiovasculares (OMS/EFSA/NASEM).\n\n## Preparación, fuentes y biodisponibilidad\n- **Sustitución inteligente**: el mayor beneficio cardiovascular no proviene de reemplazar grasas saturadas por azúcares añadidos o harinas refinadas, sino por **ácidos grasos insaturados** (aceite de oliva virgen extra, palta, frutos secos, semillas y pescado) y granos integrales.\n- **Métodos de cocción**: priorizar horneado, vapor, salteado suave o plancha frente a frituras repetidas en aceites sobrecalentados; evitar reutilizar aceite de fritura, ya que la oxidación térmica deteriora la calidad lipídica.\n- **Lectura de etiquetado**: revisar ingredientes buscando **aceites parcialmente hidrogenados** y evaluar siempre la matriz completa del alimento (p. ej., lácteo entero sin azúcar vs. ultraprocesado de pastelería industrial).\n\n## Advertencias, precauciones y contraindicaciones\n- **Grasas saturadas (< 10% kcal/d OMS)**: los excesos de ácido láurico, mirístico y palmítico elevan el colesterol `LDL` circulante y el riesgo aterosclerótico cuando desplazan grasas insaturadas en la dieta.\n- **Grasas trans (< 1% kcal/d OMS / lo más bajo posible)**: incrementan simultáneamente el `LDL`, reducen el `HDL`, promueven inflamación endotelial y elevan el riesgo de cardiopatía isquémica y mortalidad cardiovascular por encima de cualquier otra grasa dietética a igual caloría.\n- **Aceites tropicales**: el aceite de coco y el de palma concentran proporciones muy altas de grasas saturadas y no deben emplearse como sustituto principal de aceites insaturados para salud cardiovascular.\n\n## Interacciones y poblaciones sensibles\n- **Dislipidemia y riesgo cardiovascular alto**: personas con hipercolesterolemia `LDL`, hipertensión, diabetes mellitus o antecedentes cardiovasculares suelen beneficiarse de límites aún más estrictos (`< 7% kcal` en grasas saturadas según criterio clínico) y eliminación práctica de trans industriales.\n- **Tratamiento con estatinas u otros hipolipemiantes**: los fármacos no reemplazan la calidad lipídica de la dieta; mantener bajo el consumo de saturadas y trans potencia el control del perfil lipídico.\n- **Infancia y adolescencia**: evitar ultraprocesados de bollería, snacks fritos y margarinas hidrogenadas para no instaurar tempranamente patrones aterogénicos, asegurando energía adecuada con grasas insaturadas de calidad.\n\n",
       "order": 21,
       "levels": [
         "Estudiante",
@@ -2365,6 +2665,26 @@
           "level": 2,
           "text": "Cafeína y límites EFSA",
           "id": "cafeína-y-límites-efsa"
+        },
+        {
+          "level": 2,
+          "text": "Propiedades y beneficios respaldados por evidencia",
+          "id": "propiedades-y-beneficios-respaldados-por-evidencia"
+        },
+        {
+          "level": 2,
+          "text": "Preparación, fuentes y biodisponibilidad",
+          "id": "preparación-fuentes-y-biodisponibilidad"
+        },
+        {
+          "level": 2,
+          "text": "Advertencias, precauciones y contraindicaciones",
+          "id": "advertencias-precauciones-y-contraindicaciones"
+        },
+        {
+          "level": 2,
+          "text": "Interacciones y poblaciones sensibles",
+          "id": "interacciones-y-poblaciones-sensibles"
         }
       ],
       "links": [],
@@ -2383,7 +2703,7 @@
         "patologias/diabetes-tipo-1",
         "patologias/prediabetes"
       ],
-      "body": "# Límites OMS y EFSA: Azúcares Añadidos, Alcohol y Cafeína\n\n## Azúcares añadidos y azúcares libres\n\nLa OMS recomienda mantener los azúcares libres (azúcares añadidos en fabricación/cocina más los presentes de forma libre en miel, jarabes y jugos concentrados) **por debajo del `10%` de la energía diaria** (`50 g` en `2,000 kcal`), con una reducción condicional adicional hacia **`<5%` (`~25 g`)** para mayor prevención de caries dental y ganancia ponderal. En menores de 2 años, DGA y OMS desaconsejan totalmente los azúcares añadidos.\n- La fruta fresca entera **no** cuenta como azúcar añadido porque su matriz celular intacta y fibra modulan la absorción hepática de fructosa.\n\n## Alcohol (etanol) y posición OMS\n\nEl etanol aporta **`7 kcal/g`** pero carece de utilidad nutricional esencial. Se metaboliza prioritariamente en hígado (vía alcohol deshidrogenasa y acetaldehído deshidrogenasa hacia acetato), inhibiendo oxidación lipídica y favoreciendo esteatosis hepática y elevación de triglicéridos.\n- En 2023 la **OMS** reafirmó, junto a la evidencia oncológica del **WCRF/AICR**, que el etanol es un carcinógeno Grupo 1 (cáncer de mama, colon, esófago, hígado y cavidad oral) y que **no existe una dosis umbral segura libre de riesgo**. La meta recomendada en la calculadora parte de `0 g` diarios.\n\n## Cafeína y límites EFSA\n\nAlcaloide metilxantínico antagonista de receptores de adenosina ($A_1/A_{2A}$). Según la opinión científica de **EFSA (2015)**:\n- **Adultos sanos no gestantes**: hasta **`400 mg/día`** en dosis únicas `<= 200 mg` no generan preocupación cardiovascular ni conductual (1 taza de café filtrado aporta ~80–100 mg).\n- **Embarazo y lactancia**: reducir tope a **`<= 200 mg/día`** por metabolización fetal lenta y riesgo de restricción de crecimiento.\n- **Niños y adolescentes (3–18 años)**: máximo **`3 mg/kg/día`**; evitar bebidas energizantes.\n- En hipertensión no controlada, arritmias, insomnio o reflujo severo, reducir manualmente la meta de cafeína.\n",
+      "body": "# Límites OMS y EFSA: Azúcares Añadidos, Alcohol y Cafeína\n\n## Azúcares añadidos y azúcares libres\n\nLa OMS recomienda mantener los azúcares libres (azúcares añadidos en fabricación/cocina más los presentes de forma libre en miel, jarabes y jugos concentrados) **por debajo del `10%` de la energía diaria** (`50 g` en `2,000 kcal`), con una reducción condicional adicional hacia **`<5%` (`~25 g`)** para mayor prevención de caries dental y ganancia ponderal. En menores de 2 años, DGA y OMS desaconsejan totalmente los azúcares añadidos.\n- La fruta fresca entera **no** cuenta como azúcar añadido porque su matriz celular intacta y fibra modulan la absorción hepática de fructosa.\n\n## Alcohol (etanol) y posición OMS\n\nEl etanol aporta **`7 kcal/g`** pero carece de utilidad nutricional esencial. Se metaboliza prioritariamente en hígado (vía alcohol deshidrogenasa y acetaldehído deshidrogenasa hacia acetato), inhibiendo oxidación lipídica y favoreciendo esteatosis hepática y elevación de triglicéridos.\n- En 2023 la **OMS** reafirmó, junto a la evidencia oncológica del **WCRF/AICR**, que el etanol es un carcinógeno Grupo 1 (cáncer de mama, colon, esófago, hígado y cavidad oral) y que **no existe una dosis umbral segura libre de riesgo**. La meta recomendada en la calculadora parte de `0 g` diarios.\n\n## Cafeína y límites EFSA\n\nAlcaloide metilxantínico antagonista de receptores de adenosina ($A_1/A_{2A}$). Según la opinión científica de **EFSA (2015)**:\n- **Adultos sanos no gestantes**: hasta **`400 mg/día`** en dosis únicas `<= 200 mg` no generan preocupación cardiovascular ni conductual (1 taza de café filtrado aporta ~80–100 mg).\n- **Embarazo y lactancia**: reducir tope a **`<= 200 mg/día`** por metabolización fetal lenta y riesgo de restricción de crecimiento.\n- **Niños y adolescentes (3–18 años)**: máximo **`3 mg/kg/día`**; evitar bebidas energizantes.\n- En hipertensión no controlada, arritmias, insomnio o reflujo severo, reducir manualmente la meta de cafeína.\n\n## Propiedades y beneficios respaldados por evidencia\n- **Azúcares añadidos**: aportan energía rápida de fácil digestión (útil puntualmente en deportes de resistencia muy prolongados), pero **no son esenciales** desde el punto de vista nutricional cuando se consumen en forma libre fuera de la matriz fibrosa de frutas o lácteos sin azúcar.\n- **Alcohol (etanol)**: es una sustancia psicoactiva y tóxica sin función nutricional esencial; las guías actuales de la OMS y organismos de salud pública señalan que **no existe un nivel completamente libre de riesgo** para la salud global, incluido el riesgo oncológico.\n- **Cafeína**: alcaloide xantínico estimulante del sistema nervioso central; en dosis moderadas dentro de fuentes naturales como café o té, mejora temporalmente la alerta, la concentración y el rendimiento físico aeróbico.\n\n## Preparación, fuentes y biodisponibilidad\n- **Azúcares libres**: sustituir bebidas azucaradas, néctares y jugos concentrados por agua, infusiones sin azúcar y fruta entera permite conservar fibra y saciedad con menor impacto glucémico; revisar etiquetas para detectar jarabes, dextrosa, miel o fructosa añadidas.\n- **Alcohol**: la absorción gástrica e intestinal se retrasa ligeramente en presencia de comida, pero **ningún alimento ni café impide la toxicidad hepática ni el efecto neurotóxico** del etanol.\n- **Cafeína**: su efecto se inicia entre 15 y 45 minutos tras la ingesta con vida media promedio de `~4–6 h` (muy variable según genética y embarazo); consumirla en la primera mitad del día reduce la interferencia con la arquitectura del sueño profundo.\n\n## Advertencias, precauciones y contraindicaciones\n- **Azúcares añadidos (< 10% kcal/d, ideal < 5% kcal OMS)**: el exceso promueve caries dental, aumento de peso, triglicéridos elevados, hígado graso metabólico y mayor riesgo de diabetes tipo 2.\n- **Alcohol (límite lo más bajo posible / 0 g recomendado)**: incrementa el riesgo de hepatopatía, dependencia, hipertensión, arritmias, pancreatitis y varios tipos de cáncer (mama, colon, esófago, hígado), además de aportar `7 kcal/g` vacías.\n- **Cafeína (≤ 400 mg/d adultos sanos EFSA/FDA; ≤ 200 mg/d embarazo)**: el exceso causa nerviosismo, palpitaciones, insomnio, reflujo, ansiedad y elevación transitoria de la presión arterial; las bebidas energéticas y polvos concentrados facilitan intoxicaciones agudas.\n\n## Interacciones y poblaciones sensibles\n- **Embarazo, lactancia y menores**: evitar por completo el alcohol durante el embarazo y la lactancia; limitar estrictamente la cafeína (`≤ 200 mg/d` en embarazo; evitar bebidas energéticas en niños y adolescentes).\n- **Interacciones farmacológicas**: el alcohol interactúa de forma peligrosa con benzodiacepinas, opioides, antidepresivos, paracetamol, anticoagulantes y metronidazol; la cafeína puede potenciar otros estimulantes, reducir la absorción de **hierro no hemo** tomada junto a comidas y verse frenada por anticonceptivos orales o inhibidores de `CYP1A2`.\n- **Trastornos metabólicos y cardiovasculares**: diabetes mellitus, hígado graso, hipertrigliceridemia, hipertensión no controlada, arritmias, ansiedad severa o reflujo gastroesofágico requieren límites personalizados más estrictos (e incluso abstinencia de alcohol y cafeína).\n\n",
       "order": 22,
       "levels": [
         "Estudiante",

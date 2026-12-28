@@ -12,6 +12,7 @@ import { AlertModal } from './components/alert-modal/alert-modal';
 import { CustomFoodModal } from './components/custom-food-modal/custom-food-modal';
 import { CustomMealModal } from './components/custom-meal-modal/custom-meal-modal';
 import { DistributionPanel } from './components/distribution-panel/distribution-panel';
+import { FoodCompareModal } from './components/food-compare-modal/food-compare-modal';
 import { LeftSidebar } from './components/left-sidebar/left-sidebar';
 import { LegalModal } from './components/legal-modal/legal-modal';
 import { MealPage } from './components/meal-page/meal-page';
@@ -44,6 +45,7 @@ import { UiOverlay } from './services/ui-overlay';
     LegalModal,
     CustomFoodModal,
     CustomMealModal,
+    FoodCompareModal,
     MealSection,
     TotalSection,
     MealPage,

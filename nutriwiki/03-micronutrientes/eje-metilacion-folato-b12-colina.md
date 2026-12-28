@@ -61,3 +61,25 @@ updated: "2026-12-05"
 ## Colina y metabolismo de un carbono
 
 Clasificada en los DRI como **nutriente esencial tipo vitamina**, la colina es precursora del neurotransmisor **acetilcolina**, de la fosfatidilcolina de lipoproteínas VLDL hepáticas (previniendo esteatosis hepática) y de **betaína**, vía alterna para remetilar homocisteína cuando el folato es bajo. Fuentes destacadas: huevo (yema), hígado, soya, carne, pescado y brócoli.
+
+## Propiedades y beneficios respaldados por evidencia
+
+El **folato (B9)** previene anemia megaloblástica y defectos del tubo neural al inicio del embarazo. La **Vitamina B12** es indispensable para la mielina nerviosa y la eritropoyesis. La **colina** apoya el desarrollo cerebral fetal, la memoria (acetilcolina) y exporta triglicéridos desde el hígado evitando hígado graso por déficit.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Los folatos naturales de hojas verdes y legumbres se pierden parcialmente al hervir con abundante agua; preferir cocción al vapor o reutilizar caldos de legumbres.
+- El ácido fólico sintético (alimentos fortificados/suplementos) tiene mayor biodisponibilidad que el folato natural (`0.6 µg ácido fólico ≈ 1 µg EFD`).
+- La **Vitamina B12** natural no se encuentra en cantidades fiables en vegetales ni algas comunes (los análogos corrinoides de ciertas algas pueden ser biológicamente inactivos o interferir en análisis).
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Enmascaramiento neurológico (B9 vs. B12):** superar `1 000 µg/día` de ácido fólico sintético puede ocultar una anemia por falta de B12 mientras avanza daño neurológico irreversible.
+- **Colina en exceso suplementario (>3 500 mg/d):** puede ocasionar hipotensión, sudoración, molestias digestivas y olor corporal a pescado.
+
+## Interacciones y poblaciones sensibles
+
+- **Veganos, vegetarianos estrictos, >50 años y cirugía bariátrica:** requieren fuentes fortificadas o suplementación pautada de **Vitamina B12** con control analítico.
+- **Metformina e inhibidores de bomba de protones (IBP):** su uso crónico reduce la absorción de B12.
+- **Metotrexato y anticonvulsivos:** interactúan con el metabolismo del folato; ajustar únicamente bajo control médico.
+

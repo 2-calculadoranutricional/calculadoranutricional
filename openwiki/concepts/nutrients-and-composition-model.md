@@ -23,10 +23,10 @@ sources:
     resource: "repo://src/app/utils/vdr-referencias.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-12T12:24:47.329Z"
+  at: "2026-12-28T01:09:08.539Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-12T12:24:47.329Z"
+    at: "2026-12-28T01:09:08.539Z"
 ---
 
 # Modelo de 51 nutrientes y referencias oficiales DRI/OMS/EFSA
@@ -62,6 +62,10 @@ flowchart TB
 
 1. **Alimentos pesados del catálogo (`calcularTotalesComida`):** Suma `pesoTotal - totalAgua` acotado a `>= 0` (si falta agua explícita se descuenta `0`), manteniendo congruencia gravimétrica por cada 100 g.
 2. **Entradas del editor manual (`ManualEditor.calcularSolidosManualG` y `construirItemsDesdeEditorManual`):** Como el editor manual permite introducir nutrientes aislados sin un peso total externo declarado, estima los sólidos mediante `Math.max(protG, compProtG) + Math.max(carbG, compCarbosG) + Math.max(grasG, compGrasasG) + microG`, sin incluir `Nutrientes no esenciales`. En [`custom-meal.utils.ts`](../../src/app/utils/custom-meal.utils.ts), `construirItemsDesdeEditorManual` replica exactamente esta fórmula para `CustomMealModal`.
+
+## Desglose informativo `EPA` vs. `DHA` sin alterar las 51 filas
+
+La fila oficial `EPA + DHA` mantiene su meta conjunta EFSA/FAO/OMS (`250 mg/día`) sin dividir el modelo en 52 nutrientes ni exigir campos manuales separados. Cuando los alimentos del catálogo incluyen la metadato verificada `desgloseEpaDha` (`{ epa, dha }` en mg/100 g), [`calcularDesgloseEpaDha`](../../src/app/utils/nutrition.utils.ts) y sus formateadores (`formatearDesgloseEpaDhaTabla`, `formatearDesgloseEpaDhaReporte`, `formatearDesgloseEpaDhaDetalle`) transparentan la proporción real de EPA y DHA en `NutrientTable` y `formatearReporteNutricional`, declarando cualquier aporte de suplementos manuales o alimentos sin separar como `+X sin desglose`.
 
 ## Motor offline de referencias oficiales (`vdr-referencias`)
 

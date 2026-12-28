@@ -68,3 +68,23 @@ Cuando un alimento se oxida en calorímetro de bomba libera su **energía bruta*
 | Adultos ≥ 19 años | 45–65% | **20–35%** | 10–35% |
 
 En lactantes (`0–12 meses`), los lípidos representan ~40–55% de la energía total procedente de leche materna o fórmula para sostener el rápido crecimiento neuronal. Para el detalle bioquímico de cada macronutriente, avanza a [Proteínas y Calidad Proteica](proteinas-y-calidad-proteica.md).
+
+## Propiedades y beneficios respaldados por evidencia
+
+Cubrir el gasto energético adecuado (EER) sostiene la respiración celular, la síntesis tisular, la función tiroidea y reproductiva, el crecimiento infantil y el rendimiento físico e intelectual. La evidencia de NASEM y FAO muestra que la calidad del sustrato (proteína, fibra, grasas insaturadas) importa tanto como el total de kilocalorías.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Los métodos de cocción modifican la **densidad energética**: hervir o cocinar al vapor retiene o suma agua (menos kcal por 100 g), mientras que freír o deshidratar concentra calorías (más kcal por 100 g).
+- Los alimentos enteros y ricos en fibra requieren mayor masticación y gasto digestivo que las bebidas azucaradas o ultraprocesados refinados.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Superávit energético crónico:** favorece acumulación de grasa visceral y ectópica (hígado graso), resistencia a la insulina y riesgo cardiovascular.
+- **Déficit energético severo:** aumenta el riesgo de pérdida de masa magra, deficiencias de micronutrientes, amenorrea y baja densidad mineral ósea (baja disponibilidad energética relativa).
+
+## Interacciones y poblaciones sensibles
+
+- **Infancia, adolescencia, embarazo y lactancia:** requieren energía adicional para crecimiento y síntesis tisular; nunca aplicar déficits calóricos sin valoración pediátrica u obstétrica.
+- **Hipertiroidismo, infecciones crónicas o recuperación posquirúrgica:** elevan el gasto basal, mientras que el hipotiroidismo no tratado o el uso de ciertos fármacos pueden reducirlo.
+

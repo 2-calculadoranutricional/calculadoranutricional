@@ -19,15 +19,15 @@ sources:
     resource: "repo://src/app/utils/open-food-facts.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-12T12:24:47.329Z"
+  at: "2026-12-28T01:09:08.539Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-12T12:24:47.329Z"
+    at: "2026-12-28T01:09:08.539Z"
 ---
 
 # Catálogo de alimentos y validación bioquímica
 
-El catálogo combina alimentos base inmutables almacenados en [`public/assets/data/foods.json`](../../public/assets/data/foods.json) (16 alimentos de referencia verificados con USDA/técnicas oficiales) y alimentos creados por el usuario persistidos en `localStorage`, normalizados y validados por [`foods.data.ts`](../../src/app/data/foods.data.ts).
+El catálogo combina alimentos base inmutables almacenados en [`public/assets/data/foods.json`](../../public/assets/data/foods.json) (43 alimentos de referencia verificados con USDA, INCAP, MEXT, BEDCA, literatura científica revisada por pares, tablas oficiales o etiquetas nutricionales) y alimentos creados por el usuario persistidos en `localStorage`, normalizados y validados por [`foods.data.ts`](../../src/app/data/foods.data.ts).
 
 ## Taxonomía de 21 categorías y subcategorías
 
@@ -38,7 +38,7 @@ El catálogo combina alimentos base inmutables almacenados en [`public/assets/da
 Cada entrada proveniente de `foods.json` o `localStorage` pasa por [`normalizarAlimento`](../../src/app/data/foods.data.ts):
 
 - Resuelve claves de composición tanto por `nombre` legible (`"Proteínas"`) como por `id` canónico (`"proteinas"`) mediante `NUTRIENTES_POR_ID` y `NUTRIENTES_POR_NOMBRE`.
-- Valida `Object.hasOwn` y bloquea claves prototipo (`__proto__`, `constructor`, `prototype`), garantizando valores finitos `>= 0`.
+- Valida `Object.hasOwn` y bloquea claves prototipo (`__proto__`, `constructor`, `prototype`), garantizando valores finitos `>= 0`; además normaliza de forma segura la subfracción informativa opcional `desgloseEpaDha` (`{ epa, dha }` en mg/100 g) para alimentos del catálogo con `epa_dha > 0`.
 - La exclusión de `Sólidos totales` y `solidos_totales` en la composición persistida la garantizan `foods.json`, [`construirAlimentoPersonalizado`](../../src/app/data/foods.data.ts), [`CustomFoodModal`](../../src/app/components/custom-food-modal/custom-food-modal.ts) y [`construirBorradorAlimentoDesdeComida`](../../src/app/utils/custom-meal.utils.ts).
 - Normaliza búsquedas en [`normalizarTextoBusqueda`](../../src/app/data/foods.data.ts) mediante descomposición NFD eliminando diacríticos y pasando a minúsculas.
 

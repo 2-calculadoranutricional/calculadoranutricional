@@ -19,6 +19,8 @@ sources:
     resource: "repo://src/app/components/meal-section/meal-section.ts"
   - id: "openwiki-source-0f7eb040bffaf7360c702aea"
     resource: "repo://src/app/components/nutrient-table/nutrient-table.ts"
+  - id: "openwiki-source-80ae307a0b634b076315ed35"
+    resource: "repo://src/app/services/food-wiki-catalog.ts"
   - id: "openwiki-source-a66e28a9cec15782487b5220"
     resource: "repo://src/app/services/meals-catalog.ts"
   - id: "openwiki-source-92eebe4c3495870e38d3f242"
@@ -27,10 +29,10 @@ sources:
     resource: "repo://src/app/utils/custom-meal.utils.ts"
 generated:
   by: "openwiki/ai-studio-sync"
-  at: "2026-12-12T12:24:47.329Z"
+  at: "2026-12-28T01:09:08.539Z"
 verified:
   - by: "openwiki/ai-studio-sync"
-    at: "2026-12-12T12:24:47.329Z"
+    at: "2026-12-28T01:09:08.539Z"
 ---
 
 # Registro de comidas, buscador, división y perfiles
@@ -58,9 +60,9 @@ flowchart LR
 
 1. **Carga bajo demanda:** Al entrar en `MealPage`, se invoca `foodsCatalog.cargarAlimentos()` de [`FoodsCatalog`](../../src/app/services/foods-catalog.ts).
 2. **Filtrado jerárquico y búsqueda instantánea:** El selector de categorías (`gruposCategorias`, compartido por `MealPage` y `CustomMealModal`) fusiona `CATEGORIAS_ESTRUCTURA` con categorías y subcategorías personalizadas ordenadas con `ES_COLLATOR`; además `MealPage` añade `Alimentos y comidas` cuando existen alimentos propios o comidas creadas (subcategorías `Alimentos` + momentos activos `Desayuno`, `Almuerzo`, `Merienda`, `Cena`, `Postres y snacks`, `General`), manteniendo intactas las 21 categorías bromatológicas base cuando no hay ítems creados. La tarjeta superior se titula **Nutrientes y Alimentos** y su tabla `#lista-<Comida>` muestra la columna `Nutriente / Alimento` (cuando supera 5 filas, un `afterRenderEffect` fija `maxHeight` en `.lista-comida-scroll` exactamente al borde inferior de la 5.ª fila). Al escribir consultas se comparan simultáneamente `MealsCatalog.searchIndex()` y `FoodsCatalog.searchIndex()` sin asignaciones Unicode repetidas.
-3. **Topes numéricos de seguridad:** `NutritionStore.agregarAlimento` y la inserción atómica por lote `NutritionStore.agregarItemsDeComida` acotan la masa por ítem hasta `MAX_PESO_ALIMENTO_G = 1_000_000` g (1 tonelada), el tope por comida (`MAX_ITEMS_POR_COMIDA = 500`) y evitan desbordar `MAX_NUTRIENTE_TOTAL` en la comida ni en el acumulado diario.
+3. **Topes numéricos de seguridad y edición inline:** `NutritionStore.agregarAlimento`, `NutritionStore.actualizarCantidadItem` (invocado desde `.input-cantidad-item` en la columna `Cantidad` de `#lista-<Comida>`, con soporte decimal `.`/`,`, confirmación con `Enter`/`change`, cancelación con `Escape` y recálculo inmediato de totales) y la inserción atómica por lote `NutritionStore.agregarItemsDeComida` acotan la masa por ítem hasta `MAX_PESO_ALIMENTO_G = 1_000_000` g (1 tonelada), el tope por comida (`MAX_ITEMS_POR_COMIDA = 500`) y evitan desbordar `MAX_NUTRIENTE_TOTAL` en la comida ni en el acumulado diario.
 4. **División de porciones (`.divisor-box`):** Permite dividir toda la comida entre un divisor positivo (ajustando pesos de alimentos normales o cantidades y `displayManual` en ítems manuales, y devolviendo el foco a `#divisor-<Comida>` tras `1001 ms` si falla la validación), resguardando una copia en `datosOriginales` para restaurarla con el botón **Revertir**.
-5. **Desglose de 51 nutrientes ([`NutrientTable`](../../src/app/components/nutrient-table/nutrient-table.ts)):** Agrupa los totales evaluados por `evaluarMetaOLimite` (incluyendo la banda dual `AI – CDRR` para `Sodio (Na)`) en 4 tarjetas colapsables (`Peso Total`, `Macronutrientes`, `Micronutrientes` y `Nutrientes no esenciales`, rotulando `Límite%` o `VDR%` según `esLimite`, usando `hidden="until-found"` + `(beforematch)` en el bloque contenedor y `.hidden` en filas `<tr>`), incorporando en cada fila de descripción expandible `.descripcion-nutriente-wrap` el acceso contextual **Abrir ficha en Wiki** (`.btn-abrir-ficha-wiki`) hacia `UiOverlay.openNutriWiki()`.
+5. **Desglose de 51 nutrientes ([`NutrientTable`](../../src/app/components/nutrient-table/nutrient-table.ts)):** Agrupa los totales evaluados por `evaluarMetaOLimite` (incluyendo la banda dual `AI – CDRR` para `Sodio (Na)`) en 4 tarjetas colapsables (`Peso Total`, `Macronutrientes`, `Micronutrientes` y `Nutrientes no esenciales`, rotulando `Límite%` o `VDR%` según `esLimite`, usando `hidden="until-found"` + `(beforematch)` en el bloque contenedor y `.hidden` en filas `<tr>`). Recibe `[items]` para distinguir **cero comprobado** (`0.00` / `0.0%`) de nutrientes **sin medición** (`—` / `Sin dato`), muestra la tarjeta resumen `<aside class="tabla-cobertura-resumen">` debajo de las 4 tarjetas e incorpora en cada fila expandible `.descripcion-nutriente-wrap` la nota de cobertura y el acceso **Abrir ficha en Wiki** (`.btn-abrir-ficha-wiki`) hacia `UiOverlay.openNutriWiki()`.
 6. **Acciones secundarias (`.meal-secondary-actions`):** Muestra en primer lugar **Guardar como comida o alimento** (`#btn-guardar-como-comida-<Comida>`) y en segundo lugar **Compartir comida entre perfiles** (`.btn-compartir-perfiles`, que abre `AlertModal` `tipo: 'info'` con checkboxes coloreados por comida mostrando únicamente los nombres sin emoji de los otros perfiles humanos sobre `fechaActiva()` y verificando `MAX_NUTRIENTE_TOTAL` en la comida y el `'total'` del día destino incluyendo `Sólidos totales`). Al pulsar **Guardar como comida o alimento**, [`AlertModal`](../../src/app/components/alert-modal/alert-modal.ts) pregunta cómo guardar la comida mediante dos opciones equivalentes a las del menú derecho: **Guardar como comida** (`#alerta-opcion-comida`, pre-carga los ítems en `MealsCatalog` y abre [`CustomMealModal`](../../src/app/components/custom-meal-modal/custom-meal-modal.ts)) o **Guardar como alimento** (`#alerta-opcion-alimento`, agrega los nutrientes totales con `construirBorradorAlimentoDesdeComida` excluyendo `Sólidos totales`, carga `FoodsCatalog.pendingDraft` y abre [`CustomFoodModal`](../../src/app/components/custom-food-modal/custom-food-modal.ts)).
 
 ## Editor manual de nutrientes (`ManualEditor`)

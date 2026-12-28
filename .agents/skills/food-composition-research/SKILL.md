@@ -3,7 +3,7 @@ name: food-composition-research
 description: Exhaustive, evidence-based food composition research and validation workflow for populating public/assets/data/foods.json across all 51 official DRI/WHO/EFSA project nutrients (50 food keys + auto-computed solidos_totales) per 100 g edible portion. Use when asked to research, complete, verify, or add nutritional profiles for foods (e.g., huevo entero crudo, manzana, papa) using the food skill or official databases.
 metadata:
   author: calculadora-nutricional
-  version: "3.0"
+  version: "3.1"
   domain: nutrition-food-composition
 ---
 
@@ -16,7 +16,7 @@ Use this skill whenever populating, completing, or auditing food entries in `pub
 1. **Zero Fabrication Policy:** Never guess, interpolate casually, or invent numbers.
    - **True `0`:** Write `0` ONLY when biochemical absence is established (`fibra_total: 0` in meat, eggs, or oils; `vitamina_b12: 0` in unfortified plant foods; `alcohol: 0` in unfermented whole foods; `cafeina: 0` in non-caffeine whole foods like eggs, meats, plain cereals, fruits, and legumes other than cacao/tea/coffee/mate/guarana) OR validated across official datasets.
    - **Suspicious `0` Tie-Breaker (Foundation vs. SR Legacy):** USDA Foundation Foods sometimes reports `0` when an individual lab assay fell below LOQ or was incomplete (e.g. `cobre`/`manganeso`/`niacina` in egg `748967`, or `vitamina_b7` in raw white rice `2512381`). NEVER accept `0` from Foundation Foods blindly if SR Legacy or Tier 2 reports a positive measurement—cross-check before writing `0`.
-   - **Unmeasured / Missing:** If no reliable analytical source measures a nutrient directly for that exact whole food (e.g., `molibdeno` untracked, or `azucares_anadidos` absent in unverified multi-ingredient items), **omit the key** from `composicion`.
+   - **Unmeasured / Missing (`Sin dato` Contract):** If no reliable analytical source measures a nutrient directly for that exact whole food (e.g., `molibdeno`, `cloruro`, or `yodo` untracked, or `azucares_anadidos` absent in unverified multi-ingredient items), **omit the key** from `composicion`. The UI and shared report rely on omitted keys (`calcularCoberturaNutrientes`) to display `Sin dato` / `sin datos medidos` instead of misleading red `0.0%` deficits.
 2. **Exact Food State, Salt & Edible Portion (`100 g`):** Match raw vs. cooked state strictly (`huevo entero crudo` ≠ `huevo cocido`; `arroz blanco cocido` ≠ `arroz crudo`). Boiling/soaking alters water-soluble compounds (`potasio`, `cloruro`, `vitamina_c`). For cooked/boiled/roasted staples (`pollo_cocido`, `arroz_blanco_cocido`, `papa_hervida`), anchor to **"sin sal agregada / sin grasa agregada"** across BOTH Tier 1 and Tier 2 so `sodio`, `cloruro`, and lipid fractions are never distorted.
 3. **No Blind Multi-Database Averaging:** Do **not** average numbers across USDA, Frida, CoFID, and NEVO. Different tables use different moisture baselines, nitrogen conversion factors, carbohydrate definitions (total vs. available), and vitamin metrics (`RAE` vs. `RE`). Always anchor to **one primary Tier 1 profile** (`USDA`), use Tier 2/3 strictly to fill unmeasured gaps after verifying moisture/protein alignment (`±5%`), and use other databases as **cross-checks to catch errors** (portion scaling, LOQ zeros).
 4. **Macro, Sub-Fraction & Non-Essential Consistency (No Double-Counting):**
@@ -42,9 +42,9 @@ node .agents/skills/food-composition-research/scripts/fetch-usda-fdc.mjs fetch <
 ```
 Review any `SUSPICIOUS ZEROS` reported between Foundation Foods and SR Legacy, and record the exact FDC IDs.
 
-### Step 2: Fill Remaining Gaps via Tier 2 Sources
+### Step 2: Fill Remaining Gaps via Tier 2 Sources (Including FDA TDSi)
 Read `references/official-sources-protocol.md` and target ONLY the missing keys printed by `fetch-usda-fdc.mjs`:
-- **Tier 2 (Official National / Specialized Tables):** USDA-FDA-ODS Iodine Database (`yodo`), UK CoFID / Danish Frida / Dutch NEVO / FDA TDS (`cloruro`, `vitamina_b7`, `molibdeno`), FDA/USDA Added Sugars rules (`azucares_anadidos`: `0` for unprocessed single-ingredient whole foods when confirmed; otherwise omit if unverified), verifying moisture/protein match (`±5%`) and unsalted/unfat preparation match.
+- **Tier 2 (Official National / Specialized Tables):** USDA-FDA-ODS Iodine Database (`yodo`), **FDA Total Diet Study Interface (TDS / TDSi, `EAM 4.7` ICP-MS)** for `molibdeno`/`yodo`/`selenio`/`manganeso`/`cobre` (converting `mg/kg × 100 → µg/100 g` or `µg/kg ÷ 10 → µg/100 g` and respecting `< LOQ` non-detect rules), UK CoFID / Danish Frida / Dutch NEVO (`cloruro`, `vitamina_b7`, `yodo`), and FDA/USDA Added Sugars rules (`azucares_anadidos`: `0` for unprocessed single-ingredient whole foods when confirmed; otherwise omit if unverified), verifying moisture/protein match (`±5%`) and unsalted/unfat preparation match.
 
 ### Step 3: Cross-Check Mass, Energy, Plausibility & Scale Sanity
 Before editing `public/assets/data/foods.json`, check:
@@ -63,3 +63,11 @@ Before editing `public/assets/data/foods.json`, check:
    node .agents/skills/food-composition-research/scripts/validate-food-entry.mjs <food_id>
    npm test -- --watch=false
    ```
+
+### Step 5: Author & Verify the FoodWiki Monograph (`food-wiki-research`)
+Every food added to `public/assets/data/foods.json` **must** also have an evidence-based monograph in `foodwiki/alimentos/<food_id>.md` (kept strictly separate from numeric composition data). Read `/.agents/skills/food-wiki-research/SKILL.md`, create or update the food monograph using only official HTTPS sources in `foodwiki/sources-registry.json`, and run:
+```bash
+node scripts/build-and-verify-foodwiki.mjs
+node scripts/build-and-verify-foodwiki.mjs --check
+```
+This regenerates `public/assets/data/foodwiki-graph.json` and `public/assets/data/foodwiki-summaries.json` so the `"Nutrientes y Alimentos"` meal table and **Wiki de Alimentos** stay 100% synchronized.

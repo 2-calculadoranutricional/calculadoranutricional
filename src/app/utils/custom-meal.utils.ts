@@ -50,6 +50,20 @@ export function formatearCantidadDisplay(valor: number): string {
   return parseFloat(valor.toFixed(4)).toString();
 }
 
+export function sanitizarDecimalTexto(raw: string): string {
+  let texto = raw.replace(/[^0-9.,]/g, '').replace(/,/g, '.');
+  const partes = texto.split('.');
+  if (partes.length > 2) {
+    texto = `${partes[0]}.${partes.slice(1).join('')}`;
+  }
+  const [enteros = '', decimales] = texto.split('.');
+  const ent = enteros.slice(0, 7);
+  if (decimales !== undefined) {
+    return `${ent}.${decimales.slice(0, 4)}`;
+  }
+  return ent;
+}
+
 export interface SupplementItemBuildResult {
   ok: true;
   item: ComidaItem;

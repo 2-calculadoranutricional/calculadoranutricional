@@ -15,6 +15,10 @@ import { PanelId } from '../models/nutrition.model';
 import { expandirItemsComidaPersonalizada } from '../utils/custom-meal.utils';
 import { isValidDateString } from '../utils/date-history.utils';
 import {
+  esComidaCompatibleConDieta,
+  filtrarAlimentosPorDieta,
+} from '../utils/dietary-preference.utils';
+import {
   buscarCoincidenciasPorVoz,
   computeRmsLevel,
   construirResumenContextoVivo,
@@ -297,8 +301,8 @@ export class VoiceAssistant {
             mensaje: confirm.mensaje,
           }
         : null,
-      alimentosDisponibles: this.foodsCatalog.alimentos().map((a) => a.nombre),
-      comidasGuardadas: this.mealsCatalog.comidas().map((m) => m.nombre),
+      alimentosDisponibles: this.alimentosCompatiblesActivos().map((a) => a.nombre),
+      comidasGuardadas: this.comidasCompatiblesActivas().map((m) => m.nombre),
       perfilesDisponibles: this.store.perfilesHumanos().map((p) => p.nombreVisual),
       resumenDia: {
         kcalTotal,
@@ -579,8 +583,8 @@ export class VoiceAssistant {
       };
     }
 
-    const catalogo = this.foodsCatalog.alimentos();
-    const comidasGuardadas = this.mealsCatalog.comidas();
+    const catalogo = this.alimentosCompatiblesActivos();
+    const comidasGuardadas = this.comidasCompatiblesActivas();
     const agregados: { nombre: string; gramos: number }[] = [];
     const ambiguos: { query: string; opciones: string[] }[] = [];
     const noEncontrados: string[] = [];
@@ -785,8 +789,8 @@ export class VoiceAssistant {
     const coincidencias = filtro
       ? buscarCoincidenciasPorVoz(
           filtro,
-          this.foodsCatalog.alimentos(),
-          this.mealsCatalog.comidas(),
+          this.alimentosCompatiblesActivos(),
+          this.comidasCompatiblesActivas(),
           8,
         ).map((m) => m.nombre)
       : undefined;
@@ -1079,6 +1083,18 @@ export class VoiceAssistant {
     if (snapshot.altura === null) faltantes.push('altura_cm');
     if (snapshot.peso === null) faltantes.push('peso_kg');
     return faltantes;
+  }
+
+  private alimentosCompatiblesActivos() {
+    return filtrarAlimentosPorDieta(
+      this.foodsCatalog.alimentos(),
+      this.store.preferenciaDieteticaActiva(),
+    );
+  }
+
+  private comidasCompatiblesActivas() {
+    const pref = this.store.preferenciaDieteticaActiva();
+    return this.mealsCatalog.comidas().filter((m) => esComidaCompatibleConDieta(m.items, pref));
   }
 
   private execFinalizarVoz(args: Record<string, unknown>): Record<string, unknown> {

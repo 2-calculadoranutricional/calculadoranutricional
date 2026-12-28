@@ -145,6 +145,9 @@ describe('NUTRIENTES & JSON migration (51 nutrients)', () => {
     for (const n of NUTRIENTES_PLANOS) {
       expect(n.descripcion.trim().length).toBeGreaterThan(30);
       expect(n.descripcion).not.toMatch(/\ben el adulto\b/i);
+      expect(n.beneficio?.trim().length).toBeGreaterThan(20);
+      expect(n.precaucion?.trim().length).toBeGreaterThan(20);
+      expect(['info', 'precaucion', 'alerta']).toContain(n.nivelPrecaucion);
     }
 
     const epaDha = NUTRIENTES_PLANOS.find((n) => n.nombre === 'EPA + DHA');
@@ -232,6 +235,7 @@ describe('NUTRIENTES & JSON migration (51 nutrients)', () => {
     expect(huevoCocido?.composicion['Yodo (I)']).toBeCloseTo(51.4, 2);
     expect(huevoCocido?.composicion['Azúcares añadidos']).toBe(0);
     expect(huevoCocido?.composicion['Colesterol']).toBeUndefined();
+    expect(huevoCocido?.desgloseEpaDha).toEqual({ epa: 5, dha: 38 });
 
     const arroz = alimentos.find((a) => a.id === 'arroz_blanco_cocido');
     expect(arroz).toBeDefined();
@@ -263,6 +267,106 @@ describe('NUTRIENTES & JSON migration (51 nutrients)', () => {
     expect(pureManzana?.composicion['Azúcares añadidos']).toBe(0);
     expect(pureManzana?.composicion['Fructosa']).toBeUndefined();
     expect(pureManzana?.composicion['Oxalatos']).toBeUndefined();
+
+    const lecheLaLechera = alimentos.find((a) => a.id === 'leche_en_polvo_la_lechera');
+    expect(lecheLaLechera).toBeDefined();
+    expect(lecheLaLechera?.categoria).toBe('Lácteos');
+    expect(lecheLaLechera?.subcategoria).toBe('Leches');
+    expect(lecheLaLechera?.composicion['Energía']).toBe(491);
+    expect(lecheLaLechera?.composicion['Proteínas']).toBe(16);
+    expect(lecheLaLechera?.composicion['Carbohidratos']).toBe(46);
+    expect(lecheLaLechera?.composicion['Grasas totales']).toBe(27);
+    expect(lecheLaLechera?.composicion['Grasas saturadas']).toBe(8.1);
+    expect(lecheLaLechera?.composicion['Azúcares añadidos']).toBe(4.7);
+    expect(lecheLaLechera?.composicion['Vitamina B1 (tiamina)']).toBeCloseTo(0.408, 3);
+    expect(lecheLaLechera?.composicion['Calcio (Ca)']).toBe(872);
+    expect(lecheLaLechera?.composicion['Taurina']).toBeUndefined();
+
+    const granola = alimentos.find((a) => a.id === 'granola');
+    expect(granola).toBeDefined();
+    expect(granola?.categoria).toBe('Cereales');
+    expect(granola?.subcategoria).toBe('Cereales de desayuno y copos');
+    expect(granola?.composicion['Energía']).toBeCloseTo(412.5, 2);
+    expect(granola?.composicion['Proteínas']).toBe(15);
+    expect(granola?.composicion['Carbohidratos']).toBeCloseTo(60.175, 3);
+    expect(granola?.composicion['Grasas totales']).toBe(12.5);
+    expect(granola?.composicion['Fibra total']).toBeCloseTo(2.675, 3);
+    expect(granola?.composicion['Sodio (Na)']).toBe(7);
+    expect(granola?.composicion['Grasas trans']).toBe(0);
+
+    const chiaCruda = alimentos.find((a) => a.id === 'semillas_de_chia_crudas');
+    expect(chiaCruda).toBeDefined();
+    expect(chiaCruda?.categoria).toBe('Frutos secos y semillas');
+    expect(chiaCruda?.subcategoria).toBe('Semillas oleaginosas');
+    expect(chiaCruda?.composicion['Omega 3 (ácido alfa-linolénico)']).toBeCloseTo(17.83, 2);
+    expect(chiaCruda?.composicion['Omega 6 (ácido linoleico)']).toBeCloseTo(5.835, 3);
+    expect(chiaCruda?.composicion['Fibra total']).toBeCloseTo(34.4, 1);
+
+    const chiaHidratada = alimentos.find((a) => a.id === 'semillas_de_chia_hidratadas');
+    expect(chiaHidratada).toBeDefined();
+    expect(chiaHidratada?.composicion['Agua']).toBeCloseTo(90.58, 2);
+    expect(chiaHidratada?.composicion['Energía']).toBeCloseTo(48.6, 1);
+    expect(chiaHidratada?.composicion['Omega 3 (ácido alfa-linolénico)']).toBeCloseTo(1.783, 3);
+    expect(chiaHidratada?.composicion['Omega 6 (ácido linoleico)']).toBeCloseTo(0.5835, 4);
+
+    const girasol = alimentos.find((a) => a.id === 'semillas_de_girasol');
+    expect(girasol).toBeDefined();
+    expect(girasol?.categoria).toBe('Frutos secos y semillas');
+    expect(girasol?.subcategoria).toBe('Semillas oleaginosas');
+    expect(girasol?.composicion['Omega 6 (ácido linoleico)']).toBeCloseTo(23.05, 2);
+    expect(girasol?.composicion['Vitamina E']).toBeCloseTo(35.17, 2);
+    expect(girasol?.composicion['EPA + DHA']).toBe(0);
+
+    const naranja = alimentos.find((a) => a.id === 'naranja_cruda');
+    expect(naranja).toBeDefined();
+    expect(naranja?.categoria).toBe('Frutas');
+    expect(naranja?.subcategoria).toBe('Cítricos');
+    expect(naranja?.composicion['Vitamina C']).toBeCloseTo(53.2, 1);
+    expect(naranja?.composicion['Vitamina B9 (folato)']).toBeCloseTo(30, 1);
+    expect(naranja?.composicion['Azúcares añadidos']).toBe(0);
+
+    const mandarina = alimentos.find((a) => a.id === 'mandarina_cruda');
+    expect(mandarina).toBeDefined();
+    expect(mandarina?.categoria).toBe('Frutas');
+    expect(mandarina?.subcategoria).toBe('Cítricos');
+    expect(mandarina?.composicion['Vitamina C']).toBeCloseTo(26.7, 1);
+    expect(mandarina?.composicion['Vitamina A']).toBeCloseTo(34, 1);
+    expect(mandarina?.composicion['Potasio (K)']).toBeCloseTo(166, 1);
+
+    const manzana = alimentos.find((a) => a.id === 'manzana_cruda');
+    expect(manzana).toBeDefined();
+    expect(manzana?.categoria).toBe('Frutas');
+    expect(manzana?.subcategoria).toBe('Frutas de hueso y pepita');
+    expect(Object.keys(manzana?.composicion ?? {}).length).toBeGreaterThanOrEqual(45);
+    expect(manzana?.composicion['Fibra total']).toBeCloseTo(2.4, 2);
+    expect(manzana?.composicion['Vitamina C']).toBeCloseTo(4.6, 2);
+    expect(manzana?.composicion['Potasio (K)']).toBeCloseTo(107, 1);
+    expect(manzana?.composicion['Yodo (I)']).toBeCloseTo(0.1, 2);
+    expect(manzana?.composicion['Azúcares añadidos']).toBe(0);
+
+    const lecheEntera = alimentos.find((a) => a.id === 'leche_entera');
+    expect(lecheEntera?.composicion['Calcio (Ca)']).toBeCloseTo(123, 1);
+    expect(lecheEntera?.composicion['Yodo (I)']).toBeCloseTo(37.9, 1);
+    expect(lecheEntera?.composicion['Molibdeno (Mo)']).toBeCloseTo(4, 1);
+
+    const algaNori = alimentos.find((a) => a.id === 'alga_nori_deshidratada');
+    expect(algaNori).toBeDefined();
+    expect(algaNori?.nombre).toBe('Alga marina nori deshidratada');
+    expect(algaNori?.categoria).toBe('Hongos y algas');
+    expect(algaNori?.subcategoria).toBe('Algas marinas');
+    expect(Object.keys(algaNori?.composicion ?? {}).length).toBeGreaterThanOrEqual(45);
+    expect(algaNori?.composicion['Agua']).toBeCloseTo(2.3, 2);
+    expect(algaNori?.composicion['Proteínas']).toBeCloseTo(41.4, 1);
+    expect(algaNori?.composicion['Fibra total']).toBeCloseTo(36, 1);
+    expect(algaNori?.composicion['EPA + DHA']).toBeCloseTo(1200, 1);
+    expect(algaNori?.composicion['Vitamina B12 (cobalamina)']).toBeCloseTo(56.7, 1);
+    expect(algaNori?.composicion['Yodo (I)']).toBeCloseTo(2100, 1);
+    expect(algaNori?.composicion['Molibdeno (Mo)']).toBeCloseTo(220, 1);
+    expect(algaNori?.composicion['Azúcares añadidos']).toBe(0);
+    expect(algaNori?.desgloseEpaDha).toEqual({ epa: 1200, dha: 0 });
+
+    const caballa = alimentos.find((a) => a.id === 'caballa_fresca');
+    expect(caballa?.desgloseEpaDha).toEqual({ epa: 898, dha: 1401 });
 
     const totalesRaw = calcularTotalesComida([
       {
@@ -306,6 +410,7 @@ describe('NUTRIENTES & JSON migration (51 nutrients)', () => {
       categoria?: string;
       subcategoria?: string;
       composicion: Record<string, number | undefined>;
+      desgloseEpaDha?: { epa: number; dha: number };
     }[]) {
       expect(rawFood.id).toMatch(/^[a-z0-9_]+$/);
       expect(ids.has(rawFood.id!)).toBe(false);
@@ -340,6 +445,15 @@ describe('NUTRIENTES & JSON migration (51 nutrients)', () => {
       }
       if (typeof c['grasas_trans'] === 'number') {
         expect(c['grasas_trans']).toBeLessThanOrEqual(fat + 0.1);
+      }
+
+      if (typeof c['epa_dha'] === 'number' && c['epa_dha'] > 0) {
+        expect(rawFood.desgloseEpaDha).toBeDefined();
+        expect(rawFood.desgloseEpaDha!.epa).toBeGreaterThanOrEqual(0);
+        expect(rawFood.desgloseEpaDha!.dha).toBeGreaterThanOrEqual(0);
+        expect(
+          Math.abs(rawFood.desgloseEpaDha!.epa + rawFood.desgloseEpaDha!.dha - c['epa_dha']),
+        ).toBeLessThanOrEqual(0.5);
       }
 
       const aminoSumG = aminoKeys.reduce((acc, key) => acc + (c[key] ?? 0), 0) / 1000;

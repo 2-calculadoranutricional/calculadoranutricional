@@ -1,8 +1,15 @@
+import type { PreferenciaDietetica } from '../utils/dietary-preference.utils';
+
+export type NivelPrecaucion = 'info' | 'precaucion' | 'alerta';
+
 export interface NutrienteInfo {
   id: string;
   nombre: string;
   unidad: string;
   descripcion: string;
+  beneficio?: string;
+  precaucion?: string;
+  nivelPrecaucion?: NivelPrecaucion;
   esLimite?: boolean;
 }
 
@@ -15,6 +22,11 @@ export interface CategoriaGrupo {
   subcategorias: string[];
 }
 
+export interface DesgloseEpaDha {
+  epa: number;
+  dha: number;
+}
+
 export interface Alimento {
   id?: string;
   nombre: string;
@@ -25,6 +37,7 @@ export interface Alimento {
   esPersonalizado?: boolean;
   porcionReferenciaG?: number;
   displayManual?: string;
+  desgloseEpaDha?: DesgloseEpaDha;
   composicion: Record<string, number>;
 }
 
@@ -42,6 +55,7 @@ export interface UsuarioPerfil {
   edad?: number | null;
   peso?: number | null;
   altura?: number | null;
+  preferenciaDietetica?: PreferenciaDietetica;
   vdr: Record<string, number>;
   distribucionVDR: Record<string, number>;
   distribucionTemp?: Record<string, number>;
@@ -68,6 +82,7 @@ export type PanelId =
   | 'settings'
   | 'custom-food'
   | 'custom-meal'
+  | 'compare-foods'
   | 'openwiki';
 
 export type ConfirmTipo = 'guardar' | 'eliminar' | 'restaurar' | 'alerta' | 'info';

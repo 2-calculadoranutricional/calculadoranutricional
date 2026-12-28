@@ -9,6 +9,7 @@ import {
   expandirItemsComidaPersonalizada,
   normalizarComidaPersonalizada,
   resumirComidaPersonalizada,
+  sanitizarDecimalTexto,
 } from '../src/app/utils/custom-meal.utils';
 import { construirAlimentoPersonalizado } from '../src/app/data/foods.data';
 import { calcularTotalesComida } from '../src/app/utils/nutrition.utils';
@@ -271,4 +272,16 @@ test('construirBorradorAlimentoDesdeComida aggregates meal nutrients into a vali
   assert.equal(oversizedDraft.porcionReferenciaG, 100);
   assert.equal(oversizedDraft.composicionPorPorcion['Energía'], 155);
   assert.equal(oversizedDraft.composicionPorPorcion['Proteínas'], 12.58);
+});
+
+test('sanitizarDecimalTexto accepts dots and commas up to 7 integer and 4 decimal digits', () => {
+  assert.equal(sanitizarDecimalTexto('1.625'), '1.625');
+  assert.equal(sanitizarDecimalTexto('1,625'), '1.625');
+  assert.equal(sanitizarDecimalTexto('0.5'), '0.5');
+  assert.equal(sanitizarDecimalTexto('1,2,3'), '1.23');
+  assert.equal(sanitizarDecimalTexto('12.345678'), '12.3456');
+  assert.equal(sanitizarDecimalTexto('123456789'), '1234567');
+  assert.equal(sanitizarDecimalTexto('1.625 g'), '1.625');
+  assert.equal(sanitizarDecimalTexto('abc'), '');
+  assert.equal(sanitizarDecimalTexto('.'), '.');
 });

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2788fbc25511c7b30d46a74e43ead0e2cac27e3bfb713a768731f79974a62dd8",
+  "pageVersion": "sha256:dff1ac09ad47447d1104e6d2d21fbfb511485071500b104dd2d6e4c50cbf603f",
   "claims": [
     {
       "id": "drawer-controller-three-states-gpu",
@@ -51,11 +51,11 @@
       "statement": "UiOverlay.closeTopOverlay respeta el orden LIFO confirmacion -> legalModalAbierto -> subOverlayEscapeHandler -> activePanel -> activePage, mientras LeftSidebar crea #sidebar-trash-bin (z-index 1650) e integra BirthDatePicker con touchUi adaptativo.",
       "evidence": [
         {
-          "resource": "repo://src/app/services/ui-overlay.ts#L295-L374",
+          "resource": "repo://src/app/services/ui-overlay.ts#L318-L397",
           "version": "repo-lines-v1:93b6d84bdb0bdf94188d7c6f38e1c7dda53a3ce83549a55a72a33b9e14b7d7a5:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Y2ExNDBlMGEwZWYyZDEwNjcxNTRhMDI4MWZkMThhY2I4Yjc2OTYxYjllMzYxOTY2MzQyNmRhZGIyNmUxZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMjFmMjEwOGQ2ZjhkYTVkOWIxZDIwODQzZWYxNDYxN2JhNzAyNzYwMzAxMzI1NThjY2E2NzgzZTRmYmJhZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmODlhYzJmNDM4MjE2NGZmY2NmYjMwNTkwMWM5NDZlZWNiMTU4Mjg1MzEwODcyMzI1ZDI5ZjdlNTFjNmYxNTEifQ"
         },
         {
-          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L995-L1015",
+          "resource": "repo://src/app/components/left-sidebar/left-sidebar.ts#L1054-L1074",
           "version": "repo-lines-v1:7cd53c1593354fdc7d59746ca07f82865fcaeb0d022c9cbf5fc814c810268257:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYjczOGUwMWZhZjJjOGExOGEwNjA3NGZmYjhhZjk3M2YyZTYzYTRiODEwYzllZGNkZWI3OGU2YTEyNDhjZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNWI2NDJkNTJmMDIwYWYyZGU3ZGZlNDI0MWI1YzYwZGM1NWY1MjY3ZjMwZjc5ZGUyYjdkZmZiYjI1M2RlNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNzZjMmE3ZjM0ZjNiZTk4YTc0NDAzZTljZWUxOTcwZmE0MDIwYzljNWU4OGUwYjFlZDBhZmYzNWQ2NDMxNjQifQ"
         },
         {
@@ -81,6 +81,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-12T12:24:47.329Z"
+    "at": "2026-12-28T01:09:08.539Z"
   }
 }

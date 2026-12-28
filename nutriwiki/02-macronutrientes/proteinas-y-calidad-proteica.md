@@ -63,3 +63,24 @@ Las **proteínas** son polímeros de aminoácidos que aportan nitrógeno indispe
 - **Adulto sano sedentario**: `0.80 g/kg/día` (RDA NASEM para mantener balance nitrogenado neutro).
 - **Adulto mayor (≥65 años, ESPEN)**: `1.0–1.2 g/kg/día` para vencer la resistencia anabólica muscular.
 - **ERC estadios 3–5 sin diálisis (KDIGO 2024)**: mantener alrededor de `0.8 g/kg/día` evitando dietas hiperproteicas (`>1.3 g/kg`); en **hemodiálisis o diálisis peritoneal** sube a `1.0–1.2 g/kg/día` para reponer pérdidas del dializado. Ver [Enfermedad Renal Crónica](../patologias/enfermedad-renal-cronica.md) y [Aminoácidos esenciales](aminoacidos-esenciales-y-pares-dri.md).
+
+## Propiedades y beneficios respaldados por evidencia
+
+Un aporte proteico adecuado y repartido en varias comidas mantiene la masa muscular y la fuerza física, respalda la respuesta inmunitaria, la reparación de heridas, la integridad ósea y genera mayor saciedad que cantidades equivalentes de carbohidratos refinados.
+
+## Preparación, fuentes y biodisponibilidad
+
+- La cocción suave (hervido, vapor, plancha sin carbonización) mejora la digestibilidad del huevo, las legumbres y las carnes, inactivando inhibidores de tripsina y avidina.
+- En alimentación vegetariana o vegana, combinar legumbres, cereales integrales, frutos secos, semillas o derivados de soya a lo largo del día cubre sin dificultad los aminoácidos indispensables.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Déficit proteico:** conduce a pérdida de masa muscular (sarcopenia), debilidad inmune, edema en desnutrición grave y mala cicatrización.
+- **Exceso prolongado en vulnerable renal:** aunque el riñón sano tolera ingestas moderadamente altas dentro del AMDR, superar de forma crónica `1.3–2.0 g/kg/d` sin evaluación médica puede acelerar el deterioro en enfermedad renal crónica no diagnosticada.
+
+## Interacciones y poblaciones sensibles
+
+- **Adultos mayores, convalecencia y patologías hipercatabólicas:** requieren metas superiores (`1.0–1.2 g/kg/d` o más según ESPEN) acompañadas de ejercicio de fuerza cuando sea posible.
+- **Enfermedad renal crónica, fenilcetonuria o hepatopatía con encefalopatía:** exigen pautas proteicas individualizadas.
+- **Levodopa (enfermedad de Parkinson):** comidas muy altas en proteína pueden competir en el transporte intestinal y cerebral con el fármaco; coordinar horarios con neurología.
+

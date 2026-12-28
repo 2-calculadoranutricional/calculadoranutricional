@@ -217,6 +217,20 @@ describe('App', () => {
     expect(cards[3].textContent).not.toContain('Purinas');
     expect(cards[3].textContent).not.toContain('Oxalatos');
 
+    const findNutrientRow = (nombre: string) =>
+      Array.from(cards[2].querySelectorAll('tbody tr:not(.descripcion-nutriente)')).find(
+        (tr) => tr.querySelector('.nombre-nutriente button')?.textContent?.trim() === nombre,
+      );
+    const moCells = Array.from(findNutrientRow('Molibdeno (Mo)')?.querySelectorAll('td') ?? []);
+    expect(moCells[1]?.textContent?.trim()).toBe('—');
+    expect(moCells[3]?.textContent?.trim()).toBe('Sin dato');
+    const vitCCells = Array.from(findNutrientRow('Vitamina C')?.querySelectorAll('td') ?? []);
+    expect(vitCCells[1]?.textContent?.trim()).toBe('0.00');
+    expect(vitCCells[3]?.textContent?.trim()).toBe('—');
+    expect(host.querySelector('#tabla-Desayuno .tabla-cobertura-resumen')?.textContent).toContain(
+      'Molibdeno (Mo)',
+    );
+
     const macroTables = Array.from(cards[1].querySelectorAll('table'));
     expect(macroTables.length).toBe(4);
     expect(
@@ -287,6 +301,10 @@ describe('App', () => {
     firstNutrientBtn.click();
     fixture.detectChanges();
     expect(firstDescRow.classList.contains('hidden')).toBe(false);
+    expect(firstDescRow.textContent).toContain('Beneficio:');
+    expect(firstDescRow.textContent).toContain('Precaución:');
+    expect(firstDescRow.querySelector('.descripcion-alimento-alerta')).toBeTruthy();
+    expect(firstDescRow.querySelector('.fw-warn-icon')?.textContent?.trim()).toBe('warning');
     firstNutrientBtn.click();
     fixture.detectChanges();
     expect(firstDescRow.classList.contains('hidden')).toBe(true);
@@ -305,7 +323,11 @@ describe('App', () => {
       host.querySelector('#vdr-Desayuno-Sólidos\\ totales')?.textContent?.trim(),
     ).toBe('—');
 
-    store.actualizarVDR({ 'Sólidos totales': 100 });
+    store.actualizarVDR({
+      'Sólidos totales': 100,
+      'Vitamina C': 90,
+      'Molibdeno (Mo)': 45,
+    });
     fixture.detectChanges();
     const updatedPesoRows = Array.from(
       host.querySelectorAll('#tabla-Desayuno .seccion-card')[0].querySelectorAll('tbody tr:not(.descripcion-nutriente)'),
@@ -315,6 +337,17 @@ describe('App', () => {
     expect(
       host.querySelector('#vdr-Desayuno-Sólidos\\ totales')?.textContent?.trim(),
     ).toBe('23.9%');
+    const updatedMicroRows = Array.from(
+      host.querySelectorAll('#tabla-Desayuno .seccion-card')[2].querySelectorAll('tbody tr:not(.descripcion-nutriente)'),
+    );
+    const updatedMo = updatedMicroRows.find(
+      (tr) => tr.querySelector('.nombre-nutriente button')?.textContent?.trim() === 'Molibdeno (Mo)',
+    );
+    const updatedVitC = updatedMicroRows.find(
+      (tr) => tr.querySelector('.nombre-nutriente button')?.textContent?.trim() === 'Vitamina C',
+    );
+    expect(updatedMo?.querySelectorAll('td')[3].textContent?.trim()).toBe('Sin dato');
+    expect(updatedVitC?.querySelectorAll('td')[3].textContent?.trim()).toBe('0.0%');
   });
 
   it('should show up to 10 random food suggestions on search focus and default weight to 100g when empty', async () => {
@@ -390,8 +423,8 @@ describe('App', () => {
     );
     expect(sugerenciasA.slice(0, 3)).toEqual([
       'Aceite de oliva',
-      'Arroz blanco cocido',
-      'Arroz blanco crudo',
+      'Aceite de oliva virgen',
+      'Alga marina kombu deshidratada',
     ]);
 
     buscar.value = '';
@@ -406,6 +439,73 @@ describe('App', () => {
     expect(items.length).toBe(1);
     expect(items[0].alimento.esManual).toBeFalsy();
     expect(items[0].peso).toBe(100);
+
+    // Decimal weight support (both dot and comma separators, e.g., 1.625 g nori)
+    peso.value = '1.625';
+    peso.dispatchEvent(new Event('input'));
+    buscar.dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+    expect(peso.value).toBe('1.625');
+    (host.querySelectorAll('#sugerencias-Desayuno li button')[0] as HTMLButtonElement).click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    fixture.detectChanges();
+    expect(store.datosComidas()['Desayuno'].length).toBe(2);
+    expect(store.datosComidas()['Desayuno'][1].peso).toBe(1.625);
+
+    peso.value = '1,625';
+    peso.dispatchEvent(new Event('input'));
+    buscar.dispatchEvent(new FocusEvent('focus'));
+    fixture.detectChanges();
+    expect(peso.value).toBe('1.625');
+    (host.querySelectorAll('#sugerencias-Desayuno li button')[0] as HTMLButtonElement).click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    fixture.detectChanges();
+    expect(store.datosComidas()['Desayuno'].length).toBe(3);
+    expect(store.datosComidas()['Desayuno'][2].peso).toBe(1.625);
+
+    // Inline editing inside #lista-Desayuno (weight 1.625 -> 1.5, comma 2,5 -> 2.5, invalid 0 rollback)
+    const qtyInputs = host.querySelectorAll(
+      '#lista-Desayuno input.input-cantidad-item',
+    ) as NodeListOf<HTMLInputElement>;
+    expect(qtyInputs.length).toBe(3);
+    qtyInputs[1].value = '1.5';
+    qtyInputs[1].dispatchEvent(new Event('input'));
+    qtyInputs[1].dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(store.datosComidas()['Desayuno'][1].peso).toBe(1.5);
+
+    const qtyInputsAfter1 = host.querySelectorAll(
+      '#lista-Desayuno input.input-cantidad-item',
+    ) as NodeListOf<HTMLInputElement>;
+    qtyInputsAfter1[2].value = '2,5';
+    qtyInputsAfter1[2].dispatchEvent(new Event('input'));
+    qtyInputsAfter1[2].dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(store.datosComidas()['Desayuno'][2].peso).toBe(2.5);
+
+    const qtyInputsAfter2 = host.querySelectorAll(
+      '#lista-Desayuno input.input-cantidad-item',
+    ) as NodeListOf<HTMLInputElement>;
+    qtyInputsAfter2[2].value = '0';
+    qtyInputsAfter2[2].dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(store.datosComidas()['Desayuno'][2].peso).toBe(2.5);
+    expect(
+      (
+        host.querySelectorAll('#lista-Desayuno input.input-cantidad-item')[2] as HTMLInputElement
+      ).value,
+    ).toBe('2.5');
+
+    // Escape cancels inline edit without bubbling to close #meal-page
+    const qtyInputEsc = host.querySelectorAll(
+      '#lista-Desayuno input.input-cantidad-item',
+    )[2] as HTMLInputElement;
+    qtyInputEsc.value = '99';
+    qtyInputEsc.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    expect(TestBed.inject(UiOverlay).activePage()).toBe('Desayuno');
+    expect(qtyInputEsc.value).toBe('2.5');
+    expect(store.datosComidas()['Desayuno'][2].peso).toBe(2.5);
   });
 
   it('should render VdrPanel cards with Proteínas and Sólidos totales inputs and validate 100% sum in DistributionPanel', async () => {
@@ -2724,5 +2824,73 @@ describe('App', () => {
     await new Promise((r) => setTimeout(r, 130));
     fixture.detectChanges();
     expect(mealsCatalog.comidas().length).toBe(0);
+  });
+
+  it('should keep #total-page .btn-compartir visible when tables are hidden and export full food list, total weight, and clinical summary', async () => {
+    const fixture = TestBed.createComponent(App);
+    const store = TestBed.inject(NutritionStore);
+    const ui = TestBed.inject(UiOverlay);
+    fixture.detectChanges();
+
+    store.guardarPerfil({
+      nombreInput: 'Sofía',
+      emoji: '🙂',
+      fechaNacimiento: '',
+      edad: 29,
+      peso: 60,
+      altura: 168,
+    });
+    store.actualizarVDR({
+      Energía: 2000,
+      Proteínas: 75,
+      Carbohidratos: 250,
+      'Grasas totales': 65,
+    });
+
+    const avena = ALIMENTOS[0];
+    const manzana = ALIMENTOS.find((a) => a.nombre === 'Manzana cruda') || ALIMENTOS[1];
+    store.agregarAlimento('Desayuno', avena, 80);
+    store.agregarAlimento('Almuerzo', manzana, 150);
+    fixture.detectChanges();
+
+    // Flush creation/VDR toasts before testing Compartir toast
+    for (let i = 0; i < 4 && ui.toastVisible(); i++) {
+      ui.cerrarToastActual();
+      await new Promise((r) => setTimeout(r, 220));
+    }
+
+    const host: HTMLElement = fixture.nativeElement;
+    (host.querySelector('#card-total') as HTMLElement).click();
+    fixture.detectChanges();
+
+    const shareBtn = host.querySelector('#total-page .btn-compartir') as HTMLButtonElement;
+    expect(shareBtn).toBeTruthy();
+
+    // Toggling off tables keeps Share button accessible
+    (host.querySelector('#btn-tabla-total') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect((host.querySelector('#seccion1-total') as HTMLElement).classList.contains('hidden')).toBe(true);
+    expect(host.querySelector('#total-page .btn-compartir')).toBeTruthy();
+
+    shareBtn.click();
+    fixture.detectChanges();
+
+    expect(shareBtn.getAttribute('data-copied')).toBe('true');
+    expect(shareBtn.querySelector('.btn-label')?.textContent?.trim()).toBe('Copiado');
+    expect(host.querySelector('#total-page [role="status"]')?.textContent?.trim()).toContain(
+      'Resumen nutricional copiado al portapapeles',
+    );
+    expect(ui.toastVisible()).toBe(true);
+    expect(ui.toastTipo()).toBe('copiado');
+
+    const reporte = store.compartirResultados('total');
+    expect(reporte).toContain('Resultados Totales de Sofía');
+    expect(reporte).toContain('Edad: 29 años');
+    expect(reporte).toContain('Peso corporal: 60 kg | Altura: 168 cm');
+    expect(reporte).toContain('Peso total de alimentos: 230 g (2 alimentos en 2 comidas)');
+    expect(reporte).toContain(`- ${avena.nombre}: 80 g`);
+    expect(reporte).toContain(`- ${manzana.nombre}: 150 g`);
+    expect(reporte).toContain('Distribución calórica (macros):');
+    expect(reporte).toContain('Totales nutricionales (vs. VDR diario):');
   });
 });

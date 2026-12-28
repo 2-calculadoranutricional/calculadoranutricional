@@ -90,6 +90,22 @@ export function normalizarAlimento(raw: unknown, index = 0): Alimento {
   ) {
     alimento.porcionReferenciaG = record['porcionReferenciaG'];
   }
+  const rawDesglose = record['desgloseEpaDha'];
+  if (rawDesglose && typeof rawDesglose === 'object' && !Array.isArray(rawDesglose)) {
+    const desgloseRec = rawDesglose as Record<string, unknown>;
+    const epaVal = Object.hasOwn(desgloseRec, 'epa') ? desgloseRec['epa'] : undefined;
+    const dhaVal = Object.hasOwn(desgloseRec, 'dha') ? desgloseRec['dha'] : undefined;
+    if (
+      typeof epaVal === 'number' &&
+      Number.isFinite(epaVal) &&
+      epaVal >= 0 &&
+      typeof dhaVal === 'number' &&
+      Number.isFinite(dhaVal) &&
+      dhaVal >= 0
+    ) {
+      alimento.desgloseEpaDha = { epa: epaVal, dha: dhaVal };
+    }
+  }
 
   return alimento;
 }

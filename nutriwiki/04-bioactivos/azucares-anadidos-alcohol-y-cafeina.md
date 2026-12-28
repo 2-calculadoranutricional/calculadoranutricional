@@ -64,3 +64,24 @@ Alcaloide metilxantínico antagonista de receptores de adenosina ($A_1/A_{2A}$).
 - **Embarazo y lactancia**: reducir tope a **`<= 200 mg/día`** por metabolización fetal lenta y riesgo de restricción de crecimiento.
 - **Niños y adolescentes (3–18 años)**: máximo **`3 mg/kg/día`**; evitar bebidas energizantes.
 - En hipertensión no controlada, arritmias, insomnio o reflujo severo, reducir manualmente la meta de cafeína.
+
+## Propiedades y beneficios respaldados por evidencia
+- **Azúcares añadidos**: aportan energía rápida de fácil digestión (útil puntualmente en deportes de resistencia muy prolongados), pero **no son esenciales** desde el punto de vista nutricional cuando se consumen en forma libre fuera de la matriz fibrosa de frutas o lácteos sin azúcar.
+- **Alcohol (etanol)**: es una sustancia psicoactiva y tóxica sin función nutricional esencial; las guías actuales de la OMS y organismos de salud pública señalan que **no existe un nivel completamente libre de riesgo** para la salud global, incluido el riesgo oncológico.
+- **Cafeína**: alcaloide xantínico estimulante del sistema nervioso central; en dosis moderadas dentro de fuentes naturales como café o té, mejora temporalmente la alerta, la concentración y el rendimiento físico aeróbico.
+
+## Preparación, fuentes y biodisponibilidad
+- **Azúcares libres**: sustituir bebidas azucaradas, néctares y jugos concentrados por agua, infusiones sin azúcar y fruta entera permite conservar fibra y saciedad con menor impacto glucémico; revisar etiquetas para detectar jarabes, dextrosa, miel o fructosa añadidas.
+- **Alcohol**: la absorción gástrica e intestinal se retrasa ligeramente en presencia de comida, pero **ningún alimento ni café impide la toxicidad hepática ni el efecto neurotóxico** del etanol.
+- **Cafeína**: su efecto se inicia entre 15 y 45 minutos tras la ingesta con vida media promedio de `~4–6 h` (muy variable según genética y embarazo); consumirla en la primera mitad del día reduce la interferencia con la arquitectura del sueño profundo.
+
+## Advertencias, precauciones y contraindicaciones
+- **Azúcares añadidos (< 10% kcal/d, ideal < 5% kcal OMS)**: el exceso promueve caries dental, aumento de peso, triglicéridos elevados, hígado graso metabólico y mayor riesgo de diabetes tipo 2.
+- **Alcohol (límite lo más bajo posible / 0 g recomendado)**: incrementa el riesgo de hepatopatía, dependencia, hipertensión, arritmias, pancreatitis y varios tipos de cáncer (mama, colon, esófago, hígado), además de aportar `7 kcal/g` vacías.
+- **Cafeína (≤ 400 mg/d adultos sanos EFSA/FDA; ≤ 200 mg/d embarazo)**: el exceso causa nerviosismo, palpitaciones, insomnio, reflujo, ansiedad y elevación transitoria de la presión arterial; las bebidas energéticas y polvos concentrados facilitan intoxicaciones agudas.
+
+## Interacciones y poblaciones sensibles
+- **Embarazo, lactancia y menores**: evitar por completo el alcohol durante el embarazo y la lactancia; limitar estrictamente la cafeína (`≤ 200 mg/d` en embarazo; evitar bebidas energéticas en niños y adolescentes).
+- **Interacciones farmacológicas**: el alcohol interactúa de forma peligrosa con benzodiacepinas, opioides, antidepresivos, paracetamol, anticoagulantes y metronidazol; la cafeína puede potenciar otros estimulantes, reducir la absorción de **hierro no hemo** tomada junto a comidas y verse frenada por anticonceptivos orales o inhibidores de `CYP1A2`.
+- **Trastornos metabólicos y cardiovasculares**: diabetes mellitus, hígado graso, hipertrigliceridemia, hipertensión no controlada, arritmias, ansiedad severa o reflujo gastroesofágico requieren límites personalizados más estrictos (e incluso abstinencia de alcohol y cafeína).
+

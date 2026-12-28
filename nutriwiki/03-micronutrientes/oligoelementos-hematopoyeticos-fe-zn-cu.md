@@ -61,3 +61,24 @@ Cofactor estructural ("dedos de zinc") y catalítico de más de 300 enzimas, tra
 
 El cobre integra la **ceruloplasmina** (oxidasa indispensable para movilizar hierro hacia transferrina), citocromo c oxidasa mitocondrial, lisil oxidasa del colágeno y superóxido dismutasa.
 - **Interacción crítica**: dosis crónicas de zinc por encima del UL (`25 mg/d` EFSA) inducen sobreexpresión de **metalotioneína** en el enterocito, la cual atrapa preferentemente al cobre y bloquea su paso a sangre. Todo aporte prolongado de zinc debe respetar el margen seguro respecto a `Cu`.
+
+## Propiedades y beneficios respaldados por evidencia
+- **Hierro (Fe)**: componente central de la hemoglobina y la mioglobina para el transporte y almacenamiento de oxígeno, así como de citocromos mitocondriales y enzimas de síntesis de ADN.
+- **Zinc (Zn)**: cofactor estructural y catalítico de más de 300 enzimas; sostiene la inmunidad innata y adaptativa, la cicatrización, la síntesis proteica, el sentido del gusto/olfato y el crecimiento normal.
+- **Cobre (Cu)**: indispensable para la formación de colágeno y elastina, la síntesis de melanina, la producción de energía mitocondrial (citocromo c oxidasa), la defensa antioxidante (`SOD`) y la movilización del hierro vía ceruloplasmina.
+
+## Preparación, fuentes y biodisponibilidad
+- **Potenciar hierro no hemo**: combinar legumbres, cereales integrales, semillas y verduras de hoja verde con vitamina C (cítricos, pimiento, kiwi, tomate) en la misma comida multiplica la absorción del hierro vegetal; remojar, germinar o fermentar legumbres reduce el contenido de fitatos.
+- **Separar inhibidores del hierro**: el té, café, cacao y suplementos o lácteos ricos en calcio reducen la absorción de hierro si se consumen junto con la comida principal; espaciarlos 1–2 horas mejora el aprovechamiento.
+- **Zinc y cobre**: las fuentes animales (carnes, mariscos, huevos) entregan zinc de alta biodisponibilidad; en dietas vegetales, remojar/fermentar legumbres y frutos secos mejora la absorción de zinc. Cacao sin azúcar, legumbres, nueces y vísceras son buenas fuentes de cobre.
+
+## Advertencias, precauciones y contraindicaciones
+- **Hierro (UL: 45 mg/d NASEM)**: no existen vías fisiológicas rápidas para excretar el exceso de hierro; la suplementación innecesaria provoca sobrecarga oxidativa, daño hepático y molestias gastrointestinales. En la población pediátrica, la sobredosis accidental de comprimidos de hierro es una emergencia toxicológica grave.
+- **Zinc (UL: 25 mg/d EFSA / 40 mg/d NASEM)**: ingestas crónicas altas inducen deficiencia secundaria de cobre (anemia sideroblástica, neutropenia, alteraciones neurológicas), reducen el colesterol `HDL` y causan náuseas; los sprays nasales con zinc se han asociado a pérdida de olfato.
+- **Cobre (UL: 5 mg/d EFSA / 10 mg/d NASEM)**: dosis excesivas (incluidos suplementos o agua contaminada por tuberías ácidas) causan malestar digestivo, daño hepático y toxicidad oxidativa.
+
+## Interacciones y poblaciones sensibles
+- **Trastornos de sobrecarga**: las personas con **hemocromatosis hereditaria** deben evitar suplementos de hierro y alcohol excesivo; quienes padecen **enfermedad de Wilson** requieren restricción clínica estricta de cobre.
+- **Competencia mineral e interacciones**: altas dosis de zinc antagonizan la absorción de cobre; calcio y hierro compiten entre sí. Los suplementos de hierro o zinc pueden reducir la absorción de **levotiroxina**, **tetraciclinas** y **fluoroquinolonas** (espaciar tomas al menos 2 horas).
+- **Embarazo, menstruación abundante y dietas vegetales**: incrementan el requerimiento de hierro (y la vigilancia de ferritina en laboratorio); cualquier suplementación debe confirmarse y dosificarse con profesional de salud.
+

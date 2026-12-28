@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cd211809bb7a2d314b7e67636ffb44fe1b85bb49361769a297c43a4788c30c0c",
+  "pageVersion": "sha256:29760dfa2813c0fffd0169b0b70355779be769091011ac4a146e3efea71328ed",
   "claims": [
     {
       "id": "foods-json-reference-catalog",
-      "statement": "public/assets/data/foods.json provee el catálogo base de 16 alimentos de referencia sin almacenar Sólidos totales.",
+      "statement": "public/assets/data/foods.json provee el catálogo base de 43 alimentos de referencia sin almacenar Sólidos totales y con desgloseEpaDha verificado en cada alimento con epa_dha > 0.",
       "evidence": [
         {
           "resource": "repo://public/assets/data/foods.json",
-          "version": "repo-file-v1:sha256:447134e70f67926e3f1430ea9105ddea22289590b646727248a282f6e8bf22e1"
+          "version": "repo-file-v1:sha256:aa92b928a5659d2884582d31e6b8baf26695c4e6f1aa219e06df53de74d9d117"
         }
       ]
     },
     {
       "id": "foods-normalizer-prototype-safe",
-      "statement": "normalizarAlimento normaliza claves por ID o nombre mediante migrarMapaNutrientesLegacy y filtra claves peligrosas de prototipo y valores negativos/no finitos en foods.data.ts, mientras construirBorradorAlimentoDesdeComida y construirAlimentoPersonalizado omiten Sólidos totales.",
+      "statement": "normalizarAlimento normaliza claves por ID o nombre mediante migrarMapaNutrientesLegacy, filtra claves peligrosas de prototipo y valores negativos/no finitos y valida desgloseEpaDha en foods.data.ts, mientras construirBorradorAlimentoDesdeComida y construirAlimentoPersonalizado omiten Sólidos totales.",
       "evidence": [
         {
-          "resource": "repo://src/app/data/foods.data.ts#L38-L95",
-          "version": "repo-lines-v1:7231d39dc8323c0ec225ca7b949aa08dbf38bf56cfc7e46bac97ddc82c273407:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZmM1ZDRjYjNkOTA2ZDU0NTNhNTQ4MWMxNmY0Nzk5NDQxYWM0NDcwNjZlOTE1NThjM2IyNDMyNzUyZWViZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4OTk5OTRkOWQxYjU1MTIwZGU3YjI1Mzk4NDc3MWE0YTM4ZWQ2NTgxYWJmMzYyYTcwNWIyYTE2MDQ0NGMxNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NzEyZWJlNWE0OTA1MjVkMmViZTM0ZDg5YTdmYTkzZTQ5MmY1NGM1M2MyYWQzMTc2YWIxNzM2MjBjMWM3OGEifQ"
+          "resource": "repo://src/app/data/foods.data.ts#L38-L111",
+          "version": "repo-lines-v1:b45c6e696100dfbbaea7fb4fd6491c5a51e46df8ec69c9123efa802223233975:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZmM1ZDRjYjNkOTA2ZDU0NTNhNTQ4MWMxNmY0Nzk5NDQxYWM0NDcwNjZlOTE1NThjM2IyNDMyNzUyZWViZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4OTk5OTRkOWQxYjU1MTIwZGU3YjI1Mzk4NDc3MWE0YTM4ZWQ2NTgxYWJmMzYyYTcwNWIyYTE2MDQ0NGMxNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NzEyZWJlNWE0OTA1MjVkMmViZTM0ZDg5YTdmYTkzZTQ5MmY1NGM1M2MyYWQzMTc2YWIxNzM2MjBjMWM3OGEifQ"
         }
       ]
     },
@@ -27,7 +27,7 @@
       "statement": "construirAlimentoPersonalizado valida nombre (<= 120), categoría/subcategoría y porción (0 < porcionG <= 100000), omite Sólidos totales, migra claves legacy a los 50 nutrientes editables, normaliza a 100 g y valida topes de agua, balance de masa, subfracciones y fórmula Atwater.",
       "evidence": [
         {
-          "resource": "repo://src/app/data/foods.data.ts#L132-L298",
+          "resource": "repo://src/app/data/foods.data.ts#L148-L314",
           "version": "repo-lines-v1:38c395f347474a0bda4c2de739329a014a48986caaa74d84e67b8cee5b3df778:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzYzE2NmMyNGJiNWViZTU5NDNjMWM4MjNiNTUwNTdkY2M3NzY1MjZjOTUyYjhmMzI0NmMwMGM4YmNhYTMzNDJlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzMWU5NzRkYzc5MmJmMDA3MmIyZTFiYTJkN2RlMjdiMmJmNzc1NWU0MTRhN2E5MTU2MDgzMTllOWY2YjQ3YTYyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
@@ -63,6 +63,6 @@
   ],
   "verification": {
     "by": "openwiki/ai-studio-sync",
-    "at": "2026-12-12T12:24:47.329Z"
+    "at": "2026-12-28T01:09:08.539Z"
   }
 }

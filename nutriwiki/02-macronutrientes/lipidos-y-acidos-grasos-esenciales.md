@@ -61,3 +61,24 @@ El ser humano carece de enzimas $\Delta 12$ y $\Delta 15$ desaturasas, por lo qu
 Aunque el hígado puede elongar y desaturar ALA hacia **EPA** (20:5 n-3) y **DHA** (22:6 n-3), la eficiencia de conversión en humanos es baja (<5–10% a EPA y frecuentemente <1–3% a DHA) y compite con un exceso dietético de Omega-6 por la enzima $\Delta 6$-desaturasa. Por ello:
 - **EFSA y FAO/OMS** fijan una recomendación combinada oficial de **`250 mg/día de EPA + DHA`** en adultos sanos (`100 mg/día` de DHA en lactantes y niños menores de 2 años para maduración retiniana y cortical cerebral).
 - En la calculadora se reporta la suma unificada **EPA + DHA (`mg`)** en consonancia con las tablas oficiales y con la guía de calidad lipídica de [Grasas saturadas y trans](../bioactivos/grasas-saturadas-y-trans.md).
+
+## Propiedades y beneficios respaldados por evidencia
+
+Los ácidos grasos esenciales (LA y ALA) son indispensables para la barrera cutánea y la integridad celular. **EPA y DHA** (250 mg/día en adultos) respaldan la salud cardiovascular, reducen triglicéridos elevados y resultan esenciales para la maduración cerebral y visual durante el embarazo y la infancia. Reemplazar grasas saturadas por grasas insaturadas reduce el colesterol c-LDL.
+
+## Preparación, fuentes y biodisponibilidad
+
+- Los aceites ricos en PUFA (lino, chía, girasol, nuez) y los pescados azules deben protegerse de la luz, el calor excesivo y la fritura repetida para evitar oxidación lipídica y formación de compuestos no deseados.
+- Moler semillas de lino o hidratar chía mejora la biodisponibilidad de su ALA frente a ingerirlas enteras.
+
+## Advertencias, precauciones y contraindicaciones
+
+- **Dosis farmacológicas de omega-3 (>3 000–5 000 mg/d):** solo deben tomarse bajo indicación médica por riesgo de sangrado aumentado y posible mayor incidencia de fibrilación auricular.
+- **Dietas excesivamente bajas en grasa (<20% E):** dificultan absorber las vitaminas liposolubles A, D, E y K.
+
+## Interacciones y poblaciones sensibles
+
+- **Anticoagulantes y antiagregantes (warfarina, AAS, clopidogrel):** vigilar suplementos concentrados de EPA + DHA.
+- **Embarazo, lactancia y primeros 2 años:** requieren un aporte fiable de DHA (pescados bajos en mercurio o microalgas en dietas veganas).
+- **Dietas veganas o vegetarianas estrictas:** la conversión de ALA a DHA es limitada; valorar fuentes de microalgas certificadas.
+

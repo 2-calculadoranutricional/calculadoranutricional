@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-27",
+  "count": 43,
+  "items": {
+    "huevo_entero_cocido": {
+      "id": "huevo_entero_cocido",
+      "title": "Huevo entero cocido",
+      "shortSummary": "Proteína completa de alta biodisponibilidad; la cocción elimina Salmonella y libera la biotina.",
+      "benefitHighlight": "Excelente aporte de colina, vitamina B12, selenio y aminoácidos esenciales para masa muscular y metabolismo.",
+      "cautionHighlight": "Alérgeno alimentario prioritario; moderar si hay alergia confirmada o cocción con exceso de grasas saturadas.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Huevo"
+      ],
+      "scientificName": "Gallus gallus domesticus (cocido)"
+    },
+    "huevo_entero_crudo": {
+      "id": "huevo_entero_crudo",
+      "title": "Huevo entero crudo",
+      "shortSummary": "Proteína de alto valor biológico, colina y luteína, pero requiere cocción segura por riesgo de Salmonella.",
+      "benefitHighlight": "Aporta los 9 aminoácidos esenciales, colina para función neurológica y vitaminas liposolubles.",
+      "cautionHighlight": "Alérgeno prioritario y riesgo de Salmonella en estado crudo; la avidina limita la absorción de biotina.",
+      "cautionLevel": "alerta",
+      "allergens": [
+        "Huevo"
+      ],
+      "scientificName": "Gallus gallus domesticus (huevo sin cocción)"
+    },
+    "leche_en_polvo_franz": {
+      "id": "leche_en_polvo_franz",
+      "title": "Leche en polvo Franz",
+      "shortSummary": "Lácteo deshidratado concentrado en calcio y proteínas completas; exige lectura de etiqueta y agua segura.",
+      "benefitHighlight": "Aporta calcio, fósforo, vitaminas B2/B12 y proteína láctea de alta digestibilidad en formato estable.",
+      "cautionHighlight": "Alérgeno lácteo mayor; contiene lactosa y grasa saturada; no sustituye a fórmula infantil.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Leche"
+      ],
+      "scientificName": "Bos taurus (leche en polvo fortificada)"
+    },
+    "leche_en_polvo_la_lechera": {
+      "id": "leche_en_polvo_la_lechera",
+      "title": "Leche en polvo La Lechera",
+      "shortSummary": "Matriz láctea deshidratada de alta densidad de calcio y proteínas; requiere agua potable al reconstituir.",
+      "benefitHighlight": "Conserva el aporte proteico y mineral de la leche con larga vida útil fuera de refrigeración.",
+      "cautionHighlight": "Alérgeno lácteo mayor con lactosa; no apta como sustituto de fórmula para menores de 12 meses.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Leche"
+      ],
+      "scientificName": "Bos taurus (leche entera en polvo)"
+    },
+    "leche_entera": {
+      "id": "leche_entera",
+      "title": "Leche entera",
+      "shortSummary": "Fuente destacada de calcio, fósforo, vitamina B12 y proteína completa; contiene lactosa y grasa saturada.",
+      "benefitHighlight": "Contribuye al mantenimiento óseo y neuromuscular gracias a la sinergia entre calcio, fósforo y proteína láctea.",
+      "cautionHighlight": "Alérgeno lácteo mayor; contiene lactosa y no se recomienda como bebida principal en menores de 12 meses.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Leche"
+      ],
+      "scientificName": "Bos taurus (leche entera pasteurizada)"
+    },
+    "queso_fresco": {
+      "id": "queso_fresco",
+      "title": "Queso fresco",
+      "shortSummary": "Fuente concentrada de calcio y proteína láctea; exigir siempre elaboración con leche pasteurizada.",
+      "benefitHighlight": "Aporta proteínas completas, calcio y fósforo con menor contenido de lactosa que la leche líquida.",
+      "cautionHighlight": "Alérgeno lácteo; riesgo de Listeria en quesos frescos no pasteurizados y aporte variable de sodio.",
+      "cautionLevel": "alerta",
+      "allergens": [
+        "Leche"
+      ],
+      "scientificName": "Bos taurus (cuajada fresca sin maduración)"
+    },
+    "arroz_blanco_cocido": {
+      "id": "arroz_blanco_cocido",
+      "title": "Arroz blanco cocido",
+      "shortSummary": "Fuente energética suave y sin gluten; requiere refrigeración rápida tras la cocción por seguridad alimentaria.",
+      "benefitHighlight": "Fácil digestión, muy bajo en sodio y buena base energética para planes gastrointestinales o deportivos.",
+      "cautionHighlight": "Riesgo de toxina por Bacillus cereus si permanece tibio; moderar porción en diabetes y variar con granos enteros.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Oryza sativa (cocido en agua sin sal)"
+    },
+    "arroz_blanco_crudo": {
+      "id": "arroz_blanco_crudo",
+      "title": "Arroz blanco crudo",
+      "shortSummary": "Cereal energético naturalmente libre de gluten; lavar y variar fuentes de grano ayuda a reducir arsénico inorgánico.",
+      "benefitHighlight": "Energía digestible, bajo sodio natural y apto para personas con enfermedad celíaca si no hay contaminación cruzada.",
+      "cautionHighlight": "No consumir crudo; contiene trazas ambientales de arsénico inorgánico y pierde fibra frente al integral.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Oryza sativa (grano pulido seco)"
+    },
+    "avena_arrollada": {
+      "id": "avena_arrollada",
+      "title": "Avena arrollada (tradicional o instantánea seca)",
+      "shortSummary": "Cereal integral con fibra soluble (betaglucanos) que ayuda a reducir colesterol LDL y prolongar la saciedad.",
+      "benefitHighlight": "Respaldo de EFSA/FDA/OMS por sus betaglucanos, magnesio, tiamina y manganeso.",
+      "cautionHighlight": "Puede contener trazas de gluten por contaminación cruzada; aumentar fibra progresivamente con hidratación.",
+      "cautionLevel": "info",
+      "allergens": [
+        "Avena (posible contaminación cruzada con gluten)"
+      ],
+      "scientificName": "Avena sativa (copos laminados)"
+    },
+    "avena_arrollada_hidratada": {
+      "id": "avena_arrollada_hidratada",
+      "title": "Avena arrollada hidratada (1:3 en agua)",
+      "shortSummary": "Remojo en frío que mejora la digestibilidad y reduce fitatos, ideal para desayunos rápidos sin cocción.",
+      "benefitHighlight": "Mantiene betaglucanos, tiamina y almidón menos gelatinizado con gran poder saciante.",
+      "cautionHighlight": "Preparar y conservar siempre refrigerada (≤ 4 °C) para prevenir crecimiento microbiano; vigilar trazas de gluten.",
+      "cautionLevel": "info",
+      "allergens": [
+        "Avena (posible contaminación cruzada con gluten)"
+      ],
+      "scientificName": "Avena sativa (remojo frío 1:3)"
+    },
+    "avena_cocida_con_agua": {
+      "id": "avena_cocida_con_agua",
+      "title": "Avena cocida con agua (sin sal)",
+      "shortSummary": "Versión cocida, saciante y suave para el estómago; conserva fibra soluble con menor densidad calórica por 100 g.",
+      "benefitHighlight": "Ayuda a controlar el apetito, cuidar el colesterol LDL y aportar hidratación junto con betaglucanos.",
+      "cautionHighlight": "Vigilar contaminación cruzada con gluten y evitar acompañar con exceso de azúcares añadidos.",
+      "cautionLevel": "info",
+      "allergens": [
+        "Avena (posible contaminación cruzada con gluten)"
+      ],
+      "scientificName": "Avena sativa (cocida en agua)"
+    },
+    "avena_cortada_entera": {
+      "id": "avena_cortada_entera",
+      "title": "Avena cortada / grano entero (steel-cut)",
+      "shortSummary": "La forma menos procesada de la avena; cocción más larga pero respuesta glucémica gradual y gran saciedad.",
+      "benefitHighlight": "Conserva salvado y germen con betaglucanos para el perfil lipídico y salud metabólica.",
+      "cautionHighlight": "Posible contaminación cruzada con gluten; requiere cocción prolongada para una digestión confortable.",
+      "cautionLevel": "info",
+      "allergens": [
+        "Avena (posible contaminación cruzada con gluten)"
+      ],
+      "scientificName": "Avena sativa (grano troceado sin laminar)"
+    },
+    "granola": {
+      "id": "granola",
+      "title": "Granola",
+      "shortSummary": "Energía concentrada, fibra y grasas de semillas/frutos secos; revisar siempre azúcares añadidos en la etiqueta.",
+      "benefitHighlight": "Aporta fibra, energía sostenida y micronutrientes (magnesio, fósforo, vitamina E) según su mezcla.",
+      "cautionHighlight": "Puede contener gluten, frutos secos o soja; alta densidad calórica y azúcares añadidos variables.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Trigo / Avena (posible gluten)",
+        "Frutos secos (según receta)"
+      ],
+      "scientificName": "Mezcla horneada de avena, frutos secos/semillas y endulzantes"
+    },
+    "harina_de_avena_integral": {
+      "id": "harina_de_avena_integral",
+      "title": "Harina de avena integral",
+      "shortSummary": "Molienda integral con betaglucanos y minerales; útil en repostería saludable y gachas suaves.",
+      "benefitHighlight": "Conserva fibra soluble, proteína vegetal, magnesio, manganeso y vitamina B1 del grano entero.",
+      "cautionHighlight": "No apta en celiaquía sin certificación libre de gluten; molienda fina eleva ligeramente la velocidad glucémica frente al grano.",
+      "cautionLevel": "info",
+      "allergens": [
+        "Avena (posible contaminación cruzada con gluten)"
+      ],
+      "scientificName": "Avena sativa (molienda integral)"
+    },
+    "pan_blanco": {
+      "id": "pan_blanco",
+      "title": "Pan blanco",
+      "shortSummary": "Fuente de energía rápida basada en trigo refinado; menor fibra que los granos integrales y contiene gluten.",
+      "benefitHighlight": "Aporta energía fácilmente disponible y, cuando está fortificado, hierro y ácido fólico.",
+      "cautionHighlight": "Contiene trigo/gluten (alérgeno prioritario), sodio significativo y respuesta glucémica rápida.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Trigo / Gluten"
+      ],
+      "scientificName": "Triticum aestivum (harina refinada horneada)"
+    },
+    "mandarina_cruda": {
+      "id": "mandarina_cruda",
+      "title": "Mandarina cruda",
+      "shortSummary": "Cítrico dulce, hidratante y práctico con vitamina C, carotenoides y fibra suave en sus gajos.",
+      "benefitHighlight": "Contribuye a la inmunidad, salud ocular/epitelial y mejor absorción del hierro vegetal.",
+      "cautionHighlight": "Acidez leve en reflujo; evitar sustituir la fruta entera por jugos colados.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Citrus reticulata"
+    },
+    "manzana_cruda": {
+      "id": "manzana_cruda",
+      "title": "Manzana cruda",
+      "shortSummary": "Fuente de pectina (fibra soluble), agua y polifenoles concentrados en la cáscara con baja densidad calórica.",
+      "benefitHighlight": "Favorece la saciedad, salud digestiva y perfil cardiometabólico dentro de un consumo diario variado de frutas.",
+      "cautionHighlight": "Lavar bien bajo agua corriente; evitar morder o triturar semillas en cantidad por amigdalina.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Malus domestica"
+    },
+    "naranja_cruda": {
+      "id": "naranja_cruda",
+      "title": "Naranja cruda",
+      "shortSummary": "Alta concentración de vitamina C, agua, fibra y hesperidina; ideal entera para potenciar el hierro vegetal.",
+      "benefitHighlight": "Refuerza la inmunidad, síntesis de colágeno y biodisponibilidad de hierro no hemo.",
+      "cautionHighlight": "Consumo excesivo de zumo aporta azúcares libres; la acidez puede agravar reflujo gastroesofágico.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Citrus × sinensis"
+    },
+    "pollo_cocido": {
+      "id": "pollo_cocido",
+      "title": "Pollo cocido",
+      "shortSummary": "Fuente magra de proteína completa, niacina (B3), B6 y selenio; asegurar cocción interna a 74 °C.",
+      "benefitHighlight": "Excelente perfil aminoacídico para mantenimiento muscular y metabolismo con baja grasa si se retira la piel.",
+      "cautionHighlight": "Alto riesgo de Campylobacter/Salmonella si queda crudo o mal cocido; evitar contaminación cruzada.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Gallus gallus domesticus (carne cocida sin sal)"
+    },
+    "tomate_crudo": {
+      "id": "tomate_crudo",
+      "title": "Tomate crudo",
+      "shortSummary": "Muy hidratante y bajo en energía; destaca por potasio, vitamina C y licopeno (mejor absorbido con aceite).",
+      "benefitHighlight": "Aporta antioxidantes carotenoides y electrolitos favorables para la salud cardiovascular.",
+      "cautionHighlight": "Puede agravar el reflujo ácido en personas sensibles; lavar cuidadosamente antes de consumir crudo.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Solanum lycopersicum"
+    },
+    "papa_hervida": {
+      "id": "papa_hervida",
+      "title": "Papa hervida",
+      "shortSummary": "Alta saciedad y aporte de potasio y carbohidratos complejos sin gluten; descartar brotes y zonas verdes.",
+      "benefitHighlight": "Buena fuente de potasio, vitamina B6, vitamina C y energía accesible con casi cero grasa.",
+      "cautionHighlight": "No consumir partes verdes ni brotes (solanina); el hervor sin piel reduce parte del potasio y vitamina C.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Solanum tuberosum (hervida sin sal)"
+    },
+    "aceite_de_oliva": {
+      "id": "aceite_de_oliva",
+      "title": "Aceite de oliva",
+      "shortSummary": "Predominio de grasa monoinsaturada (ácido oleico); menor carga de polifenoles que el aceite virgen.",
+      "benefitHighlight": "Sustituir grasas saturadas por ácido oleico ayuda a cuidar el perfil lipídico y cardiovascular.",
+      "cautionHighlight": "Muy denso en calorías (884 kcal/100 g); dosificar la porción y evitar sobrecalentamiento humeante.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Olea europaea (aceite refinado/mezcla)"
+    },
+    "aceite_de_oliva_virgen": {
+      "id": "aceite_de_oliva_virgen",
+      "title": "Aceite de oliva virgen",
+      "shortSummary": "Prensado mecánico que conserva polifenoles protectores, vitamina E y ácido oleico monoinsaturado.",
+      "benefitHighlight": "Pilar de la dieta mediterránea; respaldado para protección cardiovascular y absorción de carotenoides.",
+      "cautionHighlight": "Muy energético (≈ 120 kcal/cucharada); proteger de luz y aire para conservar sus polifenoles.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Olea europaea (prensado en frío)"
+    },
+    "poroto_lupin_cocido": {
+      "id": "poroto_lupin_cocido",
+      "title": "Poroto lupín cocido",
+      "shortSummary": "Legumbre rica en proteína y fibra con pocos carbohidratos; es alérgeno mayor en la UE (reactividad cruzada con maní).",
+      "benefitHighlight": "Muy alta saciedad, proteína vegetal densa y baja respuesta glucémica gracias a su fibra.",
+      "cautionHighlight": "Alérgeno prioritario (altramuz/lupín); jamás consumir crudo o sin desamargado completo por alcaloides tóxicos.",
+      "cautionLevel": "alerta",
+      "allergens": [
+        "Altramuz / Lupín (alérgeno UE)"
+      ],
+      "scientificName": "Lupinus albus / Lupinus mutabilis"
+    },
+    "soja_texturizada": {
+      "id": "soja_texturizada",
+      "title": "Soja texturizada",
+      "shortSummary": "Alta densidad de proteína vegetal completa, fibra y minerales; alérgeno prioritario que requiere hidratación y cocción.",
+      "benefitHighlight": "Perfil de aminoácidos completo, bajo contenido en grasa saturada y buena fuente de hierro, folato y potasio.",
+      "cautionHighlight": "Alérgeno mayor (soja); puede interferir con levotiroxina si se consume junto al medicamento.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Soja"
+      ],
+      "scientificName": "Glycine max (proteína texturizada desgrasada)"
+    },
+    "cereal_infantil_arroz_fortificado_seco": {
+      "id": "cereal_infantil_arroz_fortificado_seco",
+      "title": "Cereal infantil de arroz fortificado (seco)",
+      "shortSummary": "Cereal fortificado con hierro para lactantes (>6 meses); alternar con avena o cebada para limitar arsénico inorgánico.",
+      "benefitHighlight": "Diseñado para aportar hierro de fácil mezcla al iniciar la alimentación complementaria junto con leche.",
+      "cautionHighlight": "No ofrecer antes de los 6 meses ni en biberón sin indicación; alternar granos para reducir exposición a arsénico (FDA).",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Oryza sativa (cereal infantil enriquecido)"
+    },
+    "formula_lactea_infantil_polvo_etapa_1": {
+      "id": "formula_lactea_infantil_polvo_etapa_1",
+      "title": "Fórmula láctea infantil en polvo (etapa 1)",
+      "shortSummary": "Alternativa regulada para 0–6 meses; el polvo no es estéril y exige agua segura y proporciones exactas.",
+      "benefitHighlight": "Formulada con perfil regulado de proteínas, DHA/ARA, hierro, vitaminas y minerales para el crecimiento infantil.",
+      "cautionHighlight": "Alérgeno lácteo (y frecuentemente soja); riesgo grave por Cronobacter/Salmonella o dilución incorrecta.",
+      "cautionLevel": "alerta",
+      "allergens": [
+        "Leche",
+        "Soja (posible lecitina/aceite)"
+      ],
+      "scientificName": "Sucedáneo regulado de leche materna (0–6 meses)"
+    },
+    "pure_infantil_manzana_sin_azucar": {
+      "id": "pure_infantil_manzana_sin_azucar",
+      "title": "Puré infantil de manzana (envasado, sin azúcar añadido)",
+      "shortSummary": "Puré suave de manzana pasteurizado sin azúcar añadido; ofrece fibra soluble y energía ligera en etapas tempranas.",
+      "benefitHighlight": "Libre de sodio y azúcares añadidos, de fácil deglución y con pectina soluble suave.",
+      "cautionHighlight": "No reemplaza la exposición progresiva a frutas enteras en trozos; evitar succionar prolongadamente directo de bolsitas.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Malus domestica (puré pasteurizado)"
+    },
+    "semillas_de_chia_crudas": {
+      "id": "semillas_de_chia_crudas",
+      "title": "Semillas de chía crudas",
+      "shortSummary": "Gran aporte de omega-3 (ALA), fibra, calcio y magnesio; siempre hidratar previamente por riesgo de obstrucción.",
+      "benefitHighlight": "Alta densidad de fibra prebiótica, grasas saludables vegetales y minerales óseos (calcio, fósforo, magnesio).",
+      "cautionHighlight": "Peligro de atragantamiento/obstrucción esofágica si se tragan secas; beber abundante agua y aumentar dosis gradualmente.",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Salvia hispanica"
+    },
+    "semillas_de_chia_hidratadas": {
+      "id": "semillas_de_chia_hidratadas",
+      "title": "Semillas de chía hidratadas (gel 1:9)",
+      "shortSummary": "Versión segura y fácil de digerir; conserva omega-3 (ALA), fibra prebiótica e hidratación con textura de gel.",
+      "benefitHighlight": "Saciedad prolongada, tránsito intestinal regular y aporte de ALA sin riesgo de obstrucción seca.",
+      "cautionHighlight": "Mantener refrigerado (≤ 4 °C) y consumir en 3–5 días; separar de medicamentos orales sensibles.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Salvia hispanica (gel hidratado)"
+    },
+    "semillas_de_girasol": {
+      "id": "semillas_de_girasol",
+      "title": "Semillas de girasol",
+      "shortSummary": "Fuente destacada de vitamina E, selenio, magnesio y grasas insaturadas; priorizar versiones sin sal añadida.",
+      "benefitHighlight": "Excelente aporte antioxidante de alfa-tocoferol (vitamina E) para protección celular y salud cardiovascular.",
+      "cautionHighlight": "Alta densidad energética; evitar versiones muy saladas y no ofrecer enteras a menores de 4 años (atragantamiento).",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Helianthus annuus"
+    },
+    "semillas_de_lino_molidas": {
+      "id": "semillas_de_lino_molidas",
+      "title": "Semillas de lino molidas",
+      "shortSummary": "Fuente vegetal líder de omega-3 (ALA), fibra y lignanos; la molienda permite absorber sus compuestos.",
+      "benefitHighlight": "Respaldo de NCCIH/MedlinePlus en apoyo digestivo, perfil lipídico (LDL) y ligera reducción de presión arterial.",
+      "cautionHighlight": "Evitar dosis crudas elevadas por glucósidos cianogénicos (no en embarazo en megadosis); se oxidan rápido tras moler.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Linum usitatissimum (linaza molida)"
+    },
+    "caballa_fresca": {
+      "id": "caballa_fresca",
+      "title": "Caballa fresca (cruda)",
+      "shortSummary": "Pescado azul fuente excepcional de omega-3 (EPA+DHA), vitamina D y B12; diferenciar especie atlántica (bajo mercurio) de caballa real.",
+      "benefitHighlight": "Respaldo de FDA/EPA/AHA para salud cardiovascular, cerebral y desarrollo neurológico por sus omega-3 marinos.",
+      "cautionHighlight": "Alérgeno prioritario; evitar caballa real (king mackerel) por mercurio alto; riesgo de Anisakis e histamina si rompe frío.",
+      "cautionLevel": "alerta",
+      "allergens": [
+        "Pescado"
+      ],
+      "scientificName": "Scomber scombrus (Atlántico)"
+    },
+    "alga_kombu_deshidratada": {
+      "id": "alga_kombu_deshidratada",
+      "title": "Alga marina kombu deshidratada",
+      "shortSummary": "La fuente más extrema de yodo: incluso 1–2 gramos secos pueden superar varias veces el límite diario seguro (UL).",
+      "benefitHighlight": "Aporta ácido glutámico natural (umami), potasio, magnesio y fibra soluble para aromatizar caldos y legumbres.",
+      "cautionHighlight": "ALERTA DE YODO: riesgo severo de hipertiroidismo o hipotiroidismo; NO ingerir entera con frecuencia ni en embarazo sin control.",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Saccharina japonica (Laminaria japonica)"
+    },
+    "alga_nori_deshidratada": {
+      "id": "alga_nori_deshidratada",
+      "title": "Alga marina nori deshidratada",
+      "shortSummary": "Alga marina de menor yodo que kombu o wakame; aporta fibra, proteína vegetal, vitamina A y folato.",
+      "benefitHighlight": "Sabor umami sin exceso extremo de yodo ni calorías; buena alternativa culinaria a la sal.",
+      "cautionHighlight": "Vigilar consumo excesivo diario por yodo y posibles metales traza; no es fuente confiable de vitamina B12 activa.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Porphyra / Pyropia spp."
+    },
+    "alga_wakame_cruda": {
+      "id": "alga_wakame_cruda",
+      "title": "Alga marina wakame cruda",
+      "shortSummary": "Fuente marina de yodo, calcio, magnesio y fucoxantina; vigilar porciones por alto aporte de yodo y sodio.",
+      "benefitHighlight": "Aporta yodo tiroideo, folato, vitamina K y fibra soluble marina con muy bajas calorías.",
+      "cautionHighlight": "Exceso de yodo puede desencadenar hipotiroidismo o hipertiroidismo; evitar en patología tiroidea no controlada.",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Undaria pinnatifida"
+    },
+    "alga_wakame_deshidratada": {
+      "id": "alga_wakame_deshidratada",
+      "title": "Alga marina wakame deshidratada",
+      "shortSummary": "Alga deshidratada muy concentrada en yodo y sodio; usar solo unos pocos gramos rehidratados por porción.",
+      "benefitHighlight": "Concentra yodo, calcio, magnesio, hierro, folato y fibra soluble marina.",
+      "cautionHighlight": "Pequeñas cantidades secas pueden superar fácilmente el límite diario seguro de yodo (UL).",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Undaria pinnatifida (deshidratada)"
+    },
+    "perejil_fresco": {
+      "id": "perejil_fresco",
+      "title": "Perejil fresco (crudo)",
+      "shortSummary": "Altísimo aporte de vitamina K, vitamina C y antioxidantes con casi cero calorías ni sodio; gran aliado sin sal.",
+      "benefitHighlight": "Concentra micronutrientes y apigenina en raciones mínimas y permite saborizar platos sin añadir sodio.",
+      "cautionHighlight": "Muy alto en vitamina K (interfiere con warfarina si varía mucho); evitar extractos/aceites concentrados en embarazo.",
+      "cautionLevel": "precaucion",
+      "allergens": [],
+      "scientificName": "Petroselinum crispum"
+    },
+    "sal_de_mesa": {
+      "id": "sal_de_mesa",
+      "title": "Sal de mesa",
+      "shortSummary": "Fuente directa de sodio y cloruro (y yodo si es yodada); OMS recomienda limitar a menos de 5 g/día totales.",
+      "benefitHighlight": "Cuando está yodada, constituye la principal estrategia global de salud pública para prevenir déficit de yodo.",
+      "cautionHighlight": "Exceso eleva la presión arterial, riesgo de ACV, infarto y carga renal; evitar sal añadida en menores de 1 año.",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Cloruro de sodio (NaCl)"
+    },
+    "tomillo_deshidratado": {
+      "id": "tomillo_deshidratado",
+      "title": "Tomillo deshidratado",
+      "shortSummary": "Especia aromática rica en antioxidantes, vitamina K y minerales; excelente alternativa para cocinar con menos sal.",
+      "benefitHighlight": "Realza carnes, aves y vegetales sin aportar sodio, sumando timol, calcio, hierro y vitamina K.",
+      "cautionHighlight": "Seguro como condimento; evitar aceites esenciales ingeridos o extractos medicinales sin guía profesional.",
+      "cautionLevel": "info",
+      "allergens": [],
+      "scientificName": "Thymus vulgaris (deshidratado)"
+    },
+    "flor_de_jamaica_deshidratada": {
+      "id": "flor_de_jamaica_deshidratada",
+      "title": "Flor de Jamaica deshidratada",
+      "shortSummary": "Infusión roja sin cafeína rica en antocianinas; posible apoyo leve en presión arterial, pero precaución en embarazo y medicación.",
+      "benefitHighlight": "Libre de cafeína; estudios clínicos sugieren un efecto modesto en la reducción de la presión arterial.",
+      "cautionHighlight": "MedlinePlus advierte que es posiblemente insegura en embarazo y lactancia; puede interactuar con antihipertensivos y antidiabéticos.",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Hibiscus sabdariffa (cálices secos)"
+    },
+    "flor_de_manzanilla_deshidratada": {
+      "id": "flor_de_manzanilla_deshidratada",
+      "title": "Flor de manzanilla deshidratada",
+      "shortSummary": "Infusión floral sin cafeína de uso tradicional digestivo y relajante; vigilar alergia a Asteraceae y anticoagulantes.",
+      "benefitHighlight": "Hidratación sin cafeína ni calorías; estudios preliminares exploran apoyo leve en ansiedad e irritación digestiva.",
+      "cautionHighlight": "Reacciones alérgicas posibles (ambrosía, margaritas, crisantemos) y posibles interacciones con warfarina o ciclosporina.",
+      "cautionLevel": "precaucion",
+      "allergens": [
+        "Posible reactividad cruzada (familia Asteraceae / ambrosía)"
+      ],
+      "scientificName": "Matricaria chamomilla (manzanilla alemana)"
+    },
+    "azucar_blanca": {
+      "id": "azucar_blanca",
+      "title": "Azúcar blanca",
+      "shortSummary": "Sacarosa pura (energía vacía sin fibra ni vitaminas); exceso asociado a caries, obesidad y riesgo cardiometabólico.",
+      "benefitHighlight": "Energía inmediata en contextos deportivos de larga duración o corrección médica de hipoglucemia aguda.",
+      "cautionHighlight": "Limitar estrictamente (<10 % kcal, ideal <5 % OMS); evitar en lactantes y bebidas azucaradas frecuentes.",
+      "cautionLevel": "alerta",
+      "allergens": [],
+      "scientificName": "Sacarosa purificada (C12H22O11)"
+    }
+  }
+}
